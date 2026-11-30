@@ -1,16 +1,16 @@
 import { brandSvgs } from "./brand"
 
 /**
- * The OpenCode nav logo menu and shared header lockup styles, for every OpenCode site: opencode.ai and its docs,
- * OpenCode Data, the Console's pages and the status page. Framework-free, so pages that never hydrate (the docs) and
+ * The CanaryCode nav logo menu and shared header lockup styles, for every CanaryCode site: canarycode.ai and its docs,
+ * CanaryCode Data, the Console's pages and the status page. Framework-free, so pages that never hydrate (the docs) and
  * plain HTML (the status page) can use it.
  *
  * Mark the elements and call `installNavMenus()` once in the browser:
- * - `data-nav-logo` on the OpenCode logo link: right-click (or Shift+F10, the menu key or a long press) opens the
- *   logo menu, the brand files to download and the Brand, brand assets and Press links, as on opencode.ai.
+ * - `data-nav-logo` on the CanaryCode logo link: right-click (or Shift+F10, the menu key or a long press) opens the
+ *   logo menu, the brand files to download and the Brand, brand assets and Press links, as on canarycode.ai.
  * - `data-nav-name` on the product's name beside the logo: a plain link styled in the shared lockup (nav-menus.css).
  *
- * The `opencode-nav-menu-open` event tells the host to close its own menus. The menu opens 8px under the logo's mark,
+ * The `canarycode-nav-menu-open` event tells the host to close its own menus. The menu opens 8px under the logo's mark,
  * its inline-start edge on the logo's, and keeps 16px from the window's sides.
  *
  * The menu is cards on the see-through pop-up surface (nav-menus.css), fixed to the window and appended to the page's
@@ -18,8 +18,8 @@ import { brandSvgs } from "./brand"
  * (nav-menus.css) on any ancestor of its triggers; the menu copies them, and the trigger's color-scheme, when it opens.
  */
 
-/** Every logo and wordmark in one zip, in opencode.ai's files bucket (services/site/src/lib/media.ts). */
-export const brandAssetsPath = "/files/site/2026-11/opencode-brand-assets.zip"
+/** Every logo and wordmark in one zip, in canarycode.ai's files bucket (services/site/src/lib/media.ts). */
+export const brandAssetsPath = "/files/site/2026-11/canarycode-brand-assets.zip"
 
 /** The logo menu's files: the light ones first, then the dark, each default (transparent) then simple (solid). */
 export const logoFiles = (["light", "dark"] as const).flatMap((tone) =>
@@ -29,15 +29,15 @@ export const logoFiles = (["light", "dark"] as const).flatMap((tone) =>
       tone,
       style,
       name: style === "solid" ? `Simple ${kind}` : kind === "logo" ? "Logo" : "Wordmark",
-      file: `opencode-${kind}-${style}-${tone}.svg`,
+      file: `canarycode-${kind}-${style}-${tone}.svg`,
       svg: brandSvgs[`${kind}-${style}-${tone}`] ?? "",
     })),
   ),
 )
 
 export type NavMenusOptions = {
-  /** A path on opencode.ai to the URL this page should link: by default the absolute https://opencode.ai URL. Hosts on
-   * opencode.ai pass a same-host path (and opencode.ai its own locale route). */
+  /** A path on canarycode.ai to the URL this page should link: by default the absolute https://canarycode.ai URL. Hosts on
+   * canarycode.ai pass a same-host path (and canarycode.ai its own locale route). */
   link?: (path: string) => string
 }
 
@@ -63,7 +63,7 @@ const tokens = [
   "--nav-menu-mono",
 ]
 
-// The logo fan's motion (opencode.ai, fan-motion.ts): each card drops a little further than the one before, starts a
+// The logo fan's motion (canarycode.ai, fan-motion.ts): each card drops a little further than the one before, starts a
 // touch small and turned, and settles on a tight damped spring, one after another.
 const start = (index: number) => `translateY(-${Math.min(12 + index * 6, 42)}px) rotate(-1deg) scale(0.97)`
 const spring = `linear(${Array.from({ length: 48 }, (_, index) => {
@@ -81,7 +81,7 @@ export let closeNavMenus: (refocus?: boolean) => void = () => {}
 /** Starts the logo menu for this page; returns a function that stops it. Installing again replaces the first. */
 export function installNavMenus(options: NavMenusOptions = {}) {
   installed?.()
-  const link = options.link ?? ((path: string) => `https://opencode.ai${path}`)
+  const link = options.link ?? ((path: string) => `https://canarycode.ai${path}`)
   const urls: string[] = []
   // The files as object URLs, made on first use, so their downloads need no request on any host.
   const fileUrl = (svg: string) => {
@@ -111,7 +111,7 @@ export function installNavMenus(options: NavMenusOptions = {}) {
     menu.setAttribute("role", "menu")
     menu.setAttribute("aria-label", "Brand assets")
     menu.id = "nav-menu-logo"
-    // Counts as an open menu for the host's floating things (opencode.ai's menu-open.ts).
+    // Counts as an open menu for the host's floating things (canarycode.ai's menu-open.ts).
     menu.setAttribute("data-menu-open", "")
     const style = getComputedStyle(trigger)
     menu.style.colorScheme = style.colorScheme
@@ -154,7 +154,7 @@ export function installNavMenus(options: NavMenusOptions = {}) {
       ),
     )
     card(
-      { href: link(brandAssetsPath), download: "opencode-brand-assets.zip" },
+      { href: link(brandAssetsPath), download: "canarycode-brand-assets.zip" },
       slot("thumb", { kind: "zip" }, icons.zip),
       "Brand assets",
       "ZIP",
@@ -200,7 +200,7 @@ export function installNavMenus(options: NavMenusOptions = {}) {
     }
     close(false, true)
     document.querySelectorAll("[data-nav-menu][data-closing]").forEach((menu) => menu.remove())
-    document.dispatchEvent(new CustomEvent("opencode-nav-menu-open"))
+    document.dispatchEvent(new CustomEvent("canarycode-nav-menu-open"))
     const menu = build(trigger)
     document.body.append(menu)
     current = { trigger, menu, frame: 0 }
@@ -226,7 +226,7 @@ export function installNavMenus(options: NavMenusOptions = {}) {
     if (focus) items()[0]?.focus()
   }
 
-  // The cards fold back, the last first, as on opencode.ai; `now` removes the menu at once.
+  // The cards fold back, the last first, as on canarycode.ai; `now` removes the menu at once.
   const close = (refocus = false, now = false) => {
     if (!current) return
     const shut = current

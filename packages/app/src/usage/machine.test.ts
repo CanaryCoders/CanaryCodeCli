@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { UsageLimitsInfo } from "@opencode/client/promise"
+import type { UsageLimitsInfo } from "@canarycode/client/promise"
 import {
   selectUsageDialogView,
   startUsageDialog,
@@ -11,7 +11,7 @@ import {
 } from "./machine"
 
 const limits = (name: string): UsageLimitsInfo => ({
-  workspace: { id: `wrk_${name}`, name, usageURL: `https://opencode.ai/wrk_${name}/activity/overview` },
+  workspace: { id: `wrk_${name}`, name, usageURL: `https://canarycode.ai/wrk_${name}/activity/overview` },
   budgets: [],
 })
 

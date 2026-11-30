@@ -1,10 +1,10 @@
 export * as PushList from "./list.js"
 
 import { Clock, Context, Effect, Layer, Option, Schema, Semaphore, Stream } from "effect"
-import { Push } from "@opencode/schema/push"
-import type { Session } from "@opencode/schema/session"
-import { SessionEvent } from "@opencode/schema/session-event"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Push } from "@canarycode/schema/push"
+import type { Session } from "@canarycode/schema/session"
+import { SessionEvent } from "@canarycode/schema/session-event"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
 import { Bus } from "../bus.js"
 import { KV } from "../kv.js"
 import { PushCrypto } from "./crypto.js"
@@ -68,7 +68,7 @@ export interface Targets {
   readonly sessions: Record<string, Push.Bell>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PushList") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/PushList") {}
 
 const deviceKey = (id: Push.DeviceID) => `push:device:${id}`
 const devicePrefix = "push:device:"
@@ -81,7 +81,7 @@ const decodeSettings = Schema.decodeUnknownOption(Push.Settings)
 const decodeBell = Schema.decodeUnknownOption(Push.Bell)
 
 /** The production and dev notification relays, the only origins a phone's callback URL may be on. */
-export const relays = ["https://opencode-notify-relay.anomalyco.workers.dev", "https://notify.dev.opencode.ai"]
+export const relays = ["https://canarycode-notify-relay.anomalyco.workers.dev", "https://notify.dev.canarycode.ai"]
 
 // The token is base64url, the only characters the relay routes.
 const notifyPath = /^\/v2\/notify\/[A-Za-z0-9_-]+$/

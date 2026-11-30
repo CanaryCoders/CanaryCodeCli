@@ -14,7 +14,7 @@ const saved = { PATH: process.env.PATH, LOCALAPPDATA: process.env.LOCALAPPDATA, 
 let root = ""
 
 beforeEach(() => {
-  root = mkdtempSync(path.join(tmpdir(), "opencode-apps-"))
+  root = mkdtempSync(path.join(tmpdir(), "canarycode-apps-"))
   // Nothing on the PATH, so `where` finds nothing and only the installers' own folders can answer.
   process.env.PATH = ""
   process.env.LOCALAPPDATA = path.join(root, "local")

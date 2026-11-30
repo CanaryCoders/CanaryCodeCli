@@ -13,11 +13,11 @@ import {
   STORY_TIME,
   subagentDocument,
   terminalPassedDocument,
-} from "@opencode/session-ui/storybook"
+} from "@canarycode/session-ui/storybook"
 import { SessionPreview } from "./story-model"
 import type { SubagentStatus } from "./composer/subagent-bar"
 
-const description = "opencode · modular-session-ui"
+const description = "canarycode · modular-session-ui"
 
 const retryAfterInterruption = {
   ...retryDocument,
@@ -49,7 +49,7 @@ const implementAndVerify = () => (
 )
 
 export default {
-  title: "OpenCode/Session/Complete workspace",
+  title: "CanaryCode/Session/Complete workspace",
   id: "app-current-session-surface",
   component: SessionPreview,
   parameters: {
@@ -100,7 +100,7 @@ export const MixedDirectionRtl = {
   render: () => (
     <SessionPreview
       title="مراجعة واجهة Session"
-      description="opencode · packages/app/src/session/screen.tsx"
+      description="canarycode · packages/app/src/session/screen.tsx"
       document={attachmentsAndCommentsDocument}
       draft="راجع المسار packages/app/src/session/screen.tsx ثم شغّل bun test"
     />

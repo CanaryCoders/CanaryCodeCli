@@ -1,4 +1,4 @@
-import { isUnauthorizedError, OpenCode } from "@opencode/client/promise"
+import { isUnauthorizedError, CanaryCode } from "@canarycode/client/promise"
 import { Option, Schema } from "effect"
 import { checkServerHealth } from "@/runtime/server/health"
 import { normalizeServerUrl } from "@/runtime/server/registry"
@@ -25,7 +25,7 @@ const decodePayload = Schema.decodeUnknownOption(
   ),
 )
 
-// `opencode pair` prints links carrying a single-use code that the server exchanges for a session token.
+// `canarycode pair` prints links carrying a single-use code that the server exchanges for a session token.
 // Its QR code carries the same code with every reachable server address as {"code","urls","name"?} JSON.
 export function pairingLink(value: string) {
   const trimmed = value.trim()
@@ -86,7 +86,7 @@ export type Redeemed =
 // Every address may reach the same server, but the code is single-use, so at most one attempt succeeds.
 export function redeemPairingLink(link: { urls: ReadonlyArray<string>; code: string }) {
   const attempts = link.urls.map((url) =>
-    OpenCode.make({ baseUrl: url })
+    CanaryCode.make({ baseUrl: url })
       .server.connect({ code: link.code }, { signal: AbortSignal.timeout(5_000) })
       .then((session): Pairing => ({ url, password: session.token })),
   )

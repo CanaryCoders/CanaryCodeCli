@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Agent } from "@opencode/schema/agent"
-import { Config } from "@opencode/schema/config"
-import { Model } from "@opencode/schema/model"
-import { Prompt } from "@opencode/schema/prompt"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { Vcs } from "@opencode/schema/vcs"
+import { Agent } from "@canarycode/schema/agent"
+import { Config } from "@canarycode/schema/config"
+import { Model } from "@canarycode/schema/model"
+import { Prompt } from "@canarycode/schema/prompt"
+import { Session } from "@canarycode/schema/session"
+import { SessionMessage } from "@canarycode/schema/session-message"
+import { Vcs } from "@canarycode/schema/vcs"
 
 const Client = await import("../src/effect")
 

@@ -1,8 +1,8 @@
 import { expect } from "bun:test"
-import { EnvironmentHost } from "@opencode/core/environment/host"
-import { EnvironmentUnavailable } from "@opencode/core/environment/unavailable"
-import { Session } from "@opencode/schema/session"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
+import { EnvironmentHost } from "@canarycode/core/environment/host"
+import { EnvironmentUnavailable } from "@canarycode/core/environment/unavailable"
+import { Session } from "@canarycode/schema/session"
+import { CrossSpawnSpawner } from "@canarycode/util/cross-spawn-spawner"
 import { Effect, Schema } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
@@ -25,7 +25,7 @@ it.live("a shell command that cannot start answers 503, a declared status, inste
     const request = (path: string, body: unknown) =>
       Effect.promise(() =>
         handler(
-          new Request(`http://opencode.local${path}`, {
+          new Request(`http://canarycode.local${path}`, {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify(body),
@@ -63,7 +63,7 @@ it.live("POST /api/shell and POST /api/pty answer 503 when the host has no execu
     )
     const post = (pathname: string, body: unknown) =>
       Effect.promise(() => {
-        const url = new URL(pathname, "http://opencode.local")
+        const url = new URL(pathname, "http://canarycode.local")
         url.searchParams.set("location[directory]", tmp.path)
         return handler(
           new Request(url, {

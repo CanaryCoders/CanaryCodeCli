@@ -1,31 +1,31 @@
 import { expect } from "bun:test"
-import { Automation } from "@opencode/core/automation"
-import { AutomationTable } from "@opencode/core/automation/sql"
-import { Agent } from "@opencode/core/agent"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { LocationLifecycle } from "@opencode/core/location-lifecycle"
-import { LocationActivity } from "@opencode/core/location-activity"
-import { Mcp } from "@opencode/core/mcp/index"
-import { McpClient } from "@opencode/core/mcp/client"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
-import { Session } from "@opencode/core/session"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionMessage } from "@opencode/core/session/message"
-import { Permission } from "@opencode/core/permission"
-import { SessionInboxTable, SessionTable } from "@opencode/core/session/sql"
-import { AbsolutePath } from "@opencode/schema/schema"
-import { Tool } from "@opencode/schema/tool"
-import { Tool as ToolRegistry } from "@opencode/core/tool"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Automation } from "@canarycode/core/automation"
+import { AutomationTable } from "@canarycode/core/automation/sql"
+import { Agent } from "@canarycode/core/agent"
+import { Bus } from "@canarycode/core/bus"
+import { Config } from "@canarycode/core/config"
+import { Database } from "@canarycode/core/database/database"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { LocationServiceMap } from "@canarycode/core/location-service-map"
+import { LocationLifecycle } from "@canarycode/core/location-lifecycle"
+import { LocationActivity } from "@canarycode/core/location-activity"
+import { Mcp } from "@canarycode/core/mcp/index"
+import { McpClient } from "@canarycode/core/mcp/client"
+import { Plugin } from "@canarycode/core/plugin"
+import { PluginHooks } from "@canarycode/core/plugin/hooks"
+import { PluginSupervisor } from "@canarycode/core/plugin/supervisor"
+import { Session } from "@canarycode/core/session"
+import { SessionExecution } from "@canarycode/core/session/execution"
+import { SessionProjector } from "@canarycode/core/session/projector"
+import { SessionMessage } from "@canarycode/core/session/message"
+import { Permission } from "@canarycode/core/permission"
+import { SessionInboxTable, SessionTable } from "@canarycode/core/session/sql"
+import { AbsolutePath } from "@canarycode/schema/schema"
+import { Tool } from "@canarycode/schema/tool"
+import { Tool as ToolRegistry } from "@canarycode/core/tool"
+import { Document, Info } from "@canarycode/schema/config"
+import { ConfigExperimental } from "@canarycode/schema/config/experimental"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
 import { Clock, Context, Duration, Effect, Fiber, Latch, Layer, Schedule, Schema } from "effect"
 import { TestClock } from "effect/testing"
 import { eq } from "drizzle-orm"
@@ -584,7 +584,7 @@ it.effect("validates permission, push capability and arguments before creating a
       sessionID,
       permissions: [
         {
-          action: "opencode_watch_mcp_event",
+          action: "canarycode_watch_mcp_event",
           resource: "ci",
           effect: "deny",
         },
@@ -762,7 +762,7 @@ for (const stop of ["terminated", "permission revoked", "expired"]) {
             sessionID,
             permissions: [
               {
-                action: "opencode_watch_mcp_event",
+                action: "canarycode_watch_mcp_event",
                 resource: "ci",
                 effect: "deny",
               },

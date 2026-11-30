@@ -1,16 +1,16 @@
 import path from "node:path"
 import { expect } from "bun:test"
-import { OpenCode } from "@opencode/client"
+import { CanaryCode } from "@canarycode/client"
 import { Effect } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { ServerFetch } from "../src/fetch"
 
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("canarycode:secret")}`
 
 const client = (handler: (request: Request) => Promise<Response>, headers?: Record<string, string>) =>
-  OpenCode.make({
-    baseUrl: "http://opencode.local",
+  CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     headers,
     fetch: Object.assign((input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)), {
       preconnect: fetch.preconnect,
@@ -23,7 +23,7 @@ const subscribe = async (
   query: string,
   headers: Record<string, string> = { authorization },
 ) => {
-  const response = await handler(new Request(`http://opencode.local/api/event?${query}`, { headers }))
+  const response = await handler(new Request(`http://canarycode.local/api/event?${query}`, { headers }))
   const reader = response.body?.pipeThrough(new TextDecoderStream()).getReader()
   const frames: string[] = []
   let buffer = ""
@@ -46,11 +46,11 @@ const subscribe = async (
 
 it.live("syncs a space through the API and follows it on the event stream, across a restart", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-space-api-")).path
+    const dir = (yield* tmpdirScoped("canarycode-space-api-")).path
     const boot = ServerFetch.make({
       app: { version: "test" },
       password: "secret",
-      database: { path: path.join(dir, "opencode.db") },
+      database: { path: path.join(dir, "canarycode.db") },
       config: {
         directory: dir,
         project: false,
@@ -192,7 +192,7 @@ it.live("syncs a space through the API and follows it on the event stream, acros
           expect((await subscribe(handler, "", {})).status).toBe(401)
           const post = (path: string, body: unknown) =>
             handler(
-              new Request(`http://opencode.local/api/experimental/space/${path}`, {
+              new Request(`http://canarycode.local/api/experimental/space/${path}`, {
                 method: "POST",
                 headers: { authorization, "content-type": "application/json" },
                 body: JSON.stringify(body),
@@ -329,11 +329,11 @@ it.live("syncs a space through the API and follows it on the event stream, acros
 
 it.live("two clients follow one space on their own streams, through unsubscribe and a reconnect", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-space-clients-")).path
+    const dir = (yield* tmpdirScoped("canarycode-space-clients-")).path
     const handler = yield* ServerFetch.make({
       app: { version: "test" },
       password: "secret",
-      database: { path: path.join(dir, "opencode.db") },
+      database: { path: path.join(dir, "canarycode.db") },
       config: { directory: dir, project: false, claude: false, content: "{}" },
       models: { fetch: false },
       fs: { filewatcher: false },

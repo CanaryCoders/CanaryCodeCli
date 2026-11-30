@@ -1,18 +1,18 @@
 export * as ConfigFlag from "./flag.js"
 
-/** The `OPENCODE_FLAGS` entry that enables all flags except opt-in-only flags, as in `all,-media_blob`. */
+/** The `CANARYCODE_FLAGS` entry that enables all flags except opt-in-only flags, as in `all,-media_blob`. */
 export const wildcard = "all"
 
 /**
  * Flags default to on in local and dev builds and off in releases, except for `optInOnly` flags, which must be
- * named explicitly in `experimental.<key>` or `OPENCODE_FLAGS`. Read a flag with Core's `Flag.enabled("<key>")`.
+ * named explicitly in `experimental.<key>` or `CANARYCODE_FLAGS`. Read a flag with Core's `Flag.enabled("<key>")`.
  */
 export const registry = {
-  todo: "Enable the experimental todowrite tool. Off by default in every build, including local and dev; opt in with OPENCODE_FLAGS=todo or experimental.todo: true.",
+  todo: "Enable the experimental todowrite tool. Off by default in every build, including local and dev; opt in with CANARYCODE_FLAGS=todo or experimental.todo: true.",
   media_blob: "Store new session media once in a deduplicated blob table instead of inline in every message row.",
   artifacts: "Enable experimental artifacts backed by pluggable providers.",
   console_watches:
-    "Watch Slack threads, GitHub pull requests, issues, commits and Actions runs, and the workspace's MCP servers' events through OpenCode Console, and wake sessions when they change.",
+    "Watch Slack threads, GitHub pull requests, issues, commits and Actions runs, and the workspace's MCP servers' events through CanaryCode Console, and wake sessions when they change.",
   model_speeds:
     "Offer a model's faster and slower service tiers (fast, flex…) as speeds of that model: one entry in the model picker with a speed selector, instead of a separate entry per tier such as gpt-5.5-fast.",
   full_codemode: "Enable the full Code Mode work in progress.",
@@ -22,15 +22,15 @@ export const registry = {
   home_memory:
     "Give sessions a shared global memory/, docs/ and scripts/ workspace the agent can use freely, tidied by a daily maintenance session that reads recent conversations across projects.",
   project_overlay:
-    "Load a personal config dir for each project from ~/.config/opencode/project/<project-id>/, read like an extra .opencode dir that ranks above the repo's own.",
-  opencode_api:
-    'Let Code Mode scripts call the OpenCode HTTP API with fetch("opencode:///api/..."), in-process and already signed in, with calls checked as the equivalent opencode api shell command. On by default in local and dev builds and unavailable in releases.',
+    "Load a personal config dir for each project from ~/.config/canarycode/project/<project-id>/, read like an extra .canarycode dir that ranks above the repo's own.",
+  canarycode_api:
+    'Let Code Mode scripts call the CanaryCode HTTP API with fetch("canarycode:///api/..."), in-process and already signed in, with calls checked as the equivalent canarycode api shell command. On by default in local and dev builds and unavailable in releases.',
   mcp_skills:
     "Load skills from MCP servers that offer them (the io.modelcontextprotocol/skills extension), named <server>:<skill>. A server that offers skills no longer has its instructions included.",
   compaction_jobs:
     "List a session's subagents, with their session IDs, and its running background jobs in its compaction checkpoints, so the agent can still continue or account for them after compacting.",
   sqlite_fts:
-    "Build an SQLite full-text index of session titles and message text in the background, and enable the opencode.session.search and opencode.session.read tools. The index covers every session in the database and starts while any loaded location enables it; SQLite keeps it current from then on, also after this is turned off.",
+    "Build an SQLite full-text index of session titles and message text in the background, and enable the canarycode.session.search and canarycode.session.read tools. The index covers every session in the database and starts while any loaded location enables it; SQLite keeps it current from then on, also after this is turned off.",
   browser_stream_tunnel:
     "Stream remote desktop browser TCP traffic over one prewarmed, ticket-authenticated binary WebSocket per live browser attachment instead of per-chunk RPC.",
 } as const satisfies Record<string, string>
@@ -41,5 +41,5 @@ export const ui: readonly Key[] = ["full_codemode"]
 
 export const optInOnly: ReadonlySet<Key> = new Set(["todo"])
 
-/** Flags that stay off outside local and dev builds, whatever `OPENCODE_FLAGS` or config say. */
-export const localOnly: ReadonlySet<Key> = new Set(["opencode_api"])
+/** Flags that stay off outside local and dev builds, whatever `CANARYCODE_FLAGS` or config say. */
+export const localOnly: ReadonlySet<Key> = new Set(["canarycode_api"])

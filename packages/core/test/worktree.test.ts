@@ -4,29 +4,29 @@ import fs from "fs/promises"
 import path from "path"
 import { and, eq, isNull } from "drizzle-orm"
 import { Context, Effect, Exit, Fiber, Layer, Queue, Scope, Stream } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Git } from "@opencode/core/git"
-import { Database } from "@opencode/core/database/database"
-import { Bus } from "@opencode/core/bus"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Worktree } from "@opencode/core/worktree"
-import { WorktreeStrategies } from "@opencode/core/worktree/strategies"
-import { WorktreeDirectory } from "@opencode/core/worktree/directory"
-import { WorktreeTable } from "@opencode/core/worktree/sql"
-import { WorktreeGit } from "@opencode/core/worktree/git"
-import { EnvironmentHost } from "@opencode/core/environment/host"
-import { Location } from "@opencode/core/location"
-import { Global } from "@opencode/util/global"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Config } from "@opencode/core/config"
-import { ConfigNormalize } from "@opencode/core/config/normalize"
-import { ConfigObservers } from "@opencode/core/config/plugin/observers"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { EventManifest } from "@opencode/schema/event-manifest"
-import { Workspace } from "@opencode/schema/workspace"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Git } from "@canarycode/core/git"
+import { Database } from "@canarycode/core/database/database"
+import { Bus } from "@canarycode/core/bus"
+import { Project } from "@canarycode/core/project"
+import { ProjectTable } from "@canarycode/core/project/sql"
+import { Worktree } from "@canarycode/core/worktree"
+import { WorktreeStrategies } from "@canarycode/core/worktree/strategies"
+import { WorktreeDirectory } from "@canarycode/core/worktree/directory"
+import { WorktreeTable } from "@canarycode/core/worktree/sql"
+import { WorktreeGit } from "@canarycode/core/worktree/git"
+import { EnvironmentHost } from "@canarycode/core/environment/host"
+import { Location } from "@canarycode/core/location"
+import { Global } from "@canarycode/util/global"
+import { FSUtil } from "@canarycode/util/fs-util"
+import { Config } from "@canarycode/core/config"
+import { ConfigNormalize } from "@canarycode/core/config/normalize"
+import { ConfigObservers } from "@canarycode/core/config/plugin/observers"
+import { Document, Event, Info } from "@canarycode/schema/config"
+import { EventManifest } from "@canarycode/schema/event-manifest"
+import { Workspace } from "@canarycode/schema/workspace"
 import { host } from "./plugin/host"
 import { initRepo } from "./fixture/git"
 import { tmpdir, tmpdirScoped } from "./fixture/tmpdir"
@@ -263,7 +263,7 @@ describe("Worktree", () => {
         await $`git remote add origin git@github.com:owner/repo.git`.cwd(main).quiet()
         await $`git clone --no-hardlinks ${main} ${clone}`.quiet()
         await $`git remote set-url origin https://github.com/owner/repo.git`.cwd(clone).quiet()
-        await $`git -c user.name=Test -c user.email=test@opencode.test -c commit.gpgsign=false commit --allow-empty -m clone`
+        await $`git -c user.name=Test -c user.email=test@canarycode.test -c commit.gpgsign=false commit --allow-empty -m clone`
           .cwd(clone)
           .quiet()
       })
@@ -278,7 +278,7 @@ describe("Worktree", () => {
       yield* config.setEntries([
         new Document({
           type: "document",
-          path: abs(path.join(root.path, "global/opencode.json")),
+          path: abs(path.join(root.path, "global/canarycode.json")),
           info: new Info({ worktree: { directory: ".lane/trees" } }),
         }),
       ])
@@ -287,7 +287,7 @@ describe("Worktree", () => {
         projectID: initial.id,
         commands: {
           start:
-            "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.OPENCODE_WORKTREE_BASE, process.env.OPENCODE_WORKTREE_PATH, process.cwd()]))\"",
+            "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.CANARYCODE_WORKTREE_BASE, process.env.CANARYCODE_WORKTREE_PATH, process.cwd()]))\"",
         },
       })
 
@@ -848,12 +848,12 @@ describe("Worktree", () => {
       const documents = [
         new Document({
           type: "document",
-          path: abs(path.join(input.root.path, "opencode.json")),
+          path: abs(path.join(input.root.path, "canarycode.json")),
           info: new Info({ worktree: { directory: "outer" } }),
         }),
         new Document({
           type: "document",
-          path: abs(path.join(input.root.path, "nested/opencode.json")),
+          path: abs(path.join(input.root.path, "nested/canarycode.json")),
           info: new Info({ worktree: { directory: "copies" } }),
         }),
       ]
@@ -904,7 +904,7 @@ describe("Worktree", () => {
         yield* config.setEntries([
           new Document({
             type: "document",
-            path: abs(path.join(home, ".config/opencode/opencode.json")),
+            path: abs(path.join(home, ".config/canarycode/canarycode.json")),
             info: new Info({ worktree: { directory } }),
           }),
         ])

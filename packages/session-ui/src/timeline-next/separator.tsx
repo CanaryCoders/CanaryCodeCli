@@ -1,5 +1,5 @@
-import { hasProviderIcon, ProviderIcon } from "@opencode/ui/provider-icon"
-import { Tooltip } from "@opencode/ui/tooltip"
+import { hasProviderIcon, ProviderIcon } from "@canarycode/ui/provider-icon"
+import { Tooltip } from "@canarycode/ui/tooltip"
 import { Show } from "solid-js"
 
 /**

@@ -1,4 +1,4 @@
-import type { SessionInfo } from "@opencode/client/promise"
+import type { SessionInfo } from "@canarycode/client/promise"
 import { DragDropProvider } from "@dnd-kit/solid"
 import { createMemo, createSignal, Match, onCleanup, onMount, Show, Switch, type JSX } from "solid-js"
 import {

@@ -1,7 +1,7 @@
 import type { Locator, Page } from "@playwright/test"
 import { expect, sourceURL, story } from "../../stories/playwright/story"
 import type { ParentProps } from "solid-js"
-import type { Command } from "@opencode/plugin/gui"
+import type { Command } from "@canarycode/plugin/gui"
 import type { Item } from "../src/runtime/plugin/host"
 
 const source = (path: string) => sourceURL(new URL(path, import.meta.url))

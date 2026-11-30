@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/site",
+  "name": "@canarycode/site",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -23,9 +23,9 @@
   "dependencies": {
     "@ibm/plex": "6.4.1",
     "@kitlangton/rolling-number": "0.4.1",
-    "@opencode/nav-menus": "workspace:*",
-    "@opencode/locale": "workspace:*",
-    "@opencode/ui": "workspace:*",
+    "@canarycode/nav-menus": "workspace:*",
+    "@canarycode/locale": "workspace:*",
+    "@canarycode/ui": "workspace:*",
     "@solidjs/meta": "catalog:",
     "@solidjs/router": "catalog:",
     "@solidjs/start": "catalog:",

@@ -1,6 +1,6 @@
 export * as SkillInstructions from "./instructions.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import type { PermissionPolicy } from "../permission/policy.js"
 import { Skill } from "../skill.js"
@@ -50,7 +50,7 @@ export interface Interface {
   readonly load: (policy: PermissionPolicy.Policy) => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SkillInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/SkillInstructions") {}
 
 const layer = Layer.effect(
   Service,

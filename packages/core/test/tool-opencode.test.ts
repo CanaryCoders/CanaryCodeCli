@@ -1,24 +1,24 @@
 import { expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { Database } from "@opencode/core/database/database"
-import { Environment } from "@opencode/core/environment/index"
-import { Location } from "@opencode/core/location"
-import { Permission } from "@opencode/core/permission"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { Tool } from "@opencode/core/tool"
-import { OpenCodeTools } from "@opencode/core/tool/plugin/opencode"
-import { WorktreeTable } from "@opencode/core/worktree/sql"
-import { WorktreeStrategies } from "@opencode/core/worktree/strategies"
-import { Workspace } from "@opencode/core/workspace"
-import { Model } from "@opencode/schema/model"
+import { Database } from "@canarycode/core/database/database"
+import { Environment } from "@canarycode/core/environment/index"
+import { Location } from "@canarycode/core/location"
+import { Permission } from "@canarycode/core/permission"
+import { Plugin } from "@canarycode/core/plugin"
+import { PluginHooks } from "@canarycode/core/plugin/hooks"
+import { PluginHost } from "@canarycode/core/plugin/host"
+import { Project } from "@canarycode/core/project"
+import { ProjectTable } from "@canarycode/core/project/sql"
+import { Provider } from "@canarycode/core/provider"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Session } from "@canarycode/core/session"
+import { Tool } from "@canarycode/core/tool"
+import { CanaryCodeTools } from "@canarycode/core/tool/plugin/canarycode"
+import { WorktreeTable } from "@canarycode/core/worktree/sql"
+import { WorktreeStrategies } from "@canarycode/core/worktree/strategies"
+import { Workspace } from "@canarycode/core/workspace"
+import { Model } from "@canarycode/schema/model"
 import { Effect, Layer } from "effect"
 import { initRepo } from "./fixture/git"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -84,7 +84,7 @@ it.effect("groups available models by provider with paging", () =>
         model.enabled = false
       })
     })
-    yield* OpenCodeTools.Plugin.effect(pluginHost)
+    yield* CanaryCodeTools.Plugin.effect(pluginHost)
     // The caller runs on `test`, which sorts first despite `other` coming earlier alphabetically.
     const session = yield* sessions.create({
       location: Location.Ref.make({ directory: location.directory }),
@@ -99,7 +99,7 @@ it.effect("groups available models by provider with paging", () =>
           type: "tool-call",
           id: `call-${JSON.stringify(input)}`,
           name: "execute",
-          input: { code: `return await tools.opencode.models(${JSON.stringify(input)})` },
+          input: { code: `return await tools.canarycode.models(${JSON.stringify(input)})` },
         },
       }).pipe(Effect.map((result) => JSON.parse(result.content?.[0]?.type === "text" ? result.content[0].text : "")))
 
@@ -202,7 +202,7 @@ worktreeIt.live("creates, lists, and removes worktrees for the plugin's project"
       .run()
       .pipe(Effect.orDie)
     yield* strategies.transform((editor) => editor.configure({ directory: AbsolutePath.make(parent.path) }))
-    yield* OpenCodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
+    yield* CanaryCodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
     const session = yield* sessions.create({ location: Location.Ref.make({ directory: location.directory }) })
     const registry = yield* Tool.Service
     const program = (code: string) =>
@@ -212,7 +212,7 @@ worktreeIt.live("creates, lists, and removes worktrees for the plugin's project"
         call: { type: "tool-call", id: `call-${code}`, name: "execute", input: { code } },
       })
     const call = (name: string, input: Record<string, unknown>) =>
-      program(`return await tools.opencode.${name}(${JSON.stringify(input)})`)
+      program(`return await tools.canarycode.${name}(${JSON.stringify(input)})`)
     const run = (name: string, input: Record<string, unknown>) =>
       call(name, input).pipe(
         Effect.map((result) => JSON.parse(result.content?.[0]?.type === "text" ? result.content[0].text : "")),
@@ -253,7 +253,7 @@ worktreeIt.live("creates, lists, and removes worktrees for the plugin's project"
     })
     expect(
       yield* program(
-        `try { await tools.opencode.worktree_remove(${JSON.stringify({ directory })}) } catch (error) { return error.message }`,
+        `try { await tools.canarycode.worktree_remove(${JSON.stringify({ directory })}) } catch (error) { return error.message }`,
       ),
     ).toMatchObject({ content: [{ type: "text", text: "Keep this worktree" }] })
     expect(yield* Effect.promise(() => Bun.file(path.join(directory, ".git")).exists())).toBe(true)
@@ -280,12 +280,12 @@ it.effect("adapts the worktree session_move hint to execute, direct tools, or ne
   Effect.gen(function* () {
     const plugins = yield* Plugin.Service
     const hooks = yield* PluginHooks.Service
-    yield* OpenCodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
+    yield* CanaryCodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
     const model = Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("alpha") })
     const trigger = (tools: Record<string, { description: string; input: Record<string, never> }>) =>
       hooks
         .trigger("session", "context", {
-          sessionID: Session.ID.make("ses_opencode_hint"),
+          sessionID: Session.ID.make("ses_canarycode_hint"),
           agent: toolIdentity.agent,
           model,
           system: [],
@@ -296,16 +296,16 @@ it.effect("adapts the worktree session_move hint to execute, direct tools, or ne
         .pipe(Effect.map((event) => event.system.map((part) => part.text)))
 
     expect(yield* trigger({ execute: { description: "execute", input: {} } })).toEqual([
-      "When you create a worktree outside the current working directory and intend to use it as your primary working directory, consider using `execute` to call `tools.opencode.session.move` and make the worktree the session's working directory.",
+      "When you create a worktree outside the current working directory and intend to use it as your primary working directory, consider using `execute` to call `tools.canarycode.session.move` and make the worktree the session's working directory.",
     ])
-    expect(yield* trigger({ opencode_session_move: { description: "move", input: {} } })).toEqual([
-      "When you create a worktree outside the current working directory and intend to use it as your primary working directory, consider calling `opencode_session_move` to make the worktree the session's working directory.",
+    expect(yield* trigger({ canarycode_session_move: { description: "move", input: {} } })).toEqual([
+      "When you create a worktree outside the current working directory and intend to use it as your primary working directory, consider calling `canarycode_session_move` to make the worktree the session's working directory.",
     ])
     expect(yield* trigger({ read: { description: "read", input: {} } })).toEqual([])
   }),
 )
 
-const confinedID = Workspace.ID.make("wrk_opencode_tools")
+const confinedID = Workspace.ID.make("wrk_canarycode_tools")
 const confinedDirectory = AbsolutePath.make("/workspace")
 const confined = testEffect(
   makePluginTestLayer(undefined, undefined, [
@@ -334,20 +334,20 @@ confined.effect("withholds session moves and worktrees from a confined workspace
     const plugins = yield* Plugin.Service
     const hooks = yield* PluginHooks.Service
     const model = Model.Ref.make({ providerID: Provider.ID.make("test"), id: Model.ID.make("alpha") })
-    yield* OpenCodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
+    yield* CanaryCodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
 
     const snapshot = yield* (yield* Tool.Service).snapshot()
     const paths = snapshot.codeModeCatalog ? codeModeListings(snapshot.codeModeCatalog).map((entry) => entry.path) : []
-    expect(paths).toContain("opencode.session.rename")
-    expect(paths).toContain("opencode.models")
-    expect(paths).not.toContain("opencode.session.move")
-    expect(paths).not.toContain("opencode.worktree_create")
-    expect(paths).not.toContain("opencode.worktree_list")
-    expect(paths).not.toContain("opencode.worktree_remove")
+    expect(paths).toContain("canarycode.session.rename")
+    expect(paths).toContain("canarycode.models")
+    expect(paths).not.toContain("canarycode.session.move")
+    expect(paths).not.toContain("canarycode.worktree_create")
+    expect(paths).not.toContain("canarycode.worktree_list")
+    expect(paths).not.toContain("canarycode.worktree_remove")
 
     // The worktree hint names tools this environment does not register.
     const event = yield* hooks.trigger("session", "context", {
-      sessionID: Session.ID.make("ses_opencode_confined"),
+      sessionID: Session.ID.make("ses_canarycode_confined"),
       agent: toolIdentity.agent,
       model,
       system: [],
@@ -364,7 +364,7 @@ it.effect("refuses to move a session that belongs to a workspace environment", (
     const plugins = yield* Plugin.Service
     const sessions = yield* Session.Service
     const location = yield* Location.Service
-    yield* OpenCodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
+    yield* CanaryCodeTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
     const caller = yield* sessions.create({ location: Location.Ref.make({ directory: location.directory }) })
     const sandboxed = yield* sessions.create({
       location: Location.Ref.make({ directory: confinedDirectory, workspaceID: confinedID }),
@@ -381,7 +381,7 @@ it.effect("refuses to move a session that belongs to a workspace environment", (
           id: "call-move-workspace-session",
           name: "execute",
           input: {
-            code: `return await tools.opencode.session.move({ sessionID: ${JSON.stringify(sandboxed.id)}, directory: ${JSON.stringify(location.directory)} })`,
+            code: `return await tools.canarycode.session.move({ sessionID: ${JSON.stringify(sandboxed.id)}, directory: ${JSON.stringify(location.directory)} })`,
           },
         },
       }),

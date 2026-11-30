@@ -3,10 +3,10 @@ export * as ToolOutput from "./tool-output.js"
 import path from "path"
 import type { Tool } from "./tool.js"
 import { Context, Duration, Effect, Layer, Queue } from "effect"
-import { makeGlobalNode, makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { Identifier } from "@opencode/schema/identifier"
+import { makeGlobalNode, makeLocationNode } from "@canarycode/util/effect/app-node"
+import { FSUtil } from "@canarycode/util/fs-util"
+import { Global } from "@canarycode/util/global"
+import { Identifier } from "@canarycode/schema/identifier"
 import { FileRetention } from "./file-retention.js"
 import { State } from "./state.js"
 
@@ -35,9 +35,9 @@ export interface Interface extends State.Transformable<Editor> {
   readonly cleanup: () => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ToolOutput") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/ToolOutput") {}
 
-class Cleanup extends Context.Service<Cleanup, { readonly wake: () => void }>()("@opencode/ToolOutputCleanup") {}
+class Cleanup extends Context.Service<Cleanup, { readonly wake: () => void }>()("@canarycode/ToolOutputCleanup") {}
 
 const listToolOutputs = (fs: FSUtil.Interface, directory: string) =>
   fs.readDirectory(directory).pipe(

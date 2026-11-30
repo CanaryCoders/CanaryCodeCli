@@ -65,7 +65,7 @@ describe("OpenAI Chat route", () => {
 
   it.effect("replaces characters providers reject in replayed names of undeclared tool calls", () =>
     Effect.gen(function* () {
-      const invented = ToolCallPart.make({ id: "call_1", name: "opencode.session.search", input: {} })
+      const invented = ToolCallPart.make({ id: "call_1", name: "canarycode.session.search", input: {} })
       const declared = ToolCallPart.make({ id: "call_2", name: "weather.get", input: {} })
       const prepared = yield* compileRequest(
         ai.request({
@@ -85,7 +85,7 @@ describe("OpenAI Chat route", () => {
       expect(prepared.body.messages[0]).toMatchObject({
         role: "assistant",
         tool_calls: [
-          { id: "call_1", function: { name: "opencode_session_search" } },
+          { id: "call_1", function: { name: "canarycode_session_search" } },
           { id: "call_2", function: { name: "weather.get" } },
         ],
       })
@@ -133,7 +133,7 @@ describe("OpenAI Chat route", () => {
       )
       const azure = yield* compileRequest(
         ai.request({
-          model: Azure.configure({ baseURL: "https://opencode-test.openai.azure.com/openai/", apiKey: "test" }).chat(
+          model: Azure.configure({ baseURL: "https://canarycode-test.openai.azure.com/openai/", apiKey: "test" }).chat(
             "gpt-4o-mini",
           ),
           prompt: "Hello",
@@ -529,7 +529,7 @@ describe("OpenAI Chat route", () => {
     LLMClient.generate({
       ...request,
       model: Azure.configure({
-        baseURL: "https://opencode-test.openai.azure.com/openai/",
+        baseURL: "https://canarycode-test.openai.azure.com/openai/",
         apiKey: "azure-key",
         headers: { authorization: "Bearer stale" },
       }).chat("gpt-4o-mini"),
@@ -538,7 +538,7 @@ describe("OpenAI Chat route", () => {
         dynamicResponse((input) =>
           Effect.gen(function* () {
             const web = yield* HttpClientRequest.toWeb(input.request).pipe(Effect.orDie)
-            expect(web.url).toBe("https://opencode-test.openai.azure.com/openai/v1/chat/completions?api-version=v1")
+            expect(web.url).toBe("https://canarycode-test.openai.azure.com/openai/v1/chat/completions?api-version=v1")
             expect(web.headers.get("api-key")).toBe("azure-key")
             expect(web.headers.get("authorization")).toBeNull()
             return input.respond(sseEvents(deltaChunk({}, "stop")), {
@@ -663,7 +663,7 @@ describe("OpenAI Chat route", () => {
       const id = `call_${"a".repeat(48)}`
       const models = [
         model,
-        Azure.configure({ baseURL: "https://opencode-test.openai.azure.com/openai/", apiKey: "test" }).chat("gpt-4o"),
+        Azure.configure({ baseURL: "https://canarycode-test.openai.azure.com/openai/", apiKey: "test" }).chat("gpt-4o"),
       ]
 
       yield* Effect.forEach(models, (selected) =>
@@ -1362,7 +1362,7 @@ describe("OpenAI Chat route", () => {
           fixedResponse(
             sseEvents(
               deltaChunk({ content: "Hello" }, "stop"),
-              usageChunk({ prompt_tokens: 5, completion_tokens: 2, cost: 0, opencode: { allowance: 0.0042 } }),
+              usageChunk({ prompt_tokens: 5, completion_tokens: 2, cost: 0, canarycode: { allowance: 0.0042 } }),
             ),
           ),
         ),
@@ -1415,7 +1415,7 @@ describe("OpenAI Chat route", () => {
           fixedResponse(
             sseEvents(
               deltaChunk({ content: "Hello" }, "stop"),
-              usageChunk({ prompt_tokens: 5, completion_tokens: 2, cost: -1, opencode: { allowance: "lots" } }),
+              usageChunk({ prompt_tokens: 5, completion_tokens: 2, cost: -1, canarycode: { allowance: "lots" } }),
             ),
           ),
         ),

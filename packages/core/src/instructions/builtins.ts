@@ -1,8 +1,8 @@
 export * as InstructionBuiltIns from "./builtins.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import { Context, DateTime, Effect, Layer, Schema } from "effect"
-import { Global } from "@opencode/util/global"
+import { Global } from "@canarycode/util/global"
 import { Location } from "../location.js"
 import { Instructions } from "./index.js"
 
@@ -19,7 +19,7 @@ export interface Interface {
   readonly load: (input?: { readonly cwd?: Cwd }) => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/InstructionBuiltIns") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/InstructionBuiltIns") {}
 
 const layer = Layer.effect(
   Service,

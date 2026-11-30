@@ -1,5 +1,5 @@
 import { createEffect, createSignal } from "solid-js"
-import { Icon } from "@opencode/ui/icon"
+import { Icon } from "@canarycode/ui/icon"
 import { Checkbox, type CheckboxProps } from "./checkbox"
 
 const docs = `### Overview

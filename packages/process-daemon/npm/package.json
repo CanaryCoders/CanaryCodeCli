@@ -1,12 +1,12 @@
 {
   "name": "@opencode/pty",
   "version": "0.6.0",
-  "description": "Persistent PTY service for OpenCode",
+  "description": "Persistent PTY service for CanaryCode",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/anomalyco/canarycode.git",
     "directory": "packages/process-daemon/npm"
   },
   "exports": {

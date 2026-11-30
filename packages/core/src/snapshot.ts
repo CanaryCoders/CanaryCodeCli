@@ -1,17 +1,17 @@
 export * as Snapshot from "./snapshot.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import path from "path"
 import { Clock, Context, Effect, Fiber, Layer, Schema, Scope } from "effect"
-import { FileDiff } from "@opencode/schema/file-diff"
-import { FSUtil } from "@opencode/util/fs-util"
+import { FileDiff } from "@canarycode/schema/file-diff"
+import { FSUtil } from "@canarycode/util/fs-util"
 import { Environment } from "./environment/index.js"
 import { Git } from "./git.js"
-import { Global } from "@opencode/util/global"
+import { Global } from "@canarycode/util/global"
 import { Location } from "./location.js"
 import { AbsolutePath, RelativePath } from "./schema.js"
-import { ID } from "@opencode/schema/snapshot"
-import { Hash } from "@opencode/util/hash"
+import { ID } from "@canarycode/schema/snapshot"
+import { Hash } from "@canarycode/util/hash"
 import { State } from "./state.js"
 
 export { ID }
@@ -68,7 +68,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly restore: (input: RestoreInput) => Effect.Effect<void, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Snapshot") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Snapshot") {}
 
 const noop: Interface = {
   transform: () => Effect.succeed({ dispose: Effect.void }),

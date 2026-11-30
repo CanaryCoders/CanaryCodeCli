@@ -1,23 +1,23 @@
 import { NodeHttpServerRequest } from "@effect/platform-node"
 import { type WebSocket, WebSocketServer } from "@effect/platform-node-shared/NodeWS"
-import { App } from "@opencode/core/app"
-import { Config } from "@opencode/core/config"
-import { Environment } from "@opencode/core/environment/index"
-import { Flag } from "@opencode/core/flag"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { Frames } from "@opencode/core/machine/frames"
-import { Identity } from "@opencode/core/machine/identity"
-import { Iroh } from "@opencode/core/machine/iroh"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { Machines } from "@opencode/core/machine/machines"
-import { AbsolutePath } from "@opencode/core/schema"
-import { ConflictError, ForbiddenError, InvalidRequestError, MachineNotFoundError } from "@opencode/protocol/errors"
-import { isWebSocketUpgrade } from "@opencode/protocol/groups/machine"
-import type { Machine } from "@opencode/schema/machine"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Global } from "@opencode/util/global"
+import { App } from "@canarycode/core/app"
+import { Config } from "@canarycode/core/config"
+import { Environment } from "@canarycode/core/environment/index"
+import { Flag } from "@canarycode/core/flag"
+import { Location } from "@canarycode/core/location"
+import { LocationServiceMap } from "@canarycode/core/location-services"
+import { Frames } from "@canarycode/core/machine/frames"
+import { Identity } from "@canarycode/core/machine/identity"
+import { Iroh } from "@canarycode/core/machine/iroh"
+import { Join } from "@canarycode/core/machine/join"
+import { Link } from "@canarycode/core/machine/link"
+import { Machines } from "@canarycode/core/machine/machines"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { ConflictError, ForbiddenError, InvalidRequestError, MachineNotFoundError } from "@canarycode/protocol/errors"
+import { isWebSocketUpgrade } from "@canarycode/protocol/groups/machine"
+import type { Machine } from "@canarycode/schema/machine"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
+import { Global } from "@canarycode/util/global"
 import { Context, Effect, Latch, Layer, Option, Scope, Semaphore } from "effect"
 import { HttpMiddleware, type HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiSchema } from "effect/http-api"
@@ -53,7 +53,7 @@ export const CLOSE = 1008
  * Only for tests, as `Link.Fixed` is: called with the endpoint's `ws` server when it is made, so a test can count its
  * clients and watch a socket from the home's side. Production never sets it.
  */
-export const Watch = Context.Reference<(sockets: WebSocketServer) => void>("@opencode/MachineLink/Watch", {
+export const Watch = Context.Reference<(sockets: WebSocketServer) => void>("@canarycode/MachineLink/Watch", {
   defaultValue: () => () => {},
 })
 
@@ -76,7 +76,7 @@ export namespace MachinesFlag {
     readonly enabled: Effect.Effect<boolean>
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@opencode/MachineLink/MachinesFlag") {}
+  export class Service extends Context.Service<Service, Interface>()("@canarycode/MachineLink/MachinesFlag") {}
 
   export const node = makeGlobalNode({
     service: Service,

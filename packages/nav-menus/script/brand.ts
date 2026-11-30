@@ -5,7 +5,7 @@ const files = await Promise.all(
   (["transparent", "solid"] as const).flatMap((style) =>
     (["logo", "wordmark"] as const).flatMap((kind) =>
       (["light", "dark"] as const).map(async (tone) => {
-        const svg = await Bun.file(new URL(`opencode-${kind}-${style}-${tone}.svg`, source)).text()
+        const svg = await Bun.file(new URL(`canarycode-${kind}-${style}-${tone}.svg`, source)).text()
         return `  "${kind}-${style}-${tone}": ${JSON.stringify(svg.replace(/\n/g, "").trim())},`
       }),
     ),

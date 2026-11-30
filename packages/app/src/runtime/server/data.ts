@@ -1,8 +1,8 @@
-import type { Data } from "@opencode/client/solid"
-import { isSessionNotFoundError, type OpenCodeEvent, type SessionInfo } from "@opencode/client/promise"
+import type { Data } from "@canarycode/client/solid"
+import { isSessionNotFoundError, type CanaryCodeEvent, type SessionInfo } from "@canarycode/client/promise"
 import { onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
-import { uuid } from "@opencode/util/uuid"
+import { uuid } from "@canarycode/util/uuid"
 
 type SessionMutation = { readonly id: string; readonly type: "remove"; readonly sessionID: string }
 
@@ -21,7 +21,7 @@ const SESSION_EXECUTION_ENDED = [
   "session.execution.succeeded",
   "session.execution.failed",
   "session.execution.interrupted",
-] satisfies OpenCodeEvent["type"][]
+] satisfies CanaryCodeEvent["type"][]
 
 export function createDesktopData(input: { data: Data; remove: (sessionID: string) => Promise<void> }) {
   const mutation = createSessionMutations(input.remove)

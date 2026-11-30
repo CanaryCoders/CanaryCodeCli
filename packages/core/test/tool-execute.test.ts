@@ -1,21 +1,21 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { CodeModeDiffs } from "@opencode/core/codemode/diffs"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { CodeModeTool } from "@opencode/core/codemode/tool"
-import { ai, LanguageModel } from "@opencode/ai/effect"
-import { OpenAI } from "@opencode/ai/providers"
-import { compileRequest } from "@opencode/ai/testing"
-import { Location } from "@opencode/core/location"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Permission } from "@opencode/core/permission"
-import { Tool } from "@opencode/core/tool"
-import { definition, execute } from "@opencode/core/tool/runtime"
-import { Agent } from "@opencode/schema/agent"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
-import type { Info } from "@opencode/schema/tool"
+import { CodeModeDiffs } from "@canarycode/core/codemode/diffs"
+import { CodeModeApi } from "@canarycode/core/codemode/api"
+import { CodeModeTool } from "@canarycode/core/codemode/tool"
+import { ai, LanguageModel } from "@canarycode/ai/effect"
+import { OpenAI } from "@canarycode/ai/providers"
+import { compileRequest } from "@canarycode/ai/testing"
+import { Location } from "@canarycode/core/location"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Permission } from "@canarycode/core/permission"
+import { Tool } from "@canarycode/core/tool"
+import { definition, execute } from "@canarycode/core/tool/runtime"
+import { Agent } from "@canarycode/schema/agent"
+import { Session } from "@canarycode/schema/session"
+import { SessionMessage } from "@canarycode/schema/session-message"
+import type { Info } from "@canarycode/schema/tool"
 import { Context, Deferred, Effect, Fiber, Schema } from "effect"
 import { TestClock } from "effect/testing"
 import { codeModeServices } from "./fixture/codemode"
@@ -805,8 +805,8 @@ describe("fetch permissions", () => {
   })
 })
 
-describe("Code Mode opencode:// fetch", () => {
-  // Only the API and a Location, without the full_codemode file services: opencode:// doesn't need them.
+describe("Code Mode canarycode:// fetch", () => {
+  // Only the API and a Location, without the full_codemode file services: canarycode:// doesn't need them.
   const api = (handle: CodeModeApi.Interface["fetch"]) =>
     Context.make(CodeModeApi.Service, { fetch: handle }).pipe(
       Context.add(Location.Service, Location.Service.of(location({ directory: AbsolutePath.make("/workspace/demo") }))),
@@ -824,7 +824,7 @@ describe("Code Mode opencode:// fetch", () => {
             received.push({
               method: request.method,
               url: request.url,
-              directory: request.headers.get("x-opencode-directory"),
+              directory: request.headers.get("x-canarycode-directory"),
               body: await request.text(),
             })
             return Response.json({ ok: true })
@@ -832,13 +832,13 @@ describe("Code Mode opencode:// fetch", () => {
         ),
       ).execute(
         {
-          code: `const a = await (await fetch("opencode:///api/session/current/message?limit=1")).json()
-            const b = await (await fetch("opencode:///api/session", {
+          code: `const a = await (await fetch("canarycode:///api/session/current/message?limit=1")).json()
+            const b = await (await fetch("canarycode:///api/session", {
               method: "POST",
-              headers: { "x-opencode-directory": encodeURIComponent("/custom/dir") },
+              headers: { "x-canarycode-directory": encodeURIComponent("/custom/dir") },
               body: JSON.stringify({ title: "demo" }),
             })).json()
-            const c = await (await fetch("opencode:///api/vcs/status?location[directory]=/query/dir")).json()
+            const c = await (await fetch("canarycode:///api/vcs/status?location[directory]=/query/dir")).json()
             return [a.ok, b.ok, c.ok]`,
         },
         context,
@@ -849,26 +849,26 @@ describe("Code Mode opencode:// fetch", () => {
     expect(received).toEqual([
       {
         method: "GET",
-        url: `http://opencode.local/api/session/${context.sessionID}/message?limit=1`,
+        url: `http://canarycode.local/api/session/${context.sessionID}/message?limit=1`,
         directory: encodeURIComponent("/workspace/demo"),
         body: "",
       },
       {
         method: "POST",
-        url: "http://opencode.local/api/session",
+        url: "http://canarycode.local/api/session",
         directory: encodeURIComponent("/custom/dir"),
         body: JSON.stringify({ title: "demo" }),
       },
       {
         method: "GET",
-        url: "http://opencode.local/api/vcs/status?location[directory]=/query/dir",
+        url: "http://canarycode.local/api/vcs/status?location[directory]=/query/dir",
         directory: null,
         body: "",
       },
     ])
   })
 
-  test("asks as the opencode api command that would make the same call", async () => {
+  test("asks as the canarycode api command that would make the same call", async () => {
     const asked: Array<{ action: string; resources: ReadonlyArray<string>; save?: ReadonlyArray<string> }> = []
     const sent: Array<string> = []
     const handle = api((request) => Effect.sync(() => (sent.push(request.url), Response.json({ ok: true }))))
@@ -876,7 +876,7 @@ describe("Code Mode opencode:// fetch", () => {
       Effect.runPromise(
         createCodeMode(new Map(), permission, undefined, handle).execute(
           {
-            code: `try { await fetch("opencode:///api/session/current/prompt", { method: "POST", body: "{}" }); return "sent" } catch (e) { return e.message }`,
+            code: `try { await fetch("canarycode:///api/session/current/prompt", { method: "POST", body: "{}" }); return "sent" } catch (e) { return e.message }`,
           },
           context,
         ),
@@ -886,8 +886,8 @@ describe("Code Mode opencode:// fetch", () => {
     expect(asked).toEqual([
       expect.objectContaining({
         action: "shell",
-        resources: [`opencode api post /api/session/${context.sessionID}/prompt`],
-        save: ["opencode *"],
+        resources: [`canarycode api post /api/session/${context.sessionID}/prompt`],
+        save: ["canarycode *"],
       }),
     ])
     const denied = permissionService({
@@ -898,22 +898,22 @@ describe("Code Mode opencode:// fetch", () => {
     expect(sent).toHaveLength(1)
   })
 
-  test("accepts only opencode:///api/... URLs, reports a disabled API, and fails without one", async () => {
+  test("accepts only canarycode:///api/... URLs, reports a disabled API, and fails without one", async () => {
     const run = (code: string, api?: Context.Context<CodeModeTool.Api>) =>
       Effect.runPromise(createCodeMode(new Map(), allowAll, undefined, api).execute({ code }, context)).then(
         (result) => result.output.output,
       )
     const never = api(() => Effect.die("never sent"))
-    for (const url of ["opencode://api/session", "opencode:x@evil.com/api/info", "opencode:///openapi.json"])
+    for (const url of ["canarycode://api/session", "canarycode:x@evil.com/api/info", "canarycode:///openapi.json"])
       expect(await run(`try { await fetch(${JSON.stringify(url)}) } catch (e) { return e.message }`, never)).toContain(
-        "use opencode:///api/...",
+        "use canarycode:///api/...",
       )
     const disabled = Context.add(never, CodeModeApi.Service, CodeModeApi.disabled)
-    expect(await run(`try { await fetch("opencode:///api/info") } catch (e) { return e.message }`, disabled)).toContain(
-      "OPENCODE_FLAGS=opencode_api",
+    expect(await run(`try { await fetch("canarycode:///api/info") } catch (e) { return e.message }`, disabled)).toContain(
+      "CANARYCODE_FLAGS=canarycode_api",
     )
-    expect(await run(`try { await fetch("opencode:///api/info") } catch (e) { return e.message }`)).toContain(
-      "opencode:// URLs are unavailable",
+    expect(await run(`try { await fetch("canarycode:///api/info") } catch (e) { return e.message }`)).toContain(
+      "canarycode:// URLs are unavailable",
     )
   })
 })

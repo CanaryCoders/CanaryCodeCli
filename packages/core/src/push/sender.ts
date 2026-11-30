@@ -2,9 +2,9 @@ export * as PushSender from "./sender.js"
 
 import { Context, Effect, Layer, Option, Schema, Scope } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"
-import type { Push } from "@opencode/schema/push"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
+import type { Push } from "@canarycode/schema/push"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
+import { httpClient } from "@canarycode/util/effect/app-node-platform"
 import { KV } from "../kv.js"
 import { PushCrypto } from "./crypto.js"
 import { PushList } from "./list.js"
@@ -87,7 +87,7 @@ export interface Interface {
   readonly clearSession: (sessionID: string, time: number) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PushSender") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/PushSender") {}
 
 const maxMessageBytes = 2600
 const maxBodyChars = 200

@@ -1,4 +1,4 @@
-import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageInfo } from "@opencode/client/promise"
+import type { SessionMessageAssistant, SessionMessageAssistantTool, SessionMessageInfo } from "@canarycode/client/promise"
 import { Option, Schema } from "effect"
 import { currentToolError, currentToolInput, currentToolOutput } from "../message/current-tool-state"
 

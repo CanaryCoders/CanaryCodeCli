@@ -1,4 +1,4 @@
-// The Go upsell hero: the OpenCode GO letters on a dot grid. Lightspeed brings GO in from far away, and the
+// The Go upsell hero: the CanaryCode GO letters on a dot grid. Lightspeed brings GO in from far away, and the
 // warp's brake settles into a ring that the Ripple loop then continues. Every frame is a pure function of art
 // time `t` (ms since the dialog opened), so the reduced-motion still is just one chosen frame.
 
@@ -22,7 +22,7 @@ const PITCH = 8
 // How much light the letters' counters (shadow cells, holes, the gap) take, as a fraction of the strokes'.
 const COUNTER = 0.15
 
-// The OpenCode pixel letters (packages/tui/src/logo.ts `go`): 4×5 units per letter, s = shadow.
+// The CanaryCode pixel letters (packages/tui/src/logo.ts `go`): 4×5 units per letter, s = shadow.
 const GO = ["GGGG.OOOO", "G....O..O", "GsGG.OssO", "GssG.OssO", "GGGG.OOOO"]
 
 const LOGO_COLS = 18
@@ -634,7 +634,7 @@ export function mountGoUpsellHero(canvas: HTMLCanvasElement) {
   // One event object for every frame, so the loop allocates nothing.
   const frame = { type: "frame" as const, attempt: 0, now: 0 }
 
-  // The app's Reduce Motion setting overrides the system preference, as in @opencode/ui/motion/reduced.
+  // The app's Reduce Motion setting overrides the system preference, as in @canarycode/ui/motion/reduced.
   const reduced = () => {
     const value = document.documentElement.getAttribute("data-motion")
 

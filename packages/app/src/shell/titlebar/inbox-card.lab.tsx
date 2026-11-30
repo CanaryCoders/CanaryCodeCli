@@ -1,5 +1,5 @@
-import { Button } from "@opencode/ui/button"
-import { Menu } from "@opencode/ui/menu"
+import { Button } from "@canarycode/ui/button"
+import { Menu } from "@canarycode/ui/menu"
 import { createEffect, For, on, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -62,10 +62,10 @@ function SessionCardStory(props: {
           <InboxSessionCard
             project={
               props.projectKnown
-                ? { id: "lab-opencode", name: props.project, worktree: "/workspace/opencode", icon: { color: "blue" } }
+                ? { id: "lab-canarycode", name: props.project, worktree: "/workspace/canarycode", icon: { color: "blue" } }
                 : undefined
             }
-            directory={props.worktree ? "/workspace/opencode/worktrees/tooltip-status" : "/workspace/opencode"}
+            directory={props.worktree ? "/workspace/canarycode/worktrees/tooltip-status" : "/workspace/canarycode"}
             title={props.title}
             status={state.status}
             selected={state.selected}
@@ -116,7 +116,7 @@ export default {
     remote: false,
     branch: "dev",
     title: "Tooltip status on latest dev",
-    project: "opencode",
+    project: "canarycode",
     projectKnown: true,
     ageMinutes: 41,
     ageSeconds: 0,

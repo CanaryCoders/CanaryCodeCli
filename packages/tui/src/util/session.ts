@@ -1,5 +1,5 @@
-import type { JobInfo, ModelInfo, SessionMessageInfo } from "@opencode/client"
-import { lastAssistantWithUsage } from "@opencode/client/solid"
+import type { JobInfo, ModelInfo, SessionMessageInfo } from "@canarycode/client"
+import { lastAssistantWithUsage } from "@canarycode/client/solid"
 import { Locale } from "./locale"
 
 type SessionNode = {

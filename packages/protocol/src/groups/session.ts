@@ -1,15 +1,15 @@
-import { SessionMessage } from "@opencode/schema/session-message"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { PromptInput } from "@opencode/schema/prompt-input"
-import { Session } from "@opencode/schema/session"
-import { SessionStats } from "@opencode/schema/session-stats"
-import { TokenUsage } from "@opencode/schema/token-usage"
-import { Money } from "@opencode/schema/money"
-import { InstructionEntry } from "@opencode/schema/instruction-entry"
-import { Project } from "@opencode/schema/project"
-import { DateTimeUtcFromMillis, NonNegativeInt, optional, PositiveInt } from "@opencode/schema/schema"
-import { Event } from "@opencode/schema/event"
-import { SessionLegacy } from "@opencode/schema/session-legacy"
+import { SessionMessage } from "@canarycode/schema/session-message"
+import { SessionInbox } from "@canarycode/schema/session-inbox"
+import { PromptInput } from "@canarycode/schema/prompt-input"
+import { Session } from "@canarycode/schema/session"
+import { SessionStats } from "@canarycode/schema/session-stats"
+import { TokenUsage } from "@canarycode/schema/token-usage"
+import { Money } from "@canarycode/schema/money"
+import { InstructionEntry } from "@canarycode/schema/instruction-entry"
+import { Project } from "@canarycode/schema/project"
+import { DateTimeUtcFromMillis, NonNegativeInt, optional, PositiveInt } from "@canarycode/schema/schema"
+import { Event } from "@canarycode/schema/event"
+import { SessionLegacy } from "@canarycode/schema/session-legacy"
 import { Context, Schema, SchemaGetter, Struct } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiMiddleware, HttpApiSchema, OpenApi } from "effect/http-api"
 import {
@@ -30,15 +30,15 @@ import {
   SkillNotFoundError,
   UnknownError,
 } from "../errors.js"
-import { Agent } from "@opencode/schema/agent"
-import { Skill } from "@opencode/schema/skill"
-import { Model } from "@opencode/schema/model"
-import { Permission } from "@opencode/schema/permission"
-import { Location } from "@opencode/schema/location"
-import { SessionEvent } from "@opencode/schema/session-event"
-import { EventLog } from "@opencode/schema/event-log"
-import { FileDiff } from "@opencode/schema/file-diff"
-import { Form } from "@opencode/schema/form"
+import { Agent } from "@canarycode/schema/agent"
+import { Skill } from "@canarycode/schema/skill"
+import { Model } from "@canarycode/schema/model"
+import { Permission } from "@canarycode/schema/permission"
+import { Location } from "@canarycode/schema/location"
+import { SessionEvent } from "@canarycode/schema/session-event"
+import { EventLog } from "@canarycode/schema/event-log"
+import { FileDiff } from "@canarycode/schema/file-diff"
+import { Form } from "@canarycode/schema/form"
 import { PublicSessionMessage } from "./message.js"
 
 const SessionActive = Schema.Struct({
@@ -207,7 +207,7 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
             description: "Defaults to the server's working directory. Ignored when parentID is set.",
           }),
           metadata: Session.Metadata.pipe(Schema.optional).annotate({
-            description: "Opaque to OpenCode. Child sessions inherit the parent's metadata unless you pass your own.",
+            description: "Opaque to CanaryCode. Child sessions inherit the parent's metadata unless you pass your own.",
           }),
           permissions: Permission.Ruleset.pipe(Schema.optional).annotate({
             description:
@@ -760,7 +760,7 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
         },
         success: Schema.Struct({
           interrupted: Schema.Boolean.annotate({
-            description: "Whether an active execution owned by this OpenCode process was interrupted.",
+            description: "Whether an active execution owned by this CanaryCode process was interrupted.",
           }),
         }).annotate({ identifier: "SessionInterruptResponse" }),
         error: SessionNotFoundError,

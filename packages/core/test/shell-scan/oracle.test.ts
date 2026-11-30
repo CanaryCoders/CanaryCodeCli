@@ -38,7 +38,7 @@ function quote(source: string) {
 }
 
 function marker(index: number) {
-  return `__OPENCODE_SHELL_ORACLE_${index}__`
+  return `__CANARYCODE_SHELL_ORACLE_${index}__`
 }
 
 // Runs every source in its own subshell of one real shell process and returns each fixture's logged lines.
@@ -763,7 +763,7 @@ const directoryTemplates = ["cd >/dev/null TARGET", "cd 2>/dev/null TARGET", "cd
 
 beforeAll(async () => {
   if (process.platform === "win32") return
-  state.tmp = fs.mkdtempSync(path.join(os.tmpdir(), "opencode-shell-oracle-"))
+  state.tmp = fs.mkdtempSync(path.join(os.tmpdir(), "canarycode-shell-oracle-"))
   state.root = path.join(state.tmp, "work")
   const bin = path.join(state.root, "bin")
   state.target = path.join(state.root, "target")

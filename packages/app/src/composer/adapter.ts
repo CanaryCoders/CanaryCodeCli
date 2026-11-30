@@ -1,5 +1,5 @@
-import type { Data } from "@opencode/client/solid"
-import type { SessionMessageUser } from "@opencode/client/promise"
+import type { Data } from "@canarycode/client/solid"
+import type { SessionMessageUser } from "@canarycode/client/promise"
 import type { Accessor } from "solid-js"
 import type { ModelSelection } from "@/providers/models/selection"
 import type { ServerSDK } from "@/runtime/server/client"

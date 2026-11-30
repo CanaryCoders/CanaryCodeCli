@@ -1,6 +1,6 @@
 // A Cloudflare Worker for machine-noise-workerd.test.ts: noise.ts unchanged, bundled for workerd's nodejs_compat with
 // no shims. `POST /vectors` replays published Noise XX vectors plus an empty-plaintext round-trip across a rekey.
-import { Noise } from "@opencode/core/machine/noise"
+import { Noise } from "@canarycode/core/machine/noise"
 import { Result } from "effect"
 
 interface Vector {

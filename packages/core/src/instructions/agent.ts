@@ -1,6 +1,6 @@
 export * as AgentInstructions from "./agent.js"
 
-import { Agent } from "@opencode/schema/agent"
+import { Agent } from "@canarycode/schema/agent"
 import { Effect, Schema } from "effect"
 import { Instructions } from "./index.js"
 

@@ -12,7 +12,7 @@ export function content(prompt: LanguageModelV3Prompt): ContentBlock[] {
   const history = prompt.some((message) => message.role === "assistant" || message.role === "tool")
   for (const message of prompt) {
     if (message.role === "system") continue
-    // OpenCode sends the files a tool returned as a user message after the tool result.
+    // CanaryCode sends the files a tool returned as a user message after the tool result.
     const role = Fingerprint.isToolMedia(message) ? "tool" : message.role
     if (history) blocks.push({ type: "text", text: `<${role}>` })
     for (const part of message.content) {
@@ -53,7 +53,7 @@ function file(part: LanguageModelV3FilePart): ContentBlock {
     if (part.data instanceof URL) return { type: "image", source: { type: "url", url: part.data.href } }
     return { type: "image", source: { type: "base64", media_type: type, data: base64(part.data) } }
   }
-  // Throwing here would fail every later turn too, because the file stays in OpenCode's history.
+  // Throwing here would fail every later turn too, because the file stays in CanaryCode's history.
   const name = part.filename ? `${part.filename} (${type})` : type
   return { type: "text", text: `[${name} was left out: Claude Code cannot read this file type.]` }
 }

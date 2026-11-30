@@ -1,7 +1,7 @@
 import { createEffect, createSignal, splitProps } from "solid-js"
-import { Field } from "@opencode/ui/field"
-import { Icon } from "@opencode/ui/icon"
-import { Keybind } from "@opencode/ui/keybind"
+import { Field } from "@canarycode/ui/field"
+import { Icon } from "@canarycode/ui/icon"
+import { Keybind } from "@canarycode/ui/keybind"
 import { TextInput, type TextInputProps } from "./text-input"
 
 const docs = `### Overview

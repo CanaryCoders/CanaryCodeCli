@@ -1,8 +1,8 @@
 import { Effect, Option, Schema, Stream } from "effect"
 import path from "node:path"
-import { define } from "@opencode/plugin/effect/plugin"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { define } from "@canarycode/plugin/effect/plugin"
+import { FSUtil } from "@canarycode/util/fs-util"
+import { Global } from "@canarycode/util/global"
 import { Bus } from "../../bus.js"
 import { Credential } from "../../credential.js"
 import { Provider } from "../../provider.js"
@@ -52,7 +52,7 @@ function replaceVertexVars(value: string, project: string | undefined, location:
 }
 
 export const GoogleVertexPlugin = define({
-  id: "opencode.provider.google.vertex",
+  id: "canarycode.provider.google.vertex",
   effect: Effect.fn(function* (ctx) {
     const fs = yield* FSUtil.Service
     const credentials = yield* Credential.Service
@@ -165,10 +165,10 @@ export const GoogleVertexPlugin = define({
     yield* ctx.provider.transform((evt) => {
       for (const item of evt.list()) {
         if (
-          !item.provider.package.startsWith("@opencode/ai/providers/google-vertex") &&
+          !item.provider.package.startsWith("@canarycode/ai/providers/google-vertex") &&
           !(
             item.provider.id === Provider.ID.googleVertex &&
-            item.provider.package === "@opencode/ai/providers/openai-compatible"
+            item.provider.package === "@canarycode/ai/providers/openai-compatible"
           )
         )
           continue
@@ -193,10 +193,10 @@ export const GoogleVertexPlugin = define({
     yield* ctx.model.transform((models) => {
       for (const item of models.provider.list()) {
         if (
-          !item.provider.package.startsWith("@opencode/ai/providers/google-vertex") &&
+          !item.provider.package.startsWith("@canarycode/ai/providers/google-vertex") &&
           !(
             item.provider.id === Provider.ID.googleVertex &&
-            item.provider.package === "@opencode/ai/providers/openai-compatible"
+            item.provider.package === "@canarycode/ai/providers/openai-compatible"
           )
         )
           continue

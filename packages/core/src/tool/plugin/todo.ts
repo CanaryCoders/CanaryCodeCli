@@ -1,7 +1,7 @@
 export * as TodoTool from "./todo.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
+import { ToolFailure } from "@canarycode/ai/effect"
+import type { Context } from "@canarycode/plugin/effect/plugin"
 import { Effect, Schema } from "effect"
 import { Flag } from "../../flag.js"
 import { Permission } from "../../permission.js"
@@ -40,7 +40,7 @@ export const summarize = (todos: ReadonlyArray<Info>) => {
 }
 
 export const Plugin = {
-  id: "opencode.tool.todo",
+  id: "canarycode.tool.todo",
   effect: Effect.fn("TodoTool.Plugin")(function* (ctx: Context) {
     const permission = yield* Permission.Service
     const flags = yield* Flag.Service

@@ -14,7 +14,7 @@ story(
     await trigger.focus()
     await page.keyboard.press("Enter")
     await expect(search).toBeFocused()
-    await expect(rows.first()).toContainText("/Users/alex/work/opencode")
+    await expect(rows.first()).toContainText("/Users/alex/work/canarycode")
 
     // Hovering moves the highlight, never focus, so typing still reaches the search field.
     for (const index of [2, 3, 4, 5, 6, 7, 8]) {
@@ -42,11 +42,11 @@ story(
     await expect(search).toBeFocused()
     await page.keyboard.type("comp")
     await expect(rows).toHaveCount(1)
-    await expect(rows).toContainText("opencode-composer")
+    await expect(rows).toContainText("canarycode-composer")
 
     // The main checkout leads the list, so clearing the search and pressing Enter moves the session there.
     await search.fill("")
     await page.keyboard.press("Enter")
-    await expect(page.getByText("Session moved to /Users/alex/work/opencode", { exact: true })).toBeVisible()
+    await expect(page.getByText("Session moved to /Users/alex/work/canarycode", { exact: true })).toBeVisible()
   },
 )

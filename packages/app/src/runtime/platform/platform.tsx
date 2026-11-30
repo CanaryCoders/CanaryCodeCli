@@ -1,9 +1,9 @@
-import { createSimpleContext } from "@opencode/ui/context"
+import { createSimpleContext } from "@canarycode/ui/context"
 import type { AsyncStorage, SyncStorage } from "@solid-primitives/storage"
 import type { Accessor } from "solid-js"
 import type { DesktopMenuAction, DesktopZoomLevel } from "@/shell/commands/desktop-menu"
 import type { DraftStore } from "@/runtime/persistence/drafts"
-import type { Bridge } from "@opencode/plugin/gui/host"
+import type { Bridge } from "@canarycode/plugin/gui/host"
 
 type PickerPaths = string | string[] | null
 
@@ -90,7 +90,7 @@ type PlatformBase = {
   startFileDrag?(path: string): Promise<boolean>
 
   /**
-   * Observe `opencode://` links opened with the app (desktop only). Links that arrived before the first listener
+   * Observe `canarycode://` links opened with the app (desktop only). Links that arrived before the first listener
    * are delivered to it at once.
    */
   onDeepLinks?(listener: (urls: string[]) => void): () => void

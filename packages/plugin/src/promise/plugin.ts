@@ -1,6 +1,6 @@
-import type { OpenCodeClient } from "@opencode/client"
-import type { CredentialApi, ExperimentalGenerateApi, PluginApi } from "@opencode/client/promise/api"
-import type { Location } from "@opencode/schema/location"
+import type { CanaryCodeClient } from "@canarycode/client"
+import type { CredentialApi, ExperimentalGenerateApi, PluginApi } from "@canarycode/client/promise/api"
+import type { Location } from "@canarycode/schema/location"
 import type { PluginOptions } from "../options.js"
 import type { App } from "../app.js"
 import type { AgentDomain } from "./agent.js"
@@ -34,12 +34,12 @@ export interface Context {
   readonly credential: Pick<CredentialApi, "activate">
   readonly event: EventDomain
   readonly experimental: {
-    readonly terminal: Pick<OpenCodeClient["experimental"]["persistentPty"], "read">
+    readonly terminal: Pick<CanaryCodeClient["experimental"]["persistentPty"], "read">
     /** Stateless generation with a model and a prompt: no session, history or tools. Video jobs are server-only for now. */
     readonly generate: Omit<ExperimentalGenerateApi, "video">
     readonly artifact: ExperimentalArtifactDomain
     /** Create, list and delete automations. Creation fails while automations are off where they would run. */
-    readonly automation: Pick<OpenCodeClient["experimental"]["automation"], "create" | "list" | "delete">
+    readonly automation: Pick<CanaryCodeClient["experimental"]["automation"], "create" | "list" | "delete">
   }
   readonly integration: IntegrationDomain
   readonly mcp: MCPDomain

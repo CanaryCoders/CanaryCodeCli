@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm"
 import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core"
-import type { Space } from "@opencode/schema/space"
+import type { Space } from "@canarycode/schema/space"
 
 /**
  * Client-defined state, separate from the server's own `kv` table: one row per key with the revision of its last

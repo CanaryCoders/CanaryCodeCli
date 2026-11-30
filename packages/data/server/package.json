@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/data-server",
+  "name": "@canarycode/data-server",
   "version": "2.4.3",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "typecheck:tsc": "tsc --noEmit"
   },
   "dependencies": {
-    "@opencode/data-core": "workspace:*",
+    "@canarycode/data-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

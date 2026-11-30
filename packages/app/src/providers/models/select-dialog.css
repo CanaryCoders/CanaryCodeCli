@@ -213,7 +213,7 @@
   }
 }
 
-/* The OpenCode group's header: the active account and its plan, then the provider its first models belong to. */
+/* The CanaryCode group's header: the active account and its plan, then the provider its first models belong to. */
 .model-dialog {
   [data-slot="model-dialog-header-line"] {
     min-height: 18px;

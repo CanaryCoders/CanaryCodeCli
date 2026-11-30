@@ -16,8 +16,8 @@ import {
   prefersReducedMotion,
   Spring,
   type DurationOptions,
-} from "@opencode/ui/motion"
-import { motionTuning } from "@opencode/ui/motion-tuning"
+} from "@canarycode/ui/motion"
+import { motionTuning } from "@canarycode/ui/motion-tuning"
 import {
   createGrowState,
   createMorphState,

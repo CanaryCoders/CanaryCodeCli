@@ -2,8 +2,8 @@ import { produce, reconcile, unwrap } from "solid-js/store"
 import { createEffect, createMemo } from "solid-js"
 import { createMediaQuery } from "@solid-primitives/media"
 import { Effect, Option, Predicate, Schema, SchemaGetter } from "effect"
-import { createSimpleContext } from "@opencode/ui/context"
-import { timelinePresets, type TimelineCategory, type TimelineDetail } from "@opencode/session-ui/timeline/detail"
+import { createSimpleContext } from "@canarycode/ui/context"
+import { timelinePresets, type TimelineCategory, type TimelineDetail } from "@canarycode/session-ui/timeline/detail"
 import { persisted } from "@/runtime/persistence/storage"
 import { Persistence } from "@/runtime/persistence/schema"
 import { usePlatform } from "@/runtime/platform/platform"
@@ -347,12 +347,12 @@ function withFallback<T>(read: () => T | undefined, fallback: T) {
 }
 
 /** Only local/dev desktop builds offer the Recent side-tab organization. */
-export function recentSessionsAvailable(platform: "web" | "desktop", channel: ImportMetaEnv["VITE_OPENCODE_CHANNEL"]) {
+export function recentSessionsAvailable(platform: "web" | "desktop", channel: ImportMetaEnv["VITE_CANARYCODE_CHANNEL"]) {
   return platform === "desktop" && (channel === "local" || channel === "dev")
 }
 
 /** Only local and dev builds offer the question dock that answers from the composer. */
-export function questionComposerAvailable(channel: ImportMetaEnv["VITE_OPENCODE_CHANNEL"]) {
+export function questionComposerAvailable(channel: ImportMetaEnv["VITE_CANARYCODE_CHANNEL"]) {
   return channel === "local" || channel === "dev"
 }
 
@@ -372,9 +372,9 @@ export const { use: useSettings, provider: SettingsProvider } = createSimpleCont
   init: () => {
     const [store, setStore, , ready] = persisted({ key: "settings.v3" }, settingsPersistence, defaultSettings)
 
-    const prototypes = recentSessionsAvailable(usePlatform().platform, import.meta.env.VITE_OPENCODE_CHANNEL)
+    const prototypes = recentSessionsAvailable(usePlatform().platform, import.meta.env.VITE_CANARYCODE_CHANNEL)
 
-    const questionComposer = questionComposerAvailable(import.meta.env.VITE_OPENCODE_CHANNEL)
+    const questionComposer = questionComposerAvailable(import.meta.env.VITE_CANARYCODE_CHANNEL)
 
     const sidebarOrganizeOptions: SidebarOrganize[] = prototypes
       ? ["list", "customize", "recent", "consolidated"]
@@ -470,7 +470,7 @@ export const { use: useSettings, provider: SettingsProvider } = createSimpleCont
         },
         tabGroups: withFallback(
           () => store.general?.tabGroups,
-          import.meta.env.DEV && import.meta.env.VITE_OPENCODE_TEST_FIXTURES !== "1",
+          import.meta.env.DEV && import.meta.env.VITE_CANARYCODE_TEST_FIXTURES !== "1",
         ),
         setTabGroups(value: boolean) {
           setStore("general", "tabGroups", value)
@@ -483,7 +483,7 @@ export const { use: useSettings, provider: SettingsProvider } = createSimpleCont
         // Test fixtures keep the classic dock unless a test opts in.
         questionComposer: withFallback(
           () => (questionComposer ? store.general?.questionComposer : false),
-          questionComposer && import.meta.env.VITE_OPENCODE_TEST_FIXTURES !== "1",
+          questionComposer && import.meta.env.VITE_CANARYCODE_TEST_FIXTURES !== "1",
         ),
         setQuestionComposer(value: boolean) {
           setStore("general", "questionComposer", value)

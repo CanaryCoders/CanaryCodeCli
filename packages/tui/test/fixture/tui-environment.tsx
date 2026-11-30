@@ -29,10 +29,10 @@ export function TestTuiContexts(
     <LogProvider log={props.log ?? (() => {})}>
       <TuiPathsProvider
         value={{
-          cwd: props.cwd ?? props.directory ?? "/tmp/opencode/packages/tui",
-          home: "/tmp/opencode/home",
-          state: "/tmp/opencode/state",
-          worktree: "/tmp/opencode",
+          cwd: props.cwd ?? props.directory ?? "/tmp/canarycode/packages/tui",
+          home: "/tmp/canarycode/home",
+          state: "/tmp/canarycode/state",
+          worktree: "/tmp/canarycode",
           ...props.paths,
         }}
       >

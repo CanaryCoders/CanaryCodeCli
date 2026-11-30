@@ -1,4 +1,4 @@
-import type { SessionMessageAssistant, SessionMessageInfo } from "@opencode/client/promise"
+import type { SessionMessageAssistant, SessionMessageInfo } from "@canarycode/client/promise"
 import { Predicate } from "effect"
 import { TimelineRow } from "./timeline-row"
 

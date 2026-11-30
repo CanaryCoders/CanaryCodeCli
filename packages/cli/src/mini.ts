@@ -1,7 +1,7 @@
-import { Service, type Endpoint } from "@opencode/client/effect/service"
-import { ClientError, OpenCode, type OpenCodeClient } from "@opencode/client/promise"
-import type { MiniFrontendInput } from "@opencode/tui/mini"
-import { noTimeoutFetch } from "@opencode/util/no-timeout-fetch"
+import { Service, type Endpoint } from "@canarycode/client/effect/service"
+import { ClientError, CanaryCode, type OpenCodeClient } from "@canarycode/client/promise"
+import type { MiniFrontendInput } from "@canarycode/tui/mini"
+import { noTimeoutFetch } from "@canarycode/util/no-timeout-fetch"
 import { setTimeout } from "node:timers/promises"
 import { readStdin } from "./util/io"
 import { createMiniHost, INTERACTIVE_INPUT_ERROR, usingInteractiveStdin } from "./mini-host"
@@ -36,7 +36,7 @@ export async function runMini(input: MiniCommandInput) {
     validate(input)
     await usingInteractiveStdin(async (terminal) => {
       const initialInput = mergeInput(process.stdin.isTTY ? undefined : await readStdin(), input.prompt)
-      const frontendTask = import("@opencode/tui/mini")
+      const frontendTask = import("@canarycode/tui/mini")
       const directory = process.cwd()
       const connection = createMiniConnection(input.server)
       const sdk = connection.sdk
@@ -138,7 +138,7 @@ export async function runMini(input: MiniCommandInput) {
 /** @internal Exported for CLI boundary tests. */
 export function createMiniConnection(input: MiniCommandInput["server"]) {
   const make = (endpoint: Endpoint) =>
-    OpenCode.make({
+    CanaryCode.make({
       baseUrl: endpoint.url,
       headers: Service.headers(endpoint),
       // Session waits can remain idle until background work finishes.
@@ -183,7 +183,7 @@ export async function resolveMiniTarget<A>(input: {
 }
 
 export function validateMiniTerminal() {
-  if (!process.stdout.isTTY) fail("opencode mini requires a TTY stdout")
+  if (!process.stdout.isTTY) fail("canarycode mini requires a TTY stdout")
 }
 
 /** @internal Exported for testing. */

@@ -1,6 +1,6 @@
 export * as SessionCompactionSubagents from "./compaction-subagents.js"
 
-import { Automation } from "@opencode/schema/automation"
+import { Automation } from "@canarycode/schema/automation"
 import { DateTime, Effect, Option, Schema } from "effect"
 import type { Job } from "../job.js"
 import { SessionBackground } from "./background.js"

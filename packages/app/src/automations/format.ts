@@ -1,4 +1,4 @@
-import type { AutomationInfo } from "@opencode/client/promise"
+import type { AutomationInfo } from "@canarycode/client/promise"
 import { Cron, Result } from "effect"
 import type { useLanguage } from "@/runtime/i18n/language"
 

@@ -1,7 +1,7 @@
 export * as EnvironmentHost from "./host.js"
 
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { CrossSpawnSpawner } from "@canarycode/util/cross-spawn-spawner"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
 import { Context, Effect, Layer } from "effect"
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
 import { EnvironmentUnavailable } from "./unavailable.js"
@@ -11,7 +11,7 @@ export interface Interface {
   readonly available: boolean
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/EnvironmentHost") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/EnvironmentHost") {}
 
 /** Explicit layer for hosts without a local execution plane (such as Cloudflare workerd). */
 export const unavailableLayer = Layer.succeed(Service, Service.of({ available: false }))

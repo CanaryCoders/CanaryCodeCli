@@ -219,7 +219,7 @@ test("accepts every v2-only named command ID", () => {
     "diff.first",
     "diff.last",
     "diff.mark_reviewed",
-    "opencode.settings",
+    "canarycode.settings",
     "service.restart",
     "session.cd",
     "app.scrap",

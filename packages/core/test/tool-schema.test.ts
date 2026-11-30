@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test"
 import { Effect, Schema, SchemaGetter } from "effect"
 import { z } from "zod"
-import { emptyInputJsonSchema } from "@opencode/ai/effect"
-import { Agent } from "@opencode/schema/agent"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
-import type { Info } from "@opencode/schema/tool"
+import { emptyInputJsonSchema } from "@canarycode/ai/effect"
+import { Agent } from "@canarycode/schema/agent"
+import { Session } from "@canarycode/schema/session"
+import { SessionMessage } from "@canarycode/schema/session-message"
+import type { Info } from "@canarycode/schema/tool"
 import { Tool } from "../src/tool"
 import { definition, execute } from "../src/tool/runtime"
 import { noToolCalls } from "./lib/tool"
@@ -111,7 +111,7 @@ test("empty input normalization preserves explicit Effect overrides and raw JSON
   }
 })
 
-// Projection rules are covered by @opencode/ai; core must delegate to them and execute the decoded input.
+// Projection rules are covered by @canarycode/ai; core must delegate to them and execute the decoded input.
 test("Effect inputs delegate empty-input projection to the shared helper", async () => {
   // Callers send `{}`; the handler receives a token.
   const defaulted = Schema.Struct({}).pipe(

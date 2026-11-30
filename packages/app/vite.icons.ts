@@ -19,7 +19,7 @@ export function icons(channel: string): Plugin {
     })),
   ]
 
-  // Vite's resolved `base`, such as `/opencode/` for `vite build --base=/opencode/`.
+  // Vite's resolved `base`, such as `/canarycode/` for `vite build --base=/canarycode/`.
   let base = "/"
 
   const webManifest = () => ({
@@ -37,7 +37,7 @@ export function icons(channel: string): Plugin {
   const files = () => [...iconFiles, webManifest()]
 
   return {
-    name: "opencode-app:icons",
+    name: "canarycode-app:icons",
     configResolved(config) {
       base = config.base
     },
@@ -57,8 +57,8 @@ export function icons(channel: string): Plugin {
       order: "pre",
       handler(html) {
         return html
-          .replace("%OPENCODE_FAVICON%", `${base}${prefix}/favicon.ico`)
-          .replace("%OPENCODE_APPLE_TOUCH_ICON%", `${base}${prefix}/apple-touch-icon.png`)
+          .replace("%CANARYCODE_FAVICON%", `${base}${prefix}/favicon.ico`)
+          .replace("%CANARYCODE_APPLE_TOUCH_ICON%", `${base}${prefix}/apple-touch-icon.png`)
       },
     },
   }

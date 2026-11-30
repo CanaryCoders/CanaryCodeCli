@@ -10,27 +10,27 @@ import {
   type Mode,
   type ResolvedTheme,
   type ThemeDefinition,
-} from "@opencode/theme/tui"
+} from "@canarycode/theme/tui"
 import {
   allThemes,
-  getOpenCodeTheme,
-  getOpenCodeClassicTheme,
+  getCanaryCodeTheme,
+  getCanaryCodeClassicTheme,
   parseTheme,
   type ThemeDocumentSource,
 } from "../../../src/theme"
 
-const opencodeLight = selectTheme(getOpenCodeClassicTheme(), "light")
-const opencodeDark = selectTheme(getOpenCodeClassicTheme(), "dark")
+const canarycodeLight = selectTheme(getCanaryCodeClassicTheme(), "light")
+const canarycodeDark = selectTheme(getCanaryCodeClassicTheme(), "dark")
 const chromaticHues = ["gray", "red", "orange", "green", "cyan", "blue", "purple"] as const
 const light: ThemeDefinition = {
-  ...opencodeLight,
+  ...canarycodeLight,
   categorical: ["blue", "purple"],
-  hue: { ...opencodeLight.hue, accent: "$hue.blue", interactive: "$hue.blue", neutral: "$hue.gray" },
+  hue: { ...canarycodeLight.hue, accent: "$hue.blue", interactive: "$hue.blue", neutral: "$hue.gray" },
 }
 const dark: ThemeDefinition = {
-  ...opencodeDark,
+  ...canarycodeDark,
   categorical: ["blue", "purple"],
-  hue: { ...opencodeDark.hue, accent: "$hue.blue", interactive: "$hue.blue", neutral: "$hue.gray" },
+  hue: { ...canarycodeDark.hue, accent: "$hue.blue", interactive: "$hue.blue", neutral: "$hue.gray" },
 }
 
 test("orders light hues dark-to-light and dark hues light-to-dark", () => {
@@ -102,10 +102,10 @@ test("resolves arbitrary hue names across aliases, categorical colors, and token
 })
 
 test("validates hue relationships in every provided mode while parsing", () => {
-  const source = structuredClone(getOpenCodeClassicTheme()) as ThemeDocumentSource
+  const source = structuredClone(getCanaryCodeClassicTheme()) as ThemeDocumentSource
   const darkMode = source.dark as Record<string, unknown>
   darkMode.hue = { ...(darkMode.hue as Record<string, unknown>), accent: "$hue.missing" }
-  const missingSemantic = structuredClone(getOpenCodeClassicTheme()) as ThemeDocumentSource
+  const missingSemantic = structuredClone(getCanaryCodeClassicTheme()) as ThemeDocumentSource
   const lightMode = missingSemantic.light as Record<string, unknown>
   const lightHues = lightMode.hue as Record<string, unknown>
   delete lightHues.neutral
@@ -129,7 +129,7 @@ test("generates syntax with one categorical hue", () => {
 
 test("draws paste chip text dark in dark mode and light in light mode", () => {
   for (const mode of ["dark", "light"] as const) {
-    const theme = resolveThemeDocument(getOpenCodeTheme(), mode)
+    const theme = resolveThemeDocument(getCanaryCodeTheme(), mode)
     const owner = new ResourceContext({ objectCapacity: 1, renderCellsMax: 1 })
     const syntax = generateSyntax(theme, owner)
     try {
@@ -336,7 +336,7 @@ test("resolves an opaque text selection in every built-in theme, readable in the
     return themeModes(document).flatMap((mode) => {
       const theme = resolveThemeDocument(document, mode)
       const ratio = contrast(theme.text.selection, theme.background.selection)
-      const readable = !["opencode", "system"].includes(name) || ratio >= 4.5
+      const readable = !["canarycode", "system"].includes(name) || ratio >= 4.5
       return theme.background.selection.a === 1 && readable ? [] : [`${name} ${mode}: ${ratio.toFixed(2)}`]
     })
   })

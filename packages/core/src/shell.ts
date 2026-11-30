@@ -19,13 +19,13 @@ import {
 } from "effect"
 import { ChildProcess } from "effect/process"
 import { produce } from "immer"
-import { Shell } from "@opencode/schema/shell"
-import { AppProcess } from "@opencode/util/process"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { makeGlobalNode, makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import type { ShellCreateBefore } from "@opencode/plugin/effect/shell"
+import { Shell } from "@canarycode/schema/shell"
+import { AppProcess } from "@canarycode/util/process"
+import { CrossSpawnSpawner } from "@canarycode/util/cross-spawn-spawner"
+import { makeGlobalNode, makeLocationNode } from "@canarycode/util/effect/app-node"
+import { FSUtil } from "@canarycode/util/fs-util"
+import { Global } from "@canarycode/util/global"
+import type { ShellCreateBefore } from "@canarycode/plugin/effect/shell"
 import { Bus } from "./bus.js"
 import { Config } from "./config.js"
 import { EnvironmentHost } from "./environment/host.js"
@@ -170,7 +170,7 @@ export interface Interface {
   readonly handoffPrepared: () => boolean
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Shell") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Shell") {}
 
 export const cleanup = Effect.fn("Shell.cleanup")(function* () {
   const fs = yield* FSUtil.Service
@@ -257,7 +257,7 @@ export interface DaemonInterface {
 }
 
 /** The process daemon's shell commands, owned by the server and grouped by Location. */
-export class Daemon extends Context.Service<Daemon, DaemonInterface>()("@opencode/Shell/Daemon") {}
+export class Daemon extends Context.Service<Daemon, DaemonInterface>()("@canarycode/Shell/Daemon") {}
 
 // Unified process lifecycle (timeout, stop escalation, exit, retention eviction, removal) shared by
 // persistent daemon runs and Location-scoped spawned runs.
@@ -827,7 +827,7 @@ const layer = () =>
           cwd: input.cwd ?? cwdBase,
           timeout: input.timeout ?? 0,
           shell: target.shell ?? input.shell ?? (yield* shell.resolve({ priority: "config" })),
-          env: { ...baseEnv, TERM: "xterm-256color", OPENCODE_TERMINAL: "1" },
+          env: { ...baseEnv, TERM: "xterm-256color", CANARYCODE_TERMINAL: "1" },
         }
         yield* hooks.trigger("shell", "create.before", invocation)
         if (before) yield* before(invocation)
@@ -1061,11 +1061,11 @@ function annotate(info: Info) {
       ? info.command.toWellFormed()
       : `${info.command.slice(0, SPAN_COMMAND_LIMIT).toWellFormed()}…`
   return Effect.annotateCurrentSpan({
-    "opencode.shell.id": info.id,
-    "opencode.shell.command": command,
+    "canarycode.shell.id": info.id,
+    "canarycode.shell.command": command,
     ...(typeof sessionID === "string" ? { "session.id": sessionID } : {}),
-    ...(info.metadata.background === true ? { "opencode.shell.background": true } : {}),
-    ...(info.status === "running" ? {} : { "opencode.shell.status": info.status }),
+    ...(info.metadata.background === true ? { "canarycode.shell.background": true } : {}),
+    ...(info.status === "running" ? {} : { "canarycode.shell.status": info.status }),
     ...(info.exit === undefined ? {} : { "process.exit.code": info.exit }),
   })
 }

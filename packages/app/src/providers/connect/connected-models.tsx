@@ -1,5 +1,5 @@
-import { DialogBody, DialogTitle } from "@opencode/ui/dialog"
-import { SearchHighlight, SearchList } from "@opencode/ui/search-list"
+import { DialogBody, DialogTitle } from "@canarycode/ui/dialog"
+import { SearchHighlight, SearchList } from "@canarycode/ui/search-list"
 import { createMemo, createSignal, Show } from "solid-js"
 import { consoleProviderName } from "@/providers/catalog/console"
 import { matchesModelSearch } from "@/providers/models/search"

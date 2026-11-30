@@ -1,8 +1,8 @@
 export * as WorkerdProfile from "./workerd"
 
-import type { Config } from "@opencode/schema/config"
-import { ServerWorkerd } from "@opencode/server/workerd"
-import type { WorkerdMachineLink } from "@opencode/server/workerd-machine-link"
+import type { Config } from "@canarycode/schema/config"
+import { ServerWorkerd } from "@canarycode/server/workerd"
+import type { WorkerdMachineLink } from "@canarycode/server/workerd-machine-link"
 import { Effect } from "effect"
 import type { EmbeddedHost } from "./host"
 
@@ -32,7 +32,7 @@ export function make(options: Options): EmbeddedHost.Profile & { readonly hibern
   let served: ServerWorkerd.Handler | undefined
   // Dropping a message would put the link's receive nonce out of step, so a call too early is a bug to surface.
   const handler = () => {
-    if (!served) throw new Error("OpenCodeWorkerd received a WebSocket event before it finished booting")
+    if (!served) throw new Error("CanaryCodeWorkerd received a WebSocket event before it finished booting")
     return served
   }
   return {

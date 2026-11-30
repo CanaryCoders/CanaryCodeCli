@@ -16,74 +16,74 @@ import {
   RateLimitError,
   UnknownProviderError,
   type UserMessage,
-} from "@opencode/ai/effect"
-import { OpenAIChat } from "@opencode/ai/protocols/openai-chat"
-import { AnthropicMessages, OpenAIResponses } from "@opencode/ai/protocols"
-import { TestLLM, compileRequest } from "@opencode/ai/testing"
-import { RequestExecutor } from "@opencode/ai/route"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
-import { Database } from "@opencode/core/database/database"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@opencode/core/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Event } from "@opencode/schema/event"
-import { App } from "@opencode/core/app"
-import { Permission } from "@opencode/core/permission"
-import { EventTable } from "@opencode/core/event/sql"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Form } from "@opencode/core/form"
-import { Job } from "@opencode/core/job"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { Snapshot } from "@opencode/core/snapshot"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionInbox } from "@opencode/core/session/inbox"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionModelTransport } from "@opencode/core/session/model-transport"
-import { Money } from "@opencode/schema/money"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionRunCoordinator } from "@opencode/core/session/run-coordinator"
-import { SessionRunner } from "@opencode/core/session/runner/index"
-import { SessionRunnerLLM } from "@opencode/core/session/runner/llm"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { SessionUsage } from "@opencode/core/session/usage"
-import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginPromise } from "@opencode/core/plugin/promise"
-import { OptimizePlugin } from "@opencode/core/plugin/optimize"
-import { IdentityPlugin } from "@opencode/core/plugin/identity"
-import { QuestionTool } from "@opencode/core/tool/plugin/question"
-import { Agent } from "@opencode/core/agent"
-import { Config } from "@opencode/core/config"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigCompaction } from "@opencode/schema/config/compaction"
-import { Tool } from "@opencode/core/tool"
-import type { Info as ToolInfo } from "@opencode/schema/tool"
+} from "@canarycode/ai/effect"
+import { OpenAIChat } from "@canarycode/ai/protocols/openai-chat"
+import { AnthropicMessages, OpenAIResponses } from "@canarycode/ai/protocols"
+import { TestLLM, compileRequest } from "@canarycode/ai/testing"
+import { RequestExecutor } from "@canarycode/ai/route"
+import type { SessionHooks } from "@canarycode/plugin/effect/session"
+import { Database } from "@canarycode/core/database/database"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@canarycode/core/effect/app-node-platform"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { Bus } from "@canarycode/core/bus"
+import { Event } from "@canarycode/schema/event"
+import { App } from "@canarycode/core/app"
+import { Permission } from "@canarycode/core/permission"
+import { EventTable } from "@canarycode/core/event/sql"
+import { Project } from "@canarycode/core/project"
+import { ProjectTable } from "@canarycode/core/project/sql"
+import { Form } from "@canarycode/core/form"
+import { Job } from "@canarycode/core/job"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Session } from "@canarycode/core/session"
+import { Snapshot } from "@canarycode/core/snapshot"
+import { SessionEvent } from "@canarycode/core/session/event"
+import { SessionCompaction } from "@canarycode/core/session/compaction"
+import { SessionInbox } from "@canarycode/core/session/inbox"
+import { SessionMessage } from "@canarycode/core/session/message"
+import { SessionModelTransport } from "@canarycode/core/session/model-transport"
+import { Money } from "@canarycode/schema/money"
+import { SessionProjector } from "@canarycode/core/session/projector"
+import { SessionExecution } from "@canarycode/core/session/execution"
+import { SessionRunCoordinator } from "@canarycode/core/session/run-coordinator"
+import { SessionRunner } from "@canarycode/core/session/runner/index"
+import { SessionRunnerLLM } from "@canarycode/core/session/runner/llm"
+import { SessionRunnerModel } from "@canarycode/core/session/runner/model"
+import { SessionUsage } from "@canarycode/core/session/usage"
+import { PluginSupervisor } from "@canarycode/core/plugin/supervisor"
+import { Plugin } from "@canarycode/core/plugin"
+import { PluginHooks } from "@canarycode/core/plugin/hooks"
+import { PluginPromise } from "@canarycode/core/plugin/promise"
+import { OptimizePlugin } from "@canarycode/core/plugin/optimize"
+import { IdentityPlugin } from "@canarycode/core/plugin/identity"
+import { QuestionTool } from "@canarycode/core/tool/plugin/question"
+import { Agent } from "@canarycode/core/agent"
+import { Config } from "@canarycode/core/config"
+import { Document, Info } from "@canarycode/schema/config"
+import { ConfigCompaction } from "@canarycode/schema/config/compaction"
+import { Tool } from "@canarycode/core/tool"
+import type { Info as ToolInfo } from "@canarycode/schema/tool"
 import {
   InstructionStateTable,
   SessionInboxTable,
   SessionMessageTable,
   SessionPartTable,
   SessionTable,
-} from "@opencode/core/session/sql"
-import { InstructionEntry } from "@opencode/core/session/instruction-entry"
-import { SessionStore } from "@opencode/core/session/store"
-import { Instructions } from "@opencode/core/instructions/index"
-import { InstructionBuiltIns } from "@opencode/core/instructions/builtins"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { SkillInstructions } from "@opencode/core/skill/instructions"
-import { ReferenceInstructions } from "@opencode/core/reference/instructions"
-import { McpInstructions } from "@opencode/core/mcp/instructions"
-import { SessionSystemPrompt } from "@opencode/core/session/system-prompt"
-import { ID, Model } from "@opencode/core/model"
-import { Location } from "@opencode/core/location"
-import { Provider } from "@opencode/core/provider"
+} from "@canarycode/core/session/sql"
+import { InstructionEntry } from "@canarycode/core/session/instruction-entry"
+import { SessionStore } from "@canarycode/core/session/store"
+import { Instructions } from "@canarycode/core/instructions/index"
+import { InstructionBuiltIns } from "@canarycode/core/instructions/builtins"
+import { InstructionDiscovery } from "@canarycode/core/instruction-discovery"
+import { SkillInstructions } from "@canarycode/core/skill/instructions"
+import { ReferenceInstructions } from "@canarycode/core/reference/instructions"
+import { McpInstructions } from "@canarycode/core/mcp/instructions"
+import { SessionSystemPrompt } from "@canarycode/core/session/system-prompt"
+import { ID, Model } from "@canarycode/core/model"
+import { Location } from "@canarycode/core/location"
+import { Provider } from "@canarycode/core/provider"
 import {
   Cause,
   Context,
@@ -103,11 +103,11 @@ import { TestClock } from "effect/testing"
 import { and, asc, desc, eq, sql } from "drizzle-orm"
 import { testEffect } from "./lib/effect"
 import { promptLocationNode } from "./fixture/prompt-location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
+import { LocationServiceMap } from "@canarycode/core/location-service-map"
 import { Expected } from "./lib/session-message"
 import { permissionLayer } from "./lib/permission"
 import { agentHost, modelHost, host, noProviders } from "./plugin/host"
-import { CodeModeInstructions } from "@opencode/core/codemode/instructions"
+import { CodeModeInstructions } from "@canarycode/core/codemode/instructions"
 
 const emptyCodeMode = `${CodeModeInstructions.render({ total: 0, namespaces: [] })}\n\n`
 type ToolBarrier = {
@@ -5560,13 +5560,13 @@ describe("SessionRunnerLLM", () => {
     yield* s.runPrompt("Run correlated request")
 
     expect(s.requests[0]?.headers).toEqual({
-      "x-opencode-session-id": sessionID,
+      "x-canarycode-session-id": sessionID,
       "x-session-affinity": sessionID,
       "X-Session-Id": sessionID,
       "User-Agent": App.useragent(App.make()),
-      "x-opencode-project": Project.ID.global,
-      "x-opencode-session": sessionID,
-      "x-opencode-client": "opencode",
+      "x-canarycode-project": Project.ID.global,
+      "x-canarycode-session": sessionID,
+      "x-canarycode-client": "canarycode",
     })
   })
 
@@ -5582,12 +5582,12 @@ describe("SessionRunnerLLM", () => {
     yield* s.runPrompt("Run child request")
 
     expect(s.requests[0]?.headers).toMatchObject({
-      "x-opencode-session-id": sessionID,
-      "x-opencode-parent-session-id": parentID,
+      "x-canarycode-session-id": sessionID,
+      "x-canarycode-parent-session-id": parentID,
       "x-session-affinity": parentID,
       "X-Session-Id": parentID,
       "x-parent-session-id": parentID,
-      "x-opencode-session": parentID,
+      "x-canarycode-session": parentID,
     })
     expect(s.requests[0]?.promptCacheKey).toBe(parentID)
   })
@@ -6545,7 +6545,7 @@ describe("SessionRunnerLLM", () => {
           .filter((span) => span.name === "SessionStep.attempt")
           .map((span) => ({
             error: span.attributes.get("error.type"),
-            attempt: span.attributes.get("opencode.retry.attempt"),
+            attempt: span.attributes.get("canarycode.retry.attempt"),
           })),
       ).toEqual([
         { error: "Transport", attempt: undefined },
@@ -7138,7 +7138,7 @@ describe("SessionRunnerLLM", () => {
     expect(yield* recordedEventTypes(sessionID)).not.toContain("session.retry.scheduled.1")
   })
 
-  scenario("records OpenCode Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
+  scenario("records CanaryCode Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
     // The exact refusal Console sends a Go subscriber at a limit.
     const body = JSON.stringify({
       type: "error",
@@ -7147,7 +7147,7 @@ describe("SessionRunnerLLM", () => {
     })
     const failure = RequestExecutor.httpFailure({
       message: "Go usage limit exceeded",
-      url: "https://opencode.ai/inference/go/openai/v1/chat/completions",
+      url: "https://canarycode.ai/inference/go/openai/v1/chat/completions",
       status: 429,
       responseHeaders: { "retry-after": "3600" },
       responseBody: body,
@@ -7166,7 +7166,7 @@ describe("SessionRunnerLLM", () => {
           error: {
             type: "provider.go-limit",
             message:
-              "OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+              "CanaryCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in CanaryCode Console to keep going.",
             status: 429,
             response: { body },
             retryAfterMs: 3_600_000,

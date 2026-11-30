@@ -1,14 +1,14 @@
 export * as Tool from "./tool.js"
-export { CallID, Content, Error, FileContent, TextContent } from "@opencode/schema/tool"
-export type { Calls, Context, Info, Metadata, Namespace, Options, Result } from "@opencode/schema/tool"
+export { CallID, Content, Error, FileContent, TextContent } from "@canarycode/schema/tool"
+export type { Calls, Context, Info, Metadata, Namespace, Options, Result } from "@canarycode/schema/tool"
 
-import { ToolDefinition, type ToolCall } from "@opencode/ai/effect"
-import type { CodeMode } from "@opencode/codemode"
-import { Tool } from "@opencode/schema/tool"
-import { Identifier } from "@opencode/schema/identifier"
-import { isRecord } from "@opencode/util/record"
+import { ToolDefinition, type ToolCall } from "@canarycode/ai/effect"
+import type { CodeMode } from "@canarycode/codemode"
+import { Tool } from "@canarycode/schema/tool"
+import { Identifier } from "@canarycode/schema/identifier"
+import { isRecord } from "@canarycode/util/record"
 import { Context, Effect, Layer, Ref, Result, Schema, SchemaIssue, Stream, Types } from "effect"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import type { Agent } from "./agent.js"
 import { CodeModeCatalog } from "./codemode/catalog.js"
 import { CodeModeJob } from "./codemode/job.js"
@@ -72,7 +72,7 @@ export interface SnapshotOptions {
    * session's Location and file services.
    */
   readonly services?: Context.Context<CodeModeTool.Services>
-  /** What `opencode://` fetch sends requests through; see the `opencode_api` flag. */
+  /** What `canarycode://` fetch sends requests through; see the `canarycode_api` flag. */
   readonly api?: Context.Context<CodeModeTool.Api>
   /** With `codemode_agents`, what runs Code Mode's agent() and llm(). */
   readonly agents?: Context.Context<CodeModeTool.Agents>
@@ -124,7 +124,7 @@ export interface Snapshot {
   }) => Effect.Effect<NormalizedResult, Tool.Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Tool") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Tool") {}
 
 const layer = Layer.effect(
   Service,

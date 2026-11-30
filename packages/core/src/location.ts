@@ -1,10 +1,10 @@
 import { Context, Effect, Layer } from "effect"
-import { Info, Ref, response } from "@opencode/schema/location"
-import { FSUtil } from "@opencode/util/fs-util"
+import { Info, Ref, response } from "@canarycode/schema/location"
+import { FSUtil } from "@canarycode/util/fs-util"
 import { EnvironmentHost } from "./environment/host.js"
 import { Project } from "./project.js"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { makeLocationNode, tags } from "@opencode/util/effect/app-node"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { makeLocationNode, tags } from "@canarycode/util/effect/app-node"
 
 export * as Location from "./location.js"
 
@@ -14,7 +14,7 @@ export interface Interface extends Info {
   readonly vcs?: Project.Vcs
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Location") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Location") {}
 
 export const node = LayerNode.unbound(Service, tags.values.location)
 

@@ -1,5 +1,5 @@
-import type { Artifact } from "@opencode/schema/artifact"
-import type { Session } from "@opencode/schema/session"
+import type { Artifact } from "@canarycode/schema/artifact"
+import type { Session } from "@canarycode/schema/session"
 import type { Effect } from "effect"
 import type { Transform } from "./registration.js"
 

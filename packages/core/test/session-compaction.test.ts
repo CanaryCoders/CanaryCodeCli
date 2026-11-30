@@ -8,46 +8,46 @@ import {
   Message,
   ToolDefinition,
   type LLMRequest,
-} from "@opencode/ai/effect"
-import { OpenAIChat } from "@opencode/ai/protocols"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { llmClient } from "@opencode/core/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { EventTable } from "@opencode/core/event/sql"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Flag } from "@opencode/core/flag"
-import { Job } from "@opencode/core/job"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionCompactionBackground } from "@opencode/core/session/compaction-background"
-import { SessionCompactionSubagents } from "@opencode/core/session/compaction-subagents"
-import type { SessionContext } from "@opencode/core/session/context"
-import { MessageDecodeError } from "@opencode/core/session/error"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionHistory } from "@opencode/core/session/history"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionModelRequest } from "@opencode/core/session/model-request"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Token } from "@opencode/core/util/token"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionRecentText } from "@opencode/core/session/recent-text"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { toLLMMessages } from "@opencode/core/session/runner/to-llm-message"
-import { SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { Session } from "@opencode/core/session"
-import { Location } from "@opencode/core/location"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { App } from "@opencode/core/app"
-import { Agent } from "@opencode/core/agent"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Money } from "@opencode/schema/money"
-import { Skill } from "@opencode/schema/skill"
-import { Shell } from "@opencode/schema/shell"
+} from "@canarycode/ai/effect"
+import { OpenAIChat } from "@canarycode/ai/protocols"
+import { Database } from "@canarycode/core/database/database"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { llmClient } from "@canarycode/core/effect/app-node-platform"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { Bus } from "@canarycode/core/bus"
+import { EventTable } from "@canarycode/core/event/sql"
+import { Instructions } from "@canarycode/core/instructions/index"
+import { Flag } from "@canarycode/core/flag"
+import { Job } from "@canarycode/core/job"
+import { SessionCompaction } from "@canarycode/core/session/compaction"
+import { SessionCompactionBackground } from "@canarycode/core/session/compaction-background"
+import { SessionCompactionSubagents } from "@canarycode/core/session/compaction-subagents"
+import type { SessionContext } from "@canarycode/core/session/context"
+import { MessageDecodeError } from "@canarycode/core/session/error"
+import { SessionEvent } from "@canarycode/core/session/event"
+import { SessionHistory } from "@canarycode/core/session/history"
+import { SessionMessage } from "@canarycode/core/session/message"
+import { SessionModelRequest } from "@canarycode/core/session/model-request"
+import { PluginHooks } from "@canarycode/core/plugin/hooks"
+import { Token } from "@canarycode/core/util/token"
+import { SessionProjector } from "@canarycode/core/session/projector"
+import { SessionRecentText } from "@canarycode/core/session/recent-text"
+import { SessionRunnerModel } from "@canarycode/core/session/runner/model"
+import { toLLMMessages } from "@canarycode/core/session/runner/to-llm-message"
+import { SessionMessageTable, SessionTable } from "@canarycode/core/session/sql"
+import { SessionStore } from "@canarycode/core/session/store"
+import { Session } from "@canarycode/core/session"
+import { Location } from "@canarycode/core/location"
+import { Project } from "@canarycode/core/project"
+import { ProjectTable } from "@canarycode/core/project/sql"
+import { App } from "@canarycode/core/app"
+import { Agent } from "@canarycode/core/agent"
+import { Model } from "@canarycode/core/model"
+import { Provider } from "@canarycode/core/provider"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Money } from "@canarycode/schema/money"
+import { Skill } from "@canarycode/schema/skill"
+import { Shell } from "@canarycode/schema/shell"
 import { DateTime, Deferred, Effect, Fiber, Layer, Schema, Stream, Tracer } from "effect"
 import { TestClock } from "effect/testing"
 import { asc, eq, inArray, sql } from "drizzle-orm"
@@ -710,15 +710,15 @@ it.effect("manual compaction summarizes short context instead of no-op", () =>
     expect(requests).toHaveLength(1)
     expect(requests[0]?.promptCacheKey).toBe(parentID)
     expect(requests[0]?.headers).toEqual({
-      "x-opencode-session-id": session.id,
-      "x-opencode-parent-session-id": parentID,
+      "x-canarycode-session-id": session.id,
+      "x-canarycode-parent-session-id": parentID,
       "x-session-affinity": parentID,
       "X-Session-Id": parentID,
       "x-parent-session-id": parentID,
       "User-Agent": App.useragent(App.make()),
-      "x-opencode-project": Project.ID.global,
-      "x-opencode-session": parentID,
-      "x-opencode-client": "opencode",
+      "x-canarycode-project": Project.ID.global,
+      "x-canarycode-session": parentID,
+      "x-canarycode-client": "canarycode",
     })
     expect(requests[0]?.maxTokens).toBe(30_000)
     expect(JSON.stringify(requests[0]?.messages)).toContain("Manual compaction should include this short conversation.")

@@ -1,11 +1,11 @@
 export * as SdkInstances from "./instances"
 
-import { Instance } from "@opencode/core/instance"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Plugin } from "@opencode/core/plugin"
-import type { InstancePlugins } from "@opencode/core/plugin/instance"
-import type { Session } from "@opencode/schema/session"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Instance } from "@canarycode/core/instance"
+import { LocationServiceMap } from "@canarycode/core/location-service-map"
+import { Plugin } from "@canarycode/core/plugin"
+import type { InstancePlugins } from "@canarycode/core/plugin/instance"
+import type { Session } from "@canarycode/schema/session"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
 import { Context, Effect, Layer, Scope } from "effect"
 
 export interface Configuration {

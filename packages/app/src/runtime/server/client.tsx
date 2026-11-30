@@ -1,5 +1,5 @@
-import type { OpenCodeEvent } from "@opencode/client/promise"
-import { createClientConnection, type ClientConnectionStatus } from "@opencode/client/solid"
+import type { CanaryCodeEvent } from "@canarycode/client/promise"
+import { createClientConnection, type ClientConnectionStatus } from "@canarycode/client/solid"
 import { createGlobalEmitter } from "@solid-primitives/event-bus"
 import { type Accessor, createEffect, on, onCleanup } from "solid-js"
 import { createApiForServer, type ServerApi } from "@/runtime/server/api"
@@ -14,21 +14,21 @@ import { ServerScope } from "@/runtime/server/scope"
 import { useServer } from "./current"
 import { createEndpointSyncState, transitionEndpointSync, type EndpointSyncEvent } from "./server-sync/endpoint-machine"
 
-type OpenCodeEventMap = { [Type in OpenCodeEvent["type"]]: Extract<OpenCodeEvent, { type: Type }> }
+type CanaryCodeEventMap = { [Type in CanaryCodeEvent["type"]]: Extract<CanaryCodeEvent, { type: Type }> }
 
-export type OpenCodeEventStream = {
-  on<Type extends OpenCodeEvent["type"]>(type: Type, handler: (event: OpenCodeEventMap[Type]) => void): VoidFunction
-  listen(handler: (event: OpenCodeEvent) => void): VoidFunction
+export type CanaryCodeEventStream = {
+  on<Type extends CanaryCodeEvent["type"]>(type: Type, handler: (event: CanaryCodeEventMap[Type]) => void): VoidFunction
+  listen(handler: (event: CanaryCodeEvent) => void): VoidFunction
 }
 
-type OpenCodeEventSource = OpenCodeEventStream & {
-  location(directory: string): OpenCodeEventStream
+type CanaryCodeEventSource = CanaryCodeEventStream & {
+  location(directory: string): CanaryCodeEventStream
 }
 
-export function createOpenCodeEventSource() {
-  const emitter = createGlobalEmitter<OpenCodeEventMap>()
+export function createCanaryCodeEventSource() {
+  const emitter = createGlobalEmitter<CanaryCodeEventMap>()
 
-  function stream(directory?: string): OpenCodeEventStream {
+  function stream(directory?: string): CanaryCodeEventStream {
     return {
       on(type, handler) {
         return emitter.on(type, (event) => {
@@ -45,7 +45,7 @@ export function createOpenCodeEventSource() {
     }
   }
 
-  const event: OpenCodeEventSource = {
+  const event: CanaryCodeEventSource = {
     ...stream(),
     location: (directory) => stream(directory),
   }
@@ -54,7 +54,7 @@ export function createOpenCodeEventSource() {
 
   return {
     event,
-    publish(event: OpenCodeEvent) {
+    publish(event: CanaryCodeEvent) {
       emitter.emit(event.type, event)
     },
   }
@@ -76,7 +76,7 @@ type ServerSDKBase = {
     attempt: Accessor<number>
     error: Accessor<string | undefined>
   }
-  event: OpenCodeEventSource
+  event: CanaryCodeEventSource
 }
 
 // Where a plugin server's transport points until the plugin reports the server ready; it never answers. The server has
@@ -96,7 +96,7 @@ function createServerSdkContextBase(server: ServerConnection.Any, scope: ServerS
     media.dispose()
   })
 
-  const events = createOpenCodeEventSource()
+  const events = createCanaryCodeEventSource()
   const reconnect = resolveEndpoint(server)
   // Read only by `dispatchEndpoint`, the transport's only writer.
   let endpoint = createEndpointSyncState(transport.http)
@@ -295,7 +295,7 @@ export const useServerSDK = () => {
 
 export type LocationContext = {
   directory: string
-  event: OpenCodeEventStream
+  event: CanaryCodeEventStream
 }
 
 function createDirSdkContext(directory: string, serverSDK: ServerSDKBase): LocationContext {
@@ -305,7 +305,7 @@ function createDirSdkContext(directory: string, serverSDK: ServerSDKBase): Locat
   }
 }
 
-/** The path a server URL sits under, such as `/opencode` for `https://host/opencode/`; empty at the root. */
+/** The path a server URL sits under, such as `/canarycode` for `https://host/canarycode/`; empty at the root. */
 function serverPathPrefix(url: string) {
   if (!URL.canParse(url)) return ""
 

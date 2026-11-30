@@ -1,9 +1,9 @@
 export * as Browser from "./rpc.js"
 
 import { Schema } from "effect"
-import { Rpc } from "@opencode/schema/rpc"
-import { Session } from "@opencode/schema/session"
-import { optional } from "@opencode/schema/schema"
+import { Rpc } from "@canarycode/schema/rpc"
+import { Session } from "@canarycode/schema/session"
+import { optional } from "@canarycode/schema/schema"
 
 /**
  * Codes of the failures the server acts on, beside the general ones (`operation_failed`, `navigation_failed`,

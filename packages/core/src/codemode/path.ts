@@ -1,6 +1,6 @@
 export * as CodeModePath from "./path.js"
 
-import { Extension } from "@opencode/codemode"
+import { Extension } from "@canarycode/codemode"
 import { Effect, Option } from "effect"
 import path from "path"
 import { Environment } from "../environment/index.js"

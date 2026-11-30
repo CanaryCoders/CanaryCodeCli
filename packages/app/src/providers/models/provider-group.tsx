@@ -1,13 +1,13 @@
-import { Badge } from "@opencode/ui/badge"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
-import { iconNames, type IconName } from "@opencode/ui/icons/provider"
-import { Menu } from "@opencode/ui/menu"
-import { ProviderIcon } from "@opencode/ui/provider-icon"
+import { Badge } from "@canarycode/ui/badge"
+import { Icon } from "@canarycode/ui/icon"
+import { IconButton } from "@canarycode/ui/icon-button"
+import { iconNames, type IconName } from "@canarycode/ui/icons/provider"
+import { Menu } from "@canarycode/ui/menu"
+import { ProviderIcon } from "@canarycode/ui/provider-icon"
 import type { JSX } from "solid-js"
 import { createMemo, For, Match, Show, Switch } from "solid-js"
 import { consoleProviderGroup, consoleProviderName } from "@/providers/catalog/console"
-import { OpenCodeLogo } from "@/providers/opencode-logo"
+import { CanaryCodeLogo } from "@/providers/canarycode-logo"
 import { useLanguage } from "@/runtime/i18n/language"
 import { splitFreeModels } from "@/providers/models/picker-sections"
 import customManagedProvider from "@/providers/custom-managed-provider.svg"
@@ -19,7 +19,7 @@ type ModelItem = { provider: ModelProvider & { integrationID?: string }; cost?: 
 
 type ModelGroup<T> = { category: string; items: T[] }
 
-export const CONSOLE_GROUP_KEY = "console:opencode"
+export const CONSOLE_GROUP_KEY = "console:canarycode"
 
 function CustomManagedProviderIcon(props: { class?: string }) {
   return <img data-component="custom-managed-provider-icon" src={customManagedProvider} alt="" class={props.class} />
@@ -36,8 +36,8 @@ export function ProviderModelIcon(props: { provider: ModelProvider; class?: stri
 
   return (
     <Switch>
-      <Match when={props.provider.id === "opencode"}>
-        <OpenCodeLogo class={`size-4 ${props.class ?? ""}`} />
+      <Match when={props.provider.id === "canarycode"}>
+        <CanaryCodeLogo class={`size-4 ${props.class ?? ""}`} />
       </Match>
       <Match when={icon()} keyed>
         {(id) => <ProviderIcon id={id} width={16} height={16} class={props.class} />}
@@ -55,7 +55,7 @@ export function consoleModelGroup<T extends ModelItem>(items: readonly T[]) {
 }
 
 /**
- * Provider sections for a model list, with Console workspace providers nested under one OpenCode Console section and
+ * Provider sections for a model list, with Console workspace providers nested under one CanaryCode Console section and
  * free models in a section of their own, last.
  */
 export function ProviderModelSections<T extends ModelItem>(props: {
@@ -104,7 +104,7 @@ export function ProviderModelSections<T extends ModelItem>(props: {
   })
 
   const name = (section: Section, group: ModelGroup<T>) =>
-    section.free ? language.t("provider.connect.opencode.freeName") : group.items[0].provider.name
+    section.free ? language.t("provider.connect.canarycode.freeName") : group.items[0].provider.name
 
   function Header(input: { id: string; icon: JSX.Element; title: JSX.Element; badge?: string; action?: JSX.Element }) {
     return (
@@ -185,8 +185,8 @@ export function ProviderModelSections<T extends ModelItem>(props: {
             >
               <Header
                 id={CONSOLE_GROUP_KEY}
-                icon={<OpenCodeLogo class="size-4 shrink-0" />}
-                title={language.t("provider.connect.opencode.name")}
+                icon={<CanaryCodeLogo class="size-4 shrink-0" />}
+                title={language.t("provider.connect.canarycode.name")}
                 badge={managed().group.workspace}
               />
               <Show when={props.expanded(CONSOLE_GROUP_KEY)}>

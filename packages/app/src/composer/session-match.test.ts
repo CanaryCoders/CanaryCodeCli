@@ -4,7 +4,7 @@ import { rankSessionTitle } from "./session-match"
 test.each([
   { title: "OPENCODE CONSOLE", query: "open con", rank: 1 },
   { title: "OPENCODE CONSOLE", query: "OPENCODE CONSOLE", rank: 0 },
-  { title: "OPENCODE CONSOLE", query: "opencode console", rank: 0 },
+  { title: "OPENCODE CONSOLE", query: "canarycode console", rank: 0 },
   { title: "OPENCODE CONSOLE", query: "console", rank: 2 },
   { title: "OPENCODE CONSOLE", query: "OPENCODE CONSOLE ", rank: undefined },
   { title: "OPENCODE CONSOLE", query: "OPENCODE CONSOLE on", rank: undefined },

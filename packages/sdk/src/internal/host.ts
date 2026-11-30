@@ -1,15 +1,15 @@
 export * as EmbeddedHost from "./host"
 
-import { Instance } from "@opencode/core/instance/service"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import type { Plugin } from "@opencode/plugin/effect/plugin"
-import { Session } from "@opencode/core/session"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { ServerFetch } from "@opencode/server/fetch"
-import { createEmbeddedRoutes } from "@opencode/server/routes"
-import type { AppOptions, ServerOptions } from "@opencode/server/options"
-import type { LayerNode } from "@opencode/util/effect/layer-node"
+import { Instance } from "@canarycode/core/instance/service"
+import { SdkPlugins } from "@canarycode/core/plugin/sdk"
+import type { Plugin } from "@canarycode/plugin/effect/plugin"
+import { Session } from "@canarycode/core/session"
+import { Workspace } from "@canarycode/core/workspace"
+import { WorkspaceDriver } from "@canarycode/core/workspace/driver"
+import { ServerFetch } from "@canarycode/server/fetch"
+import { createEmbeddedRoutes } from "@canarycode/server/routes"
+import type { AppOptions, ServerOptions } from "@canarycode/server/options"
+import type { LayerNode } from "@canarycode/util/effect/layer-node"
 import { Context, Effect, Layer, ManagedRuntime, Scope } from "effect"
 import { Base64 } from "effect/encoding"
 import { layer, type LogOptions } from "../logging"
@@ -21,7 +21,7 @@ export interface CreateOptions<R = never> extends AppOptions {
   readonly plugins?: ReadonlyArray<Plugin>
   /**
    * Drivers for remote workspaces, by the provider name `workspace.create` and `workspace.attach` take. Build each with
-   * `WorkspaceDriver.make` from `@opencode/sdk/effect`.
+   * `WorkspaceDriver.make` from `@canarycode/sdk/effect`.
    */
   readonly workspaceProviders?: Readonly<Record<string, WorkspaceDriver.Interface>>
   readonly instances?: SdkInstances.Options<R>
@@ -30,11 +30,11 @@ export interface CreateOptions<R = never> extends AppOptions {
    * WebSocket origin checks. Removed in the next minor.
    */
   readonly cors?: ServerOptions["cors"]
-  /** @deprecated The server's `OPENCODE_SIMULATE` switch, not an SDK option. Removed in the next minor. */
+  /** @deprecated The server's `CANARYCODE_SIMULATE` switch, not an SDK option. Removed in the next minor. */
   readonly simulation?: ServerOptions["simulation"]
 }
 
-/** Host hooks for embedding opencode on a non-default runtime profile. */
+/** Host hooks for embedding canarycode on a non-default runtime profile. */
 export interface EmbedOptions {
   readonly overrides?: LayerNode.Replacements
   /** Builds and serves a runtime profile's routes in place of the embedded routes and the host's application options. */
@@ -112,7 +112,7 @@ export type Interface = Effect.Success<ReturnType<typeof create>>
 
 function withPassword(fetch: typeof globalThis.fetch, password: string | undefined) {
   if (!password) return fetch
-  const authorization = `Basic ${Base64.encode(`opencode:${password}`)}`
+  const authorization = `Basic ${Base64.encode(`canarycode:${password}`)}`
   return Object.assign(
     (input: RequestInfo | URL, init?: RequestInit) => {
       const request = new Request(input, init)

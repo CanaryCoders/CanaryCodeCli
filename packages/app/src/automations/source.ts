@@ -1,5 +1,5 @@
-import type { AutomationInfo } from "@opencode/client/promise"
-import { createSimpleContext } from "@opencode/ui/context"
+import type { AutomationInfo } from "@canarycode/client/promise"
+import { createSimpleContext } from "@canarycode/ui/context"
 import { useQueries } from "@tanstack/solid-query"
 import { createEffect, createMemo } from "solid-js"
 import { ServerConnection, useServers } from "@/runtime/server/registry"

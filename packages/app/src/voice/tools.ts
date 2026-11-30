@@ -1,5 +1,5 @@
-import type { SessionInfo, SessionMessageInfo } from "@opencode/client/promise"
-import { SessionMessage } from "@opencode/schema/session-message"
+import type { SessionInfo, SessionMessageInfo } from "@canarycode/client/promise"
+import { SessionMessage } from "@canarycode/schema/session-message"
 import type { ServerCtx } from "@/runtime/server/runtime"
 import { decodeArguments, type ToolCall } from "./protocol"
 import { ReplyWatch } from "./replies"

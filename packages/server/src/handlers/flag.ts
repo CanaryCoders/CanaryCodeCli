@@ -1,5 +1,5 @@
-import { Flag } from "@opencode/core/flag"
-import { ConfigFlag } from "@opencode/schema/config/flag"
+import { Flag } from "@canarycode/core/flag"
+import { ConfigFlag } from "@canarycode/schema/config/flag"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

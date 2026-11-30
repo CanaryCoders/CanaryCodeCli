@@ -9,7 +9,7 @@ import { Machines } from "./machines.js"
 import { Noise } from "./noise.js"
 import { FromWorker, Hello, ToWorker } from "./wire.js"
 
-// The handshake that opens a link between the home (the OpenCode server) and a machine that connects to it: a worker
+// The handshake that opens a link between the home (the CanaryCode server) and a machine that connects to it: a worker
 // today, any client later. The side that opens the connection calls `dial`; the home calls `accept`. Both end holding
 // the peer's proven identity and two ciphers for everything that follows, over a carrier that may pass through relays
 // neither side trusts.
@@ -32,7 +32,7 @@ import { FromWorker, Hello, ToWorker } from "./wire.js"
 
 const text = (value: string) => new TextEncoder().encode(value)
 const PROTOCOL = Hello.fields.protocol.literal
-// Matches Rust opencode-worker's `is_valid_machine_name`: `Machines.Name` (^[a-z][a-z0-9-]{1,62}$ and != "local").
+// Matches Rust canarycode-worker's `is_valid_machine_name`: `Machines.Name` (^[a-z][a-z0-9-]{1,62}$ and != "local").
 const isWelcomeName = Schema.is(Machines.Name)
 const isValidWelcomeName = (name: string): boolean => isWelcomeName(name)
 const toWelcomeName = (machine: string) => {
@@ -41,9 +41,9 @@ const toWelcomeName = (machine: string) => {
   const candidate = (/^[a-z]/.test(slug) ? slug : `w-${slug}`).slice(0, 63)
   return isValidWelcomeName(candidate) ? candidate : "workspace"
 }
-const PROLOGUE = text("opencode-link-v1")
-const HOME = text("opencode-link-v1/home:")
-const MACHINE = text("opencode-link-v1/machine:")
+const PROLOGUE = text("canarycode-link-v1")
+const HOME = text("canarycode-link-v1/home:")
+const MACHINE = text("canarycode-link-v1/machine:")
 const KEY = 32
 const SIGNATURE = 64
 const TAG = 16

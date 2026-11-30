@@ -6,12 +6,12 @@ type Model = { id: string; provider: { id: string; name: string; integrationID?:
 
 type Group<M> = { category: string; items: M[] }
 
-/** The free models' group, when paid OpenCode models are listed too, so the two keep their own collapsed states. */
-export const FREE_GROUP_KEY = "free:opencode"
+/** The free models' group, when paid CanaryCode models are listed too, so the two keep their own collapsed states. */
+export const FREE_GROUP_KEY = "free:canarycode"
 
 /**
- * Takes the free models out of their provider into a group of their own, which lists last. When OpenCode has no paid
- * models listed, the group keeps OpenCode's own key, so its collapsed state and a reveal of OpenCode still find it.
+ * Takes the free models out of their provider into a group of their own, which lists last. When CanaryCode has no paid
+ * models listed, the group keeps CanaryCode's own key, so its collapsed state and a reveal of CanaryCode still find it.
  */
 export function splitFreeModels<M extends Parameters<typeof isFreeModel>[0]>(groups: readonly Group<M>[]) {
   const paid = groups.flatMap((group) => {
@@ -26,14 +26,14 @@ export function splitFreeModels<M extends Parameters<typeof isFreeModel>[0]>(gro
     groups: paid,
     free:
       items.length > 0
-        ? { category: paid.some((group) => group.category === "opencode") ? FREE_GROUP_KEY : "opencode", items }
+        ? { category: paid.some((group) => group.category === "canarycode") ? FREE_GROUP_KEY : "canarycode", items }
         : undefined,
   }
 }
 
 /**
  * `list`: the section is Favorites, Recent or Free instead of a provider. `workspace`: the section is one provider of
- * the Console workspace's OpenCode group, which its `lead` section heads.
+ * the Console workspace's CanaryCode group, which its `lead` section heads.
  */
 export type PickerSection<M> = {
   key: string
@@ -44,19 +44,19 @@ export type PickerSection<M> = {
 
 const modelKey = (model: Model) => `${model.provider.id}:${model.id}`
 
-// Within the workspace's group, OpenCode's own models come first and Go's next; the rest keep their order.
+// Within the workspace's group, CanaryCode's own models come first and Go's next; the rest keep their order.
 function rank(providerID: string) {
-  if (providerID === "opencode") return 0
+  if (providerID === "canarycode") return 0
 
-  if (providerID === "opencode-go") return 1
+  if (providerID === "canarycode-go") return 1
 
   return 2
 }
 
 /**
  * The model picker's sections in display order. Favorites and Recent lead until a search narrows the list, and their
- * models leave their provider. The Console workspace's providers list together as one OpenCode group at the first
- * one's position: OpenCode's own paid models, then Go's, then the workspace's other providers. Free models leave their
+ * models leave their provider. The Console workspace's providers list together as one CanaryCode group at the first
+ * one's position: CanaryCode's own paid models, then Go's, then the workspace's other providers. Free models leave their
  * provider for a group of their own, always last.
  */
 export function pickerSections<M extends Model>(input: {
@@ -107,7 +107,7 @@ export function pickerSections<M extends Model>(input: {
 }
 
 /**
- * The picker's OpenCode accounts: its sign-in accounts, the active one first. API keys stay in Settings, so an active
+ * The picker's CanaryCode accounts: its sign-in accounts, the active one first. API keys stay in Settings, so an active
  * key lists none.
  */
 export function signInAccounts(accounts: readonly ProviderAccount[]) {

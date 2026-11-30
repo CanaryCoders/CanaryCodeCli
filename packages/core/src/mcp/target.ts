@@ -1,6 +1,6 @@
 export * as McpTarget from "./target.js"
 
-import type { Mcp } from "@opencode/schema/mcp"
+import type { Mcp } from "@canarycode/schema/mcp"
 import { Result } from "effect"
 import { McpError } from "./errors.js"
 

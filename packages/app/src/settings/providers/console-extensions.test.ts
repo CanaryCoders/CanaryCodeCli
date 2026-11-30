@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test"
-import type { ConfigEntry } from "@opencode/client/promise"
+import type { ConfigEntry } from "@canarycode/client/promise"
 import { consoleMcpLinks, consoleMcps, consoleSkillLink, consoleWorkspace } from "./console-extensions"
 
 type ServerConfig = NonNullable<
   NonNullable<Extract<ConfigEntry, { type: "document" }>["info"]["mcp"]>["servers"]
 >[string]
 
-const consoleUrl = "https://opencode.ai/console"
+const consoleUrl = "https://canarycode.ai/console"
 
 const token = (claims: { u: string; w?: string; d?: number }) =>
   `Bearer ocgw_${Buffer.from(JSON.stringify(claims)).toString("base64url")}.signature`

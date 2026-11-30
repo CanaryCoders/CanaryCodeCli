@@ -1,7 +1,7 @@
 import { afterEach, expect, jest, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createData, type CreateDataInput } from "../src/solid"
-import { OpenCode, type OpenCodeEvent, type SessionInboxItem } from "../src/promise"
+import { CanaryCode, type OpenCodeEvent, type SessionInboxItem } from "../src/promise"
 
 const item: SessionInboxItem = {
   id: "msg_remote",
@@ -14,8 +14,8 @@ const item: SessionInboxItem = {
 
 function fixture(fetch: (request: Request) => Promise<Response>) {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     fetch: (input, init) => fetch(input instanceof Request ? input : new Request(input, init)),
   })
   return createRoot((dispose) => ({

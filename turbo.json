@@ -23,20 +23,20 @@
     "typecheck:tsc": {
       "dependsOn": ["transit"]
     },
-    "@opencode/cli#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@canarycode/cli#typecheck:tsc": {
+      "dependsOn": ["transit", "@canarycode/core#typecheck:tsc"]
     },
-    "@opencode/sdk#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@canarycode/sdk#typecheck:tsc": {
+      "dependsOn": ["transit", "@canarycode/core#typecheck:tsc"]
     },
-    "@opencode/server#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@canarycode/server#typecheck:tsc": {
+      "dependsOn": ["transit", "@canarycode/core#typecheck:tsc"]
     },
-    "@opencode/simulation#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@canarycode/simulation#typecheck:tsc": {
+      "dependsOn": ["transit", "@canarycode/core#typecheck:tsc"]
     },
-    "@opencode/tui#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
+    "@canarycode/tui#typecheck:tsc": {
+      "dependsOn": ["transit", "@canarycode/core#typecheck:tsc"]
     },
     "test:components": {
       "outputs": [],
@@ -57,11 +57,11 @@
       "dependsOn": ["transit"],
       "outputs": []
     },
-    "@opencode/desktop#test": {
+    "@canarycode/desktop#test": {
       "outputs": [],
       "cache": false
     },
-    "@opencode/sdk#verify:package": {
+    "@canarycode/sdk#verify:package": {
       "outputs": []
     }
   }

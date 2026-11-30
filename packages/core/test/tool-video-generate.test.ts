@@ -1,23 +1,23 @@
 import { describe, expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import type { Media } from "@opencode/ai/effect"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Generate } from "@opencode/core/generate"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { Permission } from "@opencode/core/permission"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Provider } from "@opencode/core/provider"
-import { Session } from "@opencode/core/session"
-import { SessionEvent } from "@opencode/core/session/event"
-import { Tool } from "@opencode/core/tool"
-import { OpenCodeTools } from "@opencode/core/tool/plugin/opencode"
-import { VideoGenerateTool } from "@opencode/core/tool/plugin/video-generate"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
+import type { Media } from "@canarycode/ai/effect"
+import { Bus } from "@canarycode/core/bus"
+import { Config } from "@canarycode/core/config"
+import { Generate } from "@canarycode/core/generate"
+import { Location } from "@canarycode/core/location"
+import { Model } from "@canarycode/core/model"
+import { Permission } from "@canarycode/core/permission"
+import { Plugin } from "@canarycode/core/plugin"
+import { PluginHost } from "@canarycode/core/plugin/host"
+import { Provider } from "@canarycode/core/provider"
+import { Session } from "@canarycode/core/session"
+import { SessionEvent } from "@canarycode/core/session/event"
+import { Tool } from "@canarycode/core/tool"
+import { CanaryCodeTools } from "@canarycode/core/tool/plugin/canarycode"
+import { VideoGenerateTool } from "@canarycode/core/tool/plugin/video-generate"
+import { Document, Event, Info } from "@canarycode/schema/config"
+import { ConfigExperimental } from "@canarycode/schema/config/experimental"
 import { Effect, Layer, Schedule, Stream } from "effect"
 import { advance } from "./lib/clock"
 import { testEffect } from "./lib/effect"
@@ -94,7 +94,7 @@ const setup = (providerID = "test") =>
     const location = yield* Location.Service
     const host = yield* PluginHost.make(plugins, "test")
     yield* VideoGenerateTool.Plugin.effect(host)
-    yield* OpenCodeTools.Plugin.effect(host)
+    yield* CanaryCodeTools.Plugin.effect(host)
     const session = yield* sessions.create({
       location: Location.Ref.make({ directory: location.directory }),
       model: Model.Ref.make({ providerID: Provider.ID.make(providerID), id: Model.ID.make("chat") }),

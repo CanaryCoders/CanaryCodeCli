@@ -1,54 +1,54 @@
-import { Database } from "@opencode/core/database/database"
-import { V1Migration } from "@opencode/core/database/v1-migration"
-import { App } from "@opencode/core/app"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Node } from "@opencode/util/effect/app-node"
-import { fetchLayer, httpClient, httpFetch } from "@opencode/util/effect/app-node-platform"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Bus } from "@opencode/core/bus"
-import { EventLogger } from "@opencode/core/event-logger"
-import { FileSystemSearch } from "@opencode/core/filesystem/search"
-import { Credential } from "@opencode/core/credential"
-import { Config } from "@opencode/core/config"
-import { PermissionSaved } from "@opencode/core/permission/saved"
-import { BrowserTunnelGateway } from "@opencode/core/experimental/browser-tunnel"
-import { PtyTicket } from "@opencode/core/pty/ticket"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { Project } from "@opencode/core/project"
-import { BlobStore } from "@opencode/core/blob-store"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Worktree } from "@opencode/core/worktree"
-import { Session } from "@opencode/core/session"
-import { Instance } from "@opencode/core/instance/service"
-import { SessionTransfer } from "@opencode/core/session/transfer"
-import { InstructionEntry } from "@opencode/core/session/instruction-entry"
-import { ShellSelect } from "@opencode/core/shell/select"
-import { Shell } from "@opencode/core/shell"
-import { Job } from "@opencode/core/job"
-import { KV } from "@opencode/core/kv"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Global } from "@opencode/util/global"
-import { FSUtil } from "@opencode/util/fs-util"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { LocationActivity } from "@opencode/core/location-activity"
-import { Identity } from "@opencode/core/machine/identity"
-import { Machines } from "@opencode/core/machine/machines"
-import { SessionSearchBuild } from "@opencode/core/session/search-build"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { SessionRestart } from "@opencode/core/session/execution/restart"
-import { Automation } from "@opencode/core/automation"
-import { PluginUpdate } from "@opencode/core/plugin/update"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { WellKnown } from "@opencode/core/wellknown"
-import { PushList } from "@opencode/core/push/list"
-import { PushSender } from "@opencode/core/push/sender"
-import { PushWatcher } from "@opencode/core/push/watcher"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceConnector } from "@opencode/core/environment/workspace-connector"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { FileWatch } from "@opencode/core/filesystem/file-watch"
+import { Database } from "@canarycode/core/database/database"
+import { V1Migration } from "@canarycode/core/database/v1-migration"
+import { App } from "@canarycode/core/app"
+import { CodeModeApi } from "@canarycode/core/codemode/api"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { Node } from "@canarycode/util/effect/app-node"
+import { fetchLayer, httpClient, httpFetch } from "@canarycode/util/effect/app-node-platform"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { Bus } from "@canarycode/core/bus"
+import { EventLogger } from "@canarycode/core/event-logger"
+import { FileSystemSearch } from "@canarycode/core/filesystem/search"
+import { Credential } from "@canarycode/core/credential"
+import { Config } from "@canarycode/core/config"
+import { PermissionSaved } from "@canarycode/core/permission/saved"
+import { BrowserTunnelGateway } from "@canarycode/core/experimental/browser-tunnel"
+import { PtyTicket } from "@canarycode/core/pty/ticket"
+import { PersistentPty } from "@canarycode/core/persistent-pty"
+import { Project } from "@canarycode/core/project"
+import { BlobStore } from "@canarycode/core/blob-store"
+import { VideoGeneration } from "@canarycode/core/video-generation"
+import { Worktree } from "@canarycode/core/worktree"
+import { Session } from "@canarycode/core/session"
+import { Instance } from "@canarycode/core/instance/service"
+import { SessionTransfer } from "@canarycode/core/session/transfer"
+import { InstructionEntry } from "@canarycode/core/session/instruction-entry"
+import { ShellSelect } from "@canarycode/core/shell/select"
+import { Shell } from "@canarycode/core/shell"
+import { Job } from "@canarycode/core/job"
+import { KV } from "@canarycode/core/kv"
+import { Mcp } from "@canarycode/core/mcp/index"
+import { Global } from "@canarycode/util/global"
+import { FSUtil } from "@canarycode/util/fs-util"
+import { InstructionDiscovery } from "@canarycode/core/instruction-discovery"
+import { LocationServiceMap } from "@canarycode/core/location-service-map"
+import { LocationActivity } from "@canarycode/core/location-activity"
+import { Identity } from "@canarycode/core/machine/identity"
+import { Machines } from "@canarycode/core/machine/machines"
+import { SessionSearchBuild } from "@canarycode/core/session/search-build"
+import { ModelsDev } from "@canarycode/core/models-dev"
+import { SessionRestart } from "@canarycode/core/session/execution/restart"
+import { Automation } from "@canarycode/core/automation"
+import { PluginUpdate } from "@canarycode/core/plugin/update"
+import { SdkPlugins } from "@canarycode/core/plugin/sdk"
+import { WellKnown } from "@canarycode/core/wellknown"
+import { PushList } from "@canarycode/core/push/list"
+import { PushSender } from "@canarycode/core/push/sender"
+import { PushWatcher } from "@canarycode/core/push/watcher"
+import { Workspace } from "@canarycode/core/workspace"
+import { WorkspaceConnector } from "@canarycode/core/environment/workspace-connector"
+import { Watcher } from "@canarycode/core/filesystem/watcher"
+import { FileWatch } from "@canarycode/core/filesystem/file-watch"
 import { HttpEffect, HttpRouter } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"
 import { Context, Effect, Layer, Option } from "effect"
@@ -159,9 +159,9 @@ function makeRoutes(
   overrides: LayerNode.Replacements,
 ) {
   const auth = ServerAuth.Config.configLayer({ password })
-  // Code Mode `opencode://` fetches go straight to this router, set once the router below is built. They carry the
+  // Code Mode `canarycode://` fetches go straight to this router, set once the router below is built. They carry the
   // server's own credential, added here after the script handed the request over, so the script never sees it.
-  const credential = Option.map(password, (value) => `Basic ${Base64.encode(`opencode:${value}`)}`)
+  const credential = Option.map(password, (value) => `Basic ${Base64.encode(`canarycode:${value}`)}`)
   let internal: ((request: Request) => Promise<Response>) | undefined
   const standard: LayerNode.Replacements = [
     CodeModeApi.node.replace(
@@ -171,7 +171,7 @@ function makeRoutes(
           fetch: (request) =>
             Effect.suspend(() => {
               const handle = internal
-              if (!handle) return Effect.fail(new Error("The OpenCode API is not ready yet."))
+              if (!handle) return Effect.fail(new Error("The CanaryCode API is not ready yet."))
               if (Option.isSome(credential)) request.headers.set("authorization", credential.value)
               return Effect.tryPromise({
                 try: () => handle(request),
@@ -210,7 +210,7 @@ function makeRoutes(
     Mcp.node.replace(
       Mcp.configured({
         clientInfo: {
-          name: "opencode",
+          name: "canarycode",
           version: options.app?.version ?? "unknown",
         },
       }),
@@ -221,7 +221,7 @@ function makeRoutes(
   const serviceLayer = options.simulation
     ? Layer.unwrap(
         Effect.gen(function* () {
-          const { simulationReplacements } = yield* Effect.promise(() => import("@opencode/simulation/backend"))
+          const { simulationReplacements } = yield* Effect.promise(() => import("@canarycode/simulation/backend"))
           const simulation = yield* simulationReplacements({ version: App.make(options.app).version })
           return build([...overrides, ...simulation])
         }),

@@ -1,4 +1,4 @@
-import { TextShimmer } from "@opencode/ui/text-shimmer"
+import { TextShimmer } from "@canarycode/ui/text-shimmer"
 import { Show, type JSX } from "solid-js"
 import type { TimelineGap } from "./spacing"
 

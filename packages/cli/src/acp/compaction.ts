@@ -1,9 +1,9 @@
 import type { SessionUpdate } from "@agentclientprotocol/sdk"
-import type { OpenCodeEvent } from "@opencode/client/effect"
-import type { SessionError } from "@opencode/schema/session-error"
-import { SessionMessage } from "@opencode/schema/session-message"
+import type { OpenCodeEvent } from "@canarycode/client/effect"
+import type { SessionError } from "@canarycode/schema/session-error"
+import { SessionMessage } from "@canarycode/schema/session-message"
 
-const MarkerMeta = "opencode/compaction"
+const MarkerMeta = "canarycode/compaction"
 
 type Started = { readonly status: "started"; readonly messageId: string; readonly reason: "auto" | "manual" }
 

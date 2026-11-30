@@ -2,10 +2,10 @@ export * as Ripgrep from "./ripgrep.js"
 
 import { Context, Effect, Fiber, Layer, Schema, Stream } from "effect"
 import { ChildProcess } from "effect/process"
-import { Entry, Match } from "@opencode/schema/filesystem"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { collectStream, waitForAbort } from "@opencode/util/process"
-import { TextBoundary } from "@opencode/util/text-boundary"
+import { Entry, Match } from "@canarycode/schema/filesystem"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
+import { collectStream, waitForAbort } from "@canarycode/util/process"
+import { TextBoundary } from "@canarycode/util/text-boundary"
 import type { Environment } from "./environment/index.js"
 import { NonNegativeInt, PositiveInt, RelativePath } from "./schema.js"
 import { RipgrepBinary } from "./ripgrep/binary.js"
@@ -122,7 +122,7 @@ export interface Interface {
   readonly grep: (input: GrepInput) => Effect.Effect<readonly Match[], Error | InvalidPatternError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Ripgrep") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Ripgrep") {}
 
 const failure = (message: string, cause?: unknown) => new Error({ message, cause })
 

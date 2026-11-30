@@ -5,7 +5,7 @@
 import { bench, web, type Case } from "@hona/strobe"
 import { draftHref, sessionHref } from "../e2e/utils/app"
 import { messages } from "../e2e/utils/markdown-sessions"
-import { mockOpenCodeServer } from "../e2e/utils/mock-server"
+import { mockCanaryCodeServer } from "../e2e/utils/mock-server"
 import { fixture, installTimelineSettings, mockStressTimeline } from "../e2e/utils/session-fixture"
 import { installProjects } from "./fixtures/home"
 import { cached } from "./fixtures/mock"
@@ -127,7 +127,7 @@ export default bench({
   targets: {
     // A target is made before the bench, so its hooks see the setup key as typed here.
     web: web<{}, Setup>({
-      expect: { title: "OpenCode" },
+      expect: { title: "CanaryCode" },
       viewport: { width: 1440, height: 900 },
       async prepare(ctx) {
         const { url } = ctx
@@ -136,7 +136,7 @@ export default bench({
         const page = cached(ctx)
 
         if (scene === restoring)
-          await mockOpenCodeServer(page, {
+          await mockCanaryCodeServer(page, {
             server,
             sessions: restored,
             provider: fixture.provider,

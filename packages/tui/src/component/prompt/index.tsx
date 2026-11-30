@@ -33,7 +33,7 @@ import { createStore, produce, unwrap } from "solid-js/store"
 import { emptyPrompt, usePromptHistory, type ChipData, type PromptInfo, type PromptPartRef } from "../../prompt/history"
 import { appendToSessionPrompt, registerComposer, saveDraft, takeDraft } from "./draft-stash"
 import { usePromptRestore } from "../../prompt/restore"
-import { Skill } from "@opencode/schema/skill"
+import { Skill } from "@canarycode/schema/skill"
 import { computePromptTraits } from "../../prompt/traits"
 import { expandPastedTextPlaceholders, expandTrackedPastedText } from "../../prompt/part"
 import { usePromptStash } from "../../prompt/stash"
@@ -59,7 +59,7 @@ import { Keymap, type KeymapCommand } from "../../context/keymap"
 import { useInteractivity } from "../../context/interactivity"
 import { abbreviateHome } from "../../runtime"
 import { Slot } from "../../plugin/render"
-import type { SessionInbox } from "@opencode/schema/session-inbox"
+import type { SessionInbox } from "@canarycode/schema/session-inbox"
 import {
   deduplicatePromptImages,
   preserveMentionlessPromptAttachments,
@@ -1627,7 +1627,7 @@ export function Prompt(props: PromptProps) {
       speed: undefined,
     },
   )
-  // What the workspace's limits leave for the selected model, once it is running low. Only OpenCode Console limits
+  // What the workspace's limits leave for the selected model, once it is running low. Only CanaryCode Console limits
   // models, so only a model it serves loads them.
   const limits = useUsageLimits()
   createEffect(() => {

@@ -1,10 +1,10 @@
 import { Config, Effect, Formatter, Schema, Stream } from "effect"
 import { HttpClientResponse } from "effect/http"
 import { NodeFileSystem } from "@effect/platform-node"
-import { ai, AIClient, Media, Message, ProviderID, ToolRuntime } from "@opencode/ai/effect"
-import { tool } from "@opencode/ai/effect"
-import { Route, Auth, Endpoint, Framing, Protocol, RequestExecutor } from "@opencode/ai/route"
-import { OpenAI } from "@opencode/ai/providers"
+import { ai, AIClient, Media, Message, ProviderID, ToolRuntime } from "@canarycode/ai/effect"
+import { tool } from "@canarycode/ai/effect"
+import { Route, Auth, Endpoint, Framing, Protocol, RequestExecutor } from "@canarycode/ai/route"
+import { OpenAI } from "@canarycode/ai/providers"
 
 /**
  * A runnable walkthrough of the LLM package use-site API.

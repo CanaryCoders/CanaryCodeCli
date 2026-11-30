@@ -1,7 +1,7 @@
-import { Job } from "@opencode/core/job"
-import { Session } from "@opencode/core/session"
-import { SessionBackground } from "@opencode/core/session/background"
-import type { ListQuery } from "@opencode/protocol/groups/job"
+import { Job } from "@canarycode/core/job"
+import { Session } from "@canarycode/core/session"
+import { SessionBackground } from "@canarycode/core/session/background"
+import type { ListQuery } from "@canarycode/protocol/groups/job"
 import { Effect, Option } from "effect"
 import { missingSession } from "./session-error"
 

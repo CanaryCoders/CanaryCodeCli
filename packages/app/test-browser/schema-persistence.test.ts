@@ -142,13 +142,13 @@ describe("schema-backed persistence", () => {
       await root.state[3].promise
       expect(root.state[0]).toEqual({ enabled: true, label: "desktop" })
       expect(storage.values.has("undefined:old-schema")).toBe(false)
-      expect(JSON.parse(storage.values.get("opencode.global.dat:schema-desktop")!)).toEqual({
+      expect(JSON.parse(storage.values.get("canarycode.global.dat:schema-desktop")!)).toEqual({
         enabled: true,
         label: "desktop",
       })
       root.state[1]("label", "changed")
       flushPersisted()
-      expect(JSON.parse(storage.values.get("opencode.global.dat:schema-desktop")!)).toEqual({
+      expect(JSON.parse(storage.values.get("canarycode.global.dat:schema-desktop")!)).toEqual({
         enabled: true,
         label: "changed",
       })
@@ -184,7 +184,7 @@ describe("schema-backed persistence", () => {
   test("a late desktop read does not write its migrated value over an edit saved while loading", async () => {
     const pending = Promise.withResolvers<string | null>()
     const storage = desktop()
-    const key = "opencode.global.dat:schema-late-migrate"
+    const key = "canarycode.global.dat:schema-late-migrate"
     const writes: string[] = []
     storage.platform.storage = (name) => ({
       getItem: () => pending.promise,
@@ -264,7 +264,7 @@ describe("schema-backed persistence", () => {
 
   test("cross-window updates use the same migration and validation boundary", async () => {
     const target = { ...Persist.global("schema-sync-channel"), sync: true }
-    const channel = new BroadcastChannel(`opencode.persist:${target.storage}:${target.key}`)
+    const channel = new BroadcastChannel(`canarycode.persist:${target.storage}:${target.key}`)
     const received = Promise.withResolvers<void>()
     const values: unknown[] = []
 

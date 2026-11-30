@@ -1,6 +1,6 @@
-import { Splash } from "@opencode/ui/logo"
-import { Wordmark } from "@opencode/ui/wordmark"
-import type { Platform } from "@opencode/app/desktop"
+import { Splash } from "@canarycode/ui/logo"
+import { Wordmark } from "@canarycode/ui/wordmark"
+import type { Platform } from "@canarycode/app/desktop"
 import { onCleanup, onMount, Show } from "solid-js"
 import "./splash.css"
 

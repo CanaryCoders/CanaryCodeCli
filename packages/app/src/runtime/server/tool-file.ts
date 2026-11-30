@@ -1,4 +1,4 @@
-import type { OpenCodeClient, SessionMessageInfo } from "@opencode/client/promise"
+import type { CanaryCodeClient, SessionMessageInfo } from "@canarycode/client/promise"
 import type { MediaCache } from "@/runtime/server/media"
 
 /** A file in a call's result, by the message it is in, the call's ID and its position in the call's content. */
@@ -22,7 +22,7 @@ export type ToolFileCache = {
  * the inline bytes become an object URL, so the message read is the only copy of them on the heap, and only until it
  * is collected.
  */
-export function createToolFileCache(getApi: () => Pick<OpenCodeClient, "session">, media: MediaCache): ToolFileCache {
+export function createToolFileCache(getApi: () => Pick<CanaryCodeClient, "session">, media: MediaCache): ToolFileCache {
   const urls = new Map<string, string>()
   const owned = new Set<string>()
   const reads = new Map<string, Promise<SessionMessageInfo>>()

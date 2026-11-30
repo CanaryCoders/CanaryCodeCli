@@ -1,5 +1,5 @@
 import { NodeServices } from "@effect/platform-node"
-import type { MachineInvite, MachineStatus } from "@opencode/client/promise"
+import type { MachineInvite, MachineStatus } from "@canarycode/client/promise"
 import { describe, expect, test } from "bun:test"
 import { Console, Effect, Option, Stdio } from "effect"
 import { EOL } from "node:os"
@@ -149,13 +149,13 @@ describe("machine output formatting", () => {
         "gpu     online        linux/x64",
         "laptop  offline",
         "worker  unpaired",
-        "pro     incompatible  worker speaks protocol 2, this server needs 3; update opencode-worker on that machine",
+        "pro     incompatible  worker speaks protocol 2, this server needs 3; update canarycode-worker on that machine",
       ].join(EOL),
     )
   })
 
   test("formats actionable error messages", () => {
-    expect(formatMachineError({ _tag: "ForbiddenError", message: "disabled" })).toContain("OPENCODE_FLAGS=machines")
+    expect(formatMachineError({ _tag: "ForbiddenError", message: "disabled" })).toContain("CANARYCODE_FLAGS=machines")
     expect(formatMachineError({ _tag: "ForbiddenError", message: "disabled" })).toContain("experimental.machines: true")
     expect(formatMachineError({ _tag: "InvalidRequestError", kind: "invalid_name", message: "bad" }, "Bad")).toContain(
       "2 to 63",

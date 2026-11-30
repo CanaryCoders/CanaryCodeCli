@@ -1,10 +1,10 @@
-import type { UiI18n } from "@opencode/ui/context/i18n"
+import type { UiI18n } from "@canarycode/ui/context/i18n"
 import { factsOf, summarize, type FactPart, type Summary } from "../timeline/facts"
 import type { ContextGroupPart } from "./tool-renderer"
 
 const webSearchProviderNames = new Map([
   ["tinyfish", "TinyFish"],
-  ["opencode", "OpenCode"],
+  ["canarycode", "CanaryCode"],
 ])
 
 export function webSearchProviderLabel(provider: string | undefined, i18n: UiI18n) {

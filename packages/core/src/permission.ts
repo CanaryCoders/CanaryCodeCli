@@ -1,10 +1,10 @@
 export * as Permission from "./permission.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { isRecord } from "@opencode/util/record"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
+import { isRecord } from "@canarycode/util/record"
 import { Context, Deferred, Effect, Layer, Schema, Scope } from "effect"
-import { Permission } from "@opencode/schema/permission"
-import type { Tool } from "@opencode/schema/tool"
+import { Permission } from "@canarycode/schema/permission"
+import type { Tool } from "@canarycode/schema/tool"
 import { Bus } from "./bus.js"
 import { Location } from "./location.js"
 import { Agent } from "./agent.js"
@@ -18,7 +18,7 @@ import { PluginHooks } from "./plugin/hooks.js"
 export * as Policy from "./permission/policy.js"
 const PermissionEffect = Permission.Effect
 export { PermissionEffect as Effect }
-export { Rule, Ruleset } from "@opencode/schema/permission"
+export { Rule, Ruleset } from "@canarycode/schema/permission"
 const missingAgentPermissions: Permission.Ruleset = [{ action: "*", resource: "*", effect: "deny" }]
 
 export const ID = Permission.ID
@@ -56,13 +56,13 @@ export interface AskResult {
   readonly effect: Permission.Effect
 }
 
-export { Event } from "@opencode/schema/permission"
+export { Event } from "@canarycode/schema/permission"
 
 /**
  * Rules that settle a request which would otherwise ask, for work nobody is present to answer, such as a schedule's
  * check. A request they do not allow is denied. Configured denies still win, as they are evaluated first.
  */
-export const Unattended = Context.Reference<Permission.Ruleset | undefined>("@opencode/Permission/Unattended", {
+export const Unattended = Context.Reference<Permission.Ruleset | undefined>("@canarycode/Permission/Unattended", {
   defaultValue: () => undefined,
 })
 
@@ -99,7 +99,7 @@ export { ignoresCase, pathActions } from "./permission/policy.js"
  * What "Allow always" saves for a web URL: its site, so approving one page doesn't allow every URL. Rules match the URL
  * as written, so the site is kept as written, with and without a path. The site ends where URL parsing ends it,
  * including at `\`, which parsers treat as `/`. A URL with credentials or whitespace in its site
- * (`https://opencode.ai@evil.com` goes to evil.com) saves only itself. Rules treat `*` and `?` as wildcards, so a site
+ * (`https://canarycode.ai@evil.com` goes to evil.com) saves only itself. Rules treat `*` and `?` as wildcards, so a site
  * with either, such as `https://*`, gets no pattern, and neither does an unusual URL with either: no "Allow always".
  */
 export function site(url: string) {
@@ -136,7 +136,7 @@ export interface Interface {
   readonly nested: (call: Tool.CallID, parent: Tool.CallID) => Effect.Effect<void, never, Scope.Scope>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Permission") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Permission") {}
 
 interface Pending {
   readonly request: Request

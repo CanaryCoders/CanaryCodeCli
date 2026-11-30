@@ -4,10 +4,10 @@ import { ForbiddenError } from "../../errors.js"
 import { isWebSocketUpgrade } from "../machine.js"
 
 export const BROWSER_TUNNEL_PATH = "/api/experimental/browser/tunnel"
-export const BROWSER_TUNNEL_TICKET_HEADER = "x-opencode-browser-ticket"
-export const BROWSER_TUNNEL_SESSION_HEADER = "x-opencode-browser-session"
-export const BROWSER_TUNNEL_CONNECTION_HEADER = "x-opencode-browser-connection"
-export const BROWSER_TUNNEL_PROTOCOL_HEADER = "x-opencode-browser-protocol"
+export const BROWSER_TUNNEL_TICKET_HEADER = "x-canarycode-browser-ticket"
+export const BROWSER_TUNNEL_SESSION_HEADER = "x-canarycode-browser-session"
+export const BROWSER_TUNNEL_CONNECTION_HEADER = "x-canarycode-browser-connection"
+export const BROWSER_TUNNEL_PROTOCOL_HEADER = "x-canarycode-browser-protocol"
 export const BROWSER_TUNNEL_PROTOCOL_VERSION = 1
 
 /**
@@ -35,7 +35,7 @@ export const BrowserTunnelEndpoint = HttpApiEndpoint.get("browser.tunnel", BROWS
     identifier: "experimental.browser.tunnel",
     summary: "Open a browser attachment binary stream tunnel",
     description:
-      "Upgrade to a binary WebSocket carrying multiplexed TCP streams for one live desktop browser attachment. Requires a short-lived, single-use attachment-bound ticket in the x-opencode-browser-ticket header minted through authenticated browser RPC. Never accepts a session ID or browser cookie alone. Experimental: may change without compatibility guarantees.",
+      "Upgrade to a binary WebSocket carrying multiplexed TCP streams for one live desktop browser attachment. Requires a short-lived, single-use attachment-bound ticket in the x-canarycode-browser-ticket header minted through authenticated browser RPC. Never accepts a session ID or browser cookie alone. Experimental: may change without compatibility guarantees.",
     transform: (operation) => ({ ...operation, "x-websocket": true, tags: ["experimental"] }),
   }),
 )

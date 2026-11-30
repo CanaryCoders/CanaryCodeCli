@@ -1,11 +1,11 @@
 import { expect } from "bun:test"
-import { RequestExecutor } from "@opencode/ai/route"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { Provider } from "@opencode/core/provider"
-import { Voice } from "@opencode/core/voice"
+import { RequestExecutor } from "@canarycode/ai/route"
+import { Credential } from "@canarycode/core/credential"
+import { Integration } from "@canarycode/core/integration"
+import { Model } from "@canarycode/core/model"
+import { ModelsDev } from "@canarycode/core/models-dev"
+import { Provider } from "@canarycode/core/provider"
+import { Voice } from "@canarycode/core/voice"
 import { Effect, Layer } from "effect"
 import { HttpClient, type HttpClientRequest, HttpClientResponse } from "effect/http"
 import { TestClock } from "effect/testing"
@@ -25,10 +25,10 @@ const keys: Record<string, string> = {
   stored: "sk-stored",
   XAI_API_KEY: "xai-env-key",
   GEMINI_API_KEY: "gemini-env-key",
-  OPENCODE_API_KEY: "opencode-env-key",
+  CANARYCODE_API_KEY: "canarycode-env-key",
 }
 
-// A ChatGPT sign-in can't start voice sessions, so resolving one fails the test; an OpenCode Console sign-in can.
+// A ChatGPT sign-in can't start voice sessions, so resolving one fails the test; an CanaryCode Console sign-in can.
 const resolveCredential: Integration.Interface["connection"]["resolve"] = (connection) => {
   if (connection.type === "env") return Effect.succeed(Credential.Key.make({ type: "key", key: keys[connection.name] }))
   if (connection.id === "chatgpt") return Effect.die("a ChatGPT sign-in was resolved")
@@ -61,13 +61,13 @@ const modelsDev = Layer.mock(ModelsDev.Service, {
         ],
         xai: [voice("grok-voice-3.0", "Grok Voice 3.0", "realtime", "2026-10-14")],
         google: [voice("gemini-3.8-live", "Gemini 3.8 Live", "bidi-generate-content", "2026-09-15")],
-        opencode: [voice("gpt-live-1", "GPT-Live 1", "live", "2026-09-10")],
+        canarycode: [voice("gpt-live-1", "GPT-Live 1", "live", "2026-09-10")],
       }).map(([id, voices]) => ({
         info: {
           id: Provider.ID.make(id),
           name: id,
           activation: "auto" as const,
-          package: "@opencode/ai/providers/openai",
+          package: "@canarycode/ai/providers/openai",
         },
         models: [],
         voices,
@@ -77,7 +77,7 @@ const modelsDev = Layer.mock(ModelsDev.Service, {
 })
 
 // A realtime model the model service lists, as models.dev or config leaves it on.
-const realtime = (provider: string, id: string, name: string, baseURL = "https://opencode.ai/inference/openai/v1") => ({
+const realtime = (provider: string, id: string, name: string, baseURL = "https://canarycode.ai/inference/openai/v1") => ({
   ...Model.Info.default(Provider.ID.make(provider), Model.ID.make(id)),
   type: "realtime",
   name,
@@ -91,7 +91,7 @@ const onModels = [
   realtime("openai", "gpt-realtime-2.1", "GPT-Realtime-2.1"),
   realtime("xai", "grok-voice-3.0", "Grok Voice 3.0"),
   realtime("google", "gemini-3.8-live", "Gemini 3.8 Live"),
-  realtime("opencode", "gpt-live-1", "GPT-Live 1"),
+  realtime("canarycode", "gpt-live-1", "GPT-Live 1"),
 ]
 
 const mockModels = (models: readonly Model.Info[] = onModels) =>
@@ -209,31 +209,31 @@ it.effect("uses the first key or env connection Integration lists and never a Ch
 )
 
 it.effect(
-  "starts GPT-Live on OpenCode's hosted endpoint with an OpenCode Console connection only without an OpenAI key",
+  "starts GPT-Live on CanaryCode's hosted endpoint with an CanaryCode Console connection only without an OpenAI key",
   () =>
     Effect.gen(function* () {
       const requests: HttpClientRequest.HttpClientRequest[] = []
-      const opencode = { opencode: [credential("console", "oauth")] }
+      const canarycode = { canarycode: [credential("console", "oauth")] }
 
-      yield* start("gpt-live-1", { openai: [credential("chatgpt", "oauth")], ...opencode }, requests)
-      yield* start("gpt-live-1", { opencode: [{ type: "env", name: "OPENCODE_API_KEY" }] }, requests)
-      yield* start("gpt-live-1", { openai: [credential("active", "key")], ...opencode }, requests)
+      yield* start("gpt-live-1", { openai: [credential("chatgpt", "oauth")], ...canarycode }, requests)
+      yield* start("gpt-live-1", { canarycode: [{ type: "env", name: "CANARYCODE_API_KEY" }] }, requests)
+      yield* start("gpt-live-1", { openai: [credential("active", "key")], ...canarycode }, requests)
       expect(
         requests.map((req): (string | undefined)[] => [
           req.url,
           req.headers.authorization,
-          req.headers["x-opencode-org-id"],
+          req.headers["x-canarycode-org-id"],
         ]),
       ).toEqual([
-        ["https://opencode.ai/inference/openai/v1/live/sessions", "Bearer console-access", "wrk_console"],
-        ["https://opencode.ai/inference/openai/v1/live/sessions", "Bearer opencode-env-key", undefined],
+        ["https://canarycode.ai/inference/openai/v1/live/sessions", "Bearer console-access", "wrk_console"],
+        ["https://canarycode.ai/inference/openai/v1/live/sessions", "Bearer canarycode-env-key", undefined],
         ["https://api.openai.com/v1/live/sessions", "Bearer sk-active", undefined],
       ])
 
-      const realtime = yield* start("gpt-realtime-2.1", opencode, requests).pipe(Effect.flip)
+      const realtime = yield* start("gpt-realtime-2.1", canarycode, requests).pipe(Effect.flip)
       expect(realtime).toMatchObject({ _tag: "Voice.UnavailableError", service: "openai" })
 
-      const unlisted = yield* start("gpt-live-1.1", opencode, requests).pipe(Effect.flip)
+      const unlisted = yield* start("gpt-live-1.1", canarycode, requests).pipe(Effect.flip)
       expect(unlisted).toMatchObject({ _tag: "Voice.InvalidRequestError" })
       expect(unlisted.message).toBe(
         "Unsupported voice model: gpt-live-1.1. This server lists gpt-live-1, gpt-realtime-2.1, grok-voice-3.0, gemini-3.8-live.",
@@ -333,10 +333,10 @@ it.effect("lists voice models with availability and default without resolving cr
     })
 
     expect(
-      yield* summary({ openai: [credential("chatgpt", "oauth")], opencode: [credential("console", "oauth")] }),
+      yield* summary({ openai: [credential("chatgpt", "oauth")], canarycode: [credential("console", "oauth")] }),
     ).toEqual({
       models: [
-        ["gpt-live-1", "opencode", true],
+        ["gpt-live-1", "canarycode", true],
         ["gpt-realtime-2.1", "openai", false],
         ["grok-voice-3.0", "xai", false],
         ["gemini-3.8-live", "google", false],
@@ -360,18 +360,18 @@ it.effect("lists voice models with availability and default without resolving cr
 it.effect("offers hosted GPT-Live only while its config leaves it on, at the URL config gives it", () =>
   Effect.gen(function* () {
     const requests: HttpClientRequest.HttpClientRequest[] = []
-    const opencode = { opencode: [credential("console", "oauth")] }
-    const others = onModels.filter((model) => model.providerID !== "opencode")
+    const canarycode = { canarycode: [credential("console", "oauth")] }
+    const others = onModels.filter((model) => model.providerID !== "canarycode")
     const list = (models: readonly Model.Info[]) =>
       Effect.flatMap(Voice.Service, (voice) => voice.models()).pipe(
-        Effect.map((result) => result.models.filter((item) => item.provider === "opencode").map((item) => item.model)),
+        Effect.map((result) => result.models.filter((item) => item.provider === "canarycode").map((item) => item.model)),
         Effect.provide(
           Voice.layer.pipe(
             Layer.provide(
               Layer.mergeAll(
                 modelsDev,
                 mockModels(models),
-                mockIntegration((id) => (id === "opencode" ? opencode.opencode : [])),
+                mockIntegration((id) => (id === "canarycode" ? canarycode.canarycode : [])),
                 Layer.mock(RequestExecutor.Service, {}),
               ),
             ),
@@ -381,12 +381,12 @@ it.effect("offers hosted GPT-Live only while its config leaves it on, at the URL
 
     // A workspace that turned GPT-Live off sends it disabled, so the model service leaves it out.
     expect(yield* list(others)).toEqual([])
-    const off = yield* start("gpt-live-1", opencode, requests, others).pipe(Effect.flip)
+    const off = yield* start("gpt-live-1", canarycode, requests, others).pipe(Effect.flip)
     expect(off).toMatchObject({ _tag: "Voice.InvalidRequestError" })
 
-    const dev = realtime("opencode", "gpt-live-1", "GPT-Live 1", "https://console.dev.example/inference/openai/v1")
+    const dev = realtime("canarycode", "gpt-live-1", "GPT-Live 1", "https://console.dev.example/inference/openai/v1")
     expect(yield* list([...others, dev])).toEqual(["gpt-live-1"])
-    yield* start("gpt-live-1", opencode, requests, [...others, dev])
+    yield* start("gpt-live-1", canarycode, requests, [...others, dev])
     expect(requests.map((req) => req.url)).toEqual(["https://console.dev.example/inference/openai/v1/live/sessions"])
   }),
 )

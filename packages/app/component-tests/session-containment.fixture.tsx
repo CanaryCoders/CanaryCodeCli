@@ -1,10 +1,10 @@
 import { createSignal, Show } from "solid-js"
 import { render } from "solid-js/web"
-import type { SessionMessageAssistantText, SessionMessageAssistantTool } from "@opencode/client/promise"
-import { activePermissionRequest, permissionPendingDocument } from "@opencode/session-ui/storybook"
-import { timelinePresets } from "@opencode/session-ui/timeline/detail"
-import { DialogProvider } from "@opencode/ui/context/dialog"
-import { ThemeProvider } from "@opencode/ui/theme"
+import type { SessionMessageAssistantText, SessionMessageAssistantTool } from "@canarycode/client/promise"
+import { activePermissionRequest, permissionPendingDocument } from "@canarycode/session-ui/storybook"
+import { timelinePresets } from "@canarycode/session-ui/timeline/detail"
+import { DialogProvider } from "@canarycode/ui/context/dialog"
+import { ThemeProvider } from "@canarycode/ui/theme"
 import { LanguageProvider, UiI18nBridge } from "../src/runtime/i18n/language"
 import { SettingsProvider } from "../src/settings/model"
 import { SessionPreview } from "../src/session/story-model"
@@ -52,12 +52,12 @@ export function mountContainment(markup: string, delivery: "text" | "tool") {
                 <Show
                   when={pending()}
                   fallback={
-                    <SessionPreview title="Containment" description="opencode" document={history} timelineDetail={detail} />
+                    <SessionPreview title="Containment" description="canarycode" document={history} timelineDetail={detail} />
                   }
                 >
                   <SessionPreview
                     title="Containment"
-                    description="opencode"
+                    description="canarycode"
                     document={history}
                     timelineDetail={detail}
                     request={{ type: "permission", value: activePermissionRequest }}

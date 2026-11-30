@@ -1,4 +1,4 @@
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@canarycode/plugin/tui"
 import { createMemo, Show } from "solid-js"
 import { useUsageLimits } from "../../component/usage"
 import { useLocal } from "../../context/local"
@@ -37,7 +37,7 @@ export function SidebarLimit(props: { context: Plugin.Context }) {
 }
 
 export default Plugin.define({
-  id: "opencode.sidebar.limit",
+  id: "canarycode.sidebar.limit",
   setup(context) {
     context.ui.slot({
       append: "sidebar.content",

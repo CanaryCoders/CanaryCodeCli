@@ -1,11 +1,11 @@
 import { NodeServices } from "@effect/platform-node"
-import { Global } from "@opencode/util/global"
+import { Global } from "@canarycode/util/global"
 import { expect, test } from "bun:test"
 import { Effect, FileSystem } from "effect"
 import fs from "node:fs/promises"
 import path from "node:path"
 import { ServiceConfig } from "../src/services/service-config"
-import { OPENCODE_VERSION } from "../src/version"
+import { CANARYCODE_VERSION } from "../src/version"
 import { it } from "../../core/test/lib/effect"
 import { isolatedEnv } from "./fixture/environment"
 import { tmpdir } from "./fixture/tmpdir"
@@ -13,7 +13,7 @@ import { tmpdir } from "./fixture/tmpdir"
 it.live("missing service.json returns an empty config and initializes cleanly on first write", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "opencode-service-config-missing-" })
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "canarycode-service-config-missing-" })
     const config = path.join(root, "config")
     const state = path.join(root, "state")
 
@@ -29,7 +29,7 @@ it.live("missing service.json returns an empty config and initializes cleanly on
 it.live("corrupt or unreadable service.json fails cleanly and is never overwritten", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "opencode-service-config-corrupt-" })
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "canarycode-service-config-corrupt-" })
     const config = path.join(root, "config")
     const state = path.join(root, "state")
     const file = path.join(config, ServiceConfig.filename())
@@ -82,7 +82,7 @@ it.live("corrupt or unreadable service.json fails cleanly and is never overwritt
 test("CLI refuses to overwrite an invalid service.json on serve --service while status and stop still work", async () => {
   await using root = await tmpdir()
   const file = path.join(root.path, "config", ServiceConfig.filename())
-  const registration = path.join(root.path, "state", "opencode", ServiceConfig.filename())
+  const registration = path.join(root.path, "state", "canarycode", ServiceConfig.filename())
   const raw = '{"hostname":"127.0.0.1","port":"4096","password":"keep-me","env":{"KEEP":"1"}}\n'
   await fs.mkdir(path.dirname(file), { recursive: true })
   await fs.mkdir(path.dirname(registration), { recursive: true })
@@ -112,12 +112,12 @@ test("CLI refuses to overwrite an invalid service.json on serve --service while 
   using server = Bun.serve({
     hostname: "127.0.0.1",
     port: 0,
-    fetch: () => Response.json({ version: OPENCODE_VERSION, pid: 2_147_483_647, urls: [] }),
+    fetch: () => Response.json({ version: CANARYCODE_VERSION, pid: 2_147_483_647, urls: [] }),
   })
   const url = server.url.origin
   await fs.writeFile(
     registration,
-    JSON.stringify({ id: "running", version: OPENCODE_VERSION, url, pid: 2_147_483_647 }),
+    JSON.stringify({ id: "running", version: CANARYCODE_VERSION, url, pid: 2_147_483_647 }),
   )
 
   expect(await cli("service", "status")).toEqual({ stdout: url, stderr: "", exitCode: 0 })

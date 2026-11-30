@@ -1,5 +1,5 @@
-import { InvalidRequestError } from "@opencode/protocol/errors"
-import { Space } from "@opencode/schema/space"
+import { InvalidRequestError } from "@canarycode/protocol/errors"
+import { Space } from "@canarycode/schema/space"
 import { Effect } from "effect"
 import { HttpApiSchema } from "effect/http-api"
 import { SpaceStore } from "../space-store"

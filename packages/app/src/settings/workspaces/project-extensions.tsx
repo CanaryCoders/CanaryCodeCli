@@ -1,8 +1,8 @@
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import { Switch } from "@opencode/ui/switch"
-import { Tabs } from "@opencode/ui/tabs"
-import { isLocationNotFoundError } from "@opencode/client/promise"
+import { Button } from "@canarycode/ui/button"
+import { Icon } from "@canarycode/ui/icon"
+import { Switch } from "@canarycode/ui/switch"
+import { Tabs } from "@canarycode/ui/tabs"
+import { isLocationNotFoundError } from "@canarycode/client/promise"
 import {
   type Component,
   For,
@@ -55,7 +55,7 @@ const ExtensionRow: Component<{
   /** An MCP server's status, shown as a dot in the icon's place, as on the server-wide page. */
   status?: string
   name: string
-  /** Where OpenCode Console manages it; the name links there. */
+  /** Where CanaryCode Console manages it; the name links there. */
   console?: string
   /** Console's server of the same name, which the user's config replaces. */
   replaces?: string
@@ -509,7 +509,7 @@ export const ProjectSettingsExtensions: Component<{
                 kind="skills"
                 empty={projectSkills().length === 0}
                 action={
-                  <ExternalLink class="settings-extension-link" href="https://opencode.ai/docs/skills">
+                  <ExternalLink class="settings-extension-link" href="https://canarycode.ai/docs/skills">
                     {language.t("settings.extensions.addSkills")}
                   </ExternalLink>
                 }

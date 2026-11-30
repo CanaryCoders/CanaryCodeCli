@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/data-core",
+  "name": "@canarycode/data-core",
   "version": "2.4.3",
   "private": true,
   "type": "module",

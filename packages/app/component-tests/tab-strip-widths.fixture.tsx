@@ -1,9 +1,9 @@
 import { For, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { render } from "solid-js/web"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
-import { Tabs } from "@opencode/ui/tabs"
+import { Icon } from "@canarycode/ui/icon"
+import { IconButton } from "@canarycode/ui/icon-button"
+import { Tabs } from "@canarycode/ui/tabs"
 import { createTabStripScroll } from "../src/runtime/plugin/tab-strip-scroll"
 import { createTabStripWidths } from "../src/runtime/plugin/tab-strip-widths"
 

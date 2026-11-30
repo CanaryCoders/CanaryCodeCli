@@ -1,8 +1,8 @@
 export * as AutomationTools from "./automation.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { optional } from "@opencode/schema/schema"
+import { ToolFailure } from "@canarycode/ai/effect"
+import type { Context } from "@canarycode/plugin/effect/plugin"
+import { optional } from "@canarycode/schema/schema"
 import { absurd, DateTime, Effect, Option, Schema } from "effect"
 import { Automation } from "../../automation.js"
 import { Config } from "../../config.js"
@@ -43,7 +43,7 @@ export const IDInput = Schema.Struct({
 const RemoveOutput = Schema.Struct({ id: Automation.ID, removed: Schema.Boolean })
 
 export const Plugin = {
-  id: "opencode.tool.automation",
+  id: "canarycode.tool.automation",
   effect: Effect.fn("AutomationTools.Plugin")(function* (ctx: Context) {
     const environment = yield* Environment.Service
     // Automations target the server Location (not a workspace sandbox), so none of their tools or

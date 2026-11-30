@@ -1,8 +1,8 @@
-import { Space } from "@opencode/schema/space"
-import { Event } from "@opencode/schema/event"
-import { EventManifest } from "@opencode/schema/event-manifest"
-import { Location } from "@opencode/schema/location"
-import type { Definition } from "@opencode/schema/event"
+import { Space } from "@canarycode/schema/space"
+import { Event } from "@canarycode/schema/event"
+import { EventManifest } from "@canarycode/schema/event-manifest"
+import { Location } from "@canarycode/schema/location"
+import type { Definition } from "@canarycode/schema/event"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api"
 
@@ -87,8 +87,13 @@ export const makeEventGroup = <const Definitions extends ReadonlyArray<Definitio
 
 const event = make(EventManifest.ServerDefinitions)
 export const EventGroup = event.group
-export const OpenCodeEvent = event.schema
-export type OpenCodeEvent = typeof OpenCodeEvent.Type
-export type OpenCodeEventEncoded = typeof OpenCodeEvent.Encoded
-export const isOpenCodeEvent = (event: { readonly type: string }): event is OpenCodeEvent =>
+export const CanaryCodeEvent = event.schema
+export type CanaryCodeEvent = typeof CanaryCodeEvent.Type
+export type CanaryCodeEventEncoded = typeof CanaryCodeEvent.Encoded
+export const isCanaryCodeEvent = (event: { readonly type: string }): event is CanaryCodeEvent =>
   event.type === "server.connected" || EventManifest.isServer(event) || event.type.startsWith("rpc.")
+
+export const OpenCodeEvent = CanaryCodeEvent
+export type OpenCodeEvent = CanaryCodeEvent
+export type OpenCodeEventEncoded = CanaryCodeEventEncoded
+export const isOpenCodeEvent = isCanaryCodeEvent

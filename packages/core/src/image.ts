@@ -1,7 +1,7 @@
 export * as Image from "./image.js"
 
-import { base64ToBytes, bytesToBase64 } from "@opencode/util/base64"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { base64ToBytes, bytesToBase64 } from "@canarycode/util/base64"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import type { FileSystem } from "./filesystem.js"
 import { State } from "./state.js"
@@ -81,7 +81,7 @@ export interface Interface extends State.Transformable<Editor> {
   >
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Image") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Image") {}
 
 const makeState = () =>
   State.create<Limits, Editor>({

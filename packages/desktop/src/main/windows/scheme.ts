@@ -1,5 +1,5 @@
 import electron, { type BrowserWindow } from "electron"
-import { schemes } from "@opencode/gui-plugins/schemes"
+import { schemes } from "@canarycode/gui-plugins/schemes"
 
 export const rendererProtocol = "oc"
 

@@ -2,28 +2,28 @@ import { describe, expect } from "bun:test"
 import { SqliteClient } from "@effect/sql-sqlite-bun"
 import { DateTime, Effect, Exit, Layer, Schema, SchemaAST } from "effect"
 import { and, eq, sql } from "drizzle-orm"
-import { Agent } from "@opencode/core/agent"
-import { DatabaseMigration } from "@opencode/core/database/migration"
-import { migrations } from "@opencode/core/database/migration.gen"
-import { EffectDrizzleSqlite } from "@opencode/core/database/drizzle"
-import { KVTable } from "@opencode/core/kv/sql"
-import { Model } from "@opencode/core/model"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionSearchIndex } from "@opencode/core/session/search-index"
-import { SessionMessageTable, SessionPartTable, SessionTable } from "@opencode/core/session/sql"
-import { SessionID } from "@opencode/schema/session-id"
-import { Skill } from "@opencode/schema/skill"
-import { Global } from "@opencode/util/global"
+import { Agent } from "@canarycode/core/agent"
+import { DatabaseMigration } from "@canarycode/core/database/migration"
+import { migrations } from "@canarycode/core/database/migration.gen"
+import { EffectDrizzleSqlite } from "@canarycode/core/database/drizzle"
+import { KVTable } from "@canarycode/core/kv/sql"
+import { Model } from "@canarycode/core/model"
+import { Project } from "@canarycode/core/project"
+import { ProjectTable } from "@canarycode/core/project/sql"
+import { Provider } from "@canarycode/core/provider"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { SessionMessage } from "@canarycode/core/session/message"
+import { SessionSearchIndex } from "@canarycode/core/session/search-index"
+import { SessionMessageTable, SessionPartTable, SessionTable } from "@canarycode/core/session/sql"
+import { SessionID } from "@canarycode/schema/session-id"
+import { Skill } from "@canarycode/schema/skill"
+import { Global } from "@canarycode/util/global"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(
   Layer.mergeAll(
     SqliteClient.layer({ filename: ":memory:", disableWAL: true }),
-    Layer.succeed(Global.Service, Global.make({ data: "/nonexistent/opencode-session-search" })),
+    Layer.succeed(Global.Service, Global.make({ data: "/nonexistent/canarycode-session-search" })),
   ),
 )
 

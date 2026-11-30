@@ -1,4 +1,4 @@
-import { ClientError } from "@opencode/client/promise"
+import { ClientError } from "@canarycode/client/promise"
 import { createSignal, onCleanup, onMount, Show } from "solid-js"
 import { useClient } from "../context/client"
 import { useTheme } from "../context/theme"

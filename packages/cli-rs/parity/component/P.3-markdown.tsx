@@ -6,7 +6,7 @@ import { createMarkdownCodeBlockRenderer } from "@opentui/core"
 import { useRenderer } from "@opentui/solid"
 import { useTheme, useThemes } from "../../../tui/src/context/theme"
 import { createMermaidCodeBlockRenderer } from "../../../merman/src/markdown"
-import { resolveOpenCodeDiagramPalette } from "../../../merman/src/palette"
+import { resolveCanaryCodeDiagramPalette } from "../../../merman/src/palette"
 import { renderComponent } from "../lib/component"
 
 const corpus: Record<string, string> = await Bun.file(new URL("../fixtures/P.3/message.json", import.meta.url)).json()
@@ -17,7 +17,7 @@ function TextPart(props: { text: string }) {
   const renderer = useRenderer()
   const renderBlock = createMarkdownCodeBlockRenderer({
     mermaid: createMermaidCodeBlockRenderer(renderer, () => ({
-      colors: resolveOpenCodeDiagramPalette(theme as Parameters<typeof resolveOpenCodeDiagramPalette>[0], "dark"),
+      colors: resolveCanaryCodeDiagramPalette(theme as Parameters<typeof resolveCanaryCodeDiagramPalette>[0], "dark"),
     })),
   })
   return (

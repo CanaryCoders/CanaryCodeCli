@@ -1,10 +1,10 @@
-export * as OpenCodeWorkerd from "./workerd"
+export * as CanaryCodeWorkerd from "./workerd"
 
 import { Effect, Layer } from "effect"
 import type { Config, Scope } from "effect"
 import { EffectSdk } from "../internal/effect"
 import { WorkerdProfile } from "../internal/workerd"
-import { OpenCode } from "./opencode"
+import { CanaryCode } from "./canarycode"
 
 export type Configuration = WorkerdProfile.Configuration
 export type ImageLimits = WorkerdProfile.ImageLimits
@@ -13,10 +13,10 @@ export type ImageResizerOutput = WorkerdProfile.ImageResizerOutput
 export type ImageResizer = WorkerdProfile.ImageResizer
 
 export interface CreateOptions<R = never> extends WorkerdProfile.Options {
-  readonly log?: OpenCode.CreateOptions["log"]
-  readonly plugins?: OpenCode.CreateOptions["plugins"]
-  readonly workspaceProviders?: OpenCode.CreateOptions["workspaceProviders"]
-  readonly instances?: OpenCode.CreateOptions<R>["instances"]
+  readonly log?: CanaryCode.CreateOptions["log"]
+  readonly plugins?: CanaryCode.CreateOptions["plugins"]
+  readonly workspaceProviders?: CanaryCode.CreateOptions["workspaceProviders"]
+  readonly instances?: CanaryCode.CreateOptions<R>["instances"]
 }
 
 /**
@@ -28,7 +28,7 @@ export interface CreateOptions<R = never> extends WorkerdProfile.Options {
  */
 export type Hibernation = WorkerdProfile.Hibernation
 
-export type Interface = OpenCode.Interface &
+export type Interface = CanaryCode.Interface &
   Hibernation & {
     /**
      * Serves a request from outside the Durable Object, as `ServerWorkerd.create`'s handler does: `/api/*` and the
@@ -65,7 +65,7 @@ export const create = <R = never>(
 
 export const layer = <R = never>(
   options: CreateOptions<R>,
-): Layer.Layer<OpenCode.Service, Config.ConfigError | Error, Exclude<R, Scope.Scope>> =>
-  Layer.effect(OpenCode.Service, create(options))
+): Layer.Layer<CanaryCode.Service, Config.ConfigError | Error, Exclude<R, Scope.Scope>> =>
+  Layer.effect(CanaryCode.Service, create(options))
 
 export type Requirements = Scope.Scope

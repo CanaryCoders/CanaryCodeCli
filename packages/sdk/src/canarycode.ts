@@ -1,8 +1,8 @@
-export * as OpenCode from "./opencode"
+export * as CanaryCode from "./canarycode"
 
-import type { OpenCodeClient } from "@opencode/client"
-import type { Plugin } from "@opencode/plugin"
-import type { Session } from "@opencode/schema/session"
+import type { CanaryCodeClient } from "@canarycode/client"
+import type { Plugin } from "@canarycode/plugin"
+import type { Session } from "@canarycode/schema/session"
 import type { EmbeddedHost } from "./internal/host"
 import { PromiseSdk } from "./internal/promise"
 
@@ -25,14 +25,14 @@ export interface CreateOptions
   readonly instances?: InstanceOptions
 }
 
-export type Interface = Omit<OpenCodeClient, "plugin" | "session" | "event"> & {
+export type Interface = Omit<CanaryCodeClient, "plugin" | "session" | "event"> & {
   /** @deprecated Use `sessions`. Removed in the next minor. */
-  readonly session: OpenCodeClient["session"]
+  readonly session: CanaryCodeClient["session"]
   /** @deprecated Use `events`. Removed in the next minor. */
-  readonly event: OpenCodeClient["event"]
-  readonly sessions: OpenCodeClient["session"]
-  readonly events: OpenCodeClient["event"]
-  readonly plugin: ((plugin: Plugin.Plugin) => Promise<void>) & OpenCodeClient["plugin"]
+  readonly event: CanaryCodeClient["event"]
+  readonly sessions: CanaryCodeClient["session"]
+  readonly events: CanaryCodeClient["event"]
+  readonly plugin: ((plugin: Plugin.Plugin) => Promise<void>) & CanaryCodeClient["plugin"]
   readonly close: () => Promise<void>
   readonly [Symbol.asyncDispose]: () => Promise<void>
 }

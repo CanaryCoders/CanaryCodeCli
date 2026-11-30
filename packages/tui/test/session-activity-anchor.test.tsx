@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
 import { createTestRenderer, TestRecorder } from "@opentui/core/testing"
 import { Effect, FileSystem } from "effect"
-import { Global } from "@opencode/util/global"
-import type { SessionMessageInfo } from "@opencode/client"
+import { Global } from "@canarycode/util/global"
+import type { SessionMessageInfo } from "@canarycode/client"
 import { createEventStream, createFetch, directory, json } from "./fixture/tui-client"
 import { tmpdir } from "./fixture/fixture"
 

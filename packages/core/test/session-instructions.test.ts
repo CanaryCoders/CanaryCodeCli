@@ -2,45 +2,45 @@ import { describe, expect, test } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
 import { DateTime, Effect, Layer } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Config } from "@opencode/core/config"
-import { Flag } from "@opencode/core/flag"
-import { Database } from "@opencode/core/database/database"
-import { Bus } from "@opencode/core/bus"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { Image } from "@opencode/core/image"
-import { Location } from "@opencode/core/location"
-import { FileAccess } from "@opencode/core/file-access"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Environment } from "@opencode/core/environment/index"
-import { Machines } from "@opencode/core/machine/machines"
-import { Model } from "@opencode/core/model"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Workspace } from "@opencode/core/workspace"
-import { Permission } from "@opencode/core/permission"
-import { Project } from "@opencode/core/project"
-import { Provider } from "@opencode/core/provider"
-import { ReadTool } from "@opencode/core/tool/plugin/read"
-import { ReadToolFileSystem } from "@opencode/core/tool/read-filesystem"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionHistory } from "@opencode/core/session/history"
-import { SessionInstructions } from "@opencode/core/session/instructions"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionStore } from "@opencode/core/session/store"
-import { Session } from "@opencode/core/session"
-import { Skill } from "@opencode/core/skill"
-import { toLLMMessages } from "@opencode/core/session/runner/to-llm-message"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Tool } from "@opencode/core/tool"
+import { Agent } from "@canarycode/core/agent"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { Config } from "@canarycode/core/config"
+import { Flag } from "@canarycode/core/flag"
+import { Database } from "@canarycode/core/database/database"
+import { Bus } from "@canarycode/core/bus"
+import { FSUtil } from "@canarycode/util/fs-util"
+import { Global } from "@canarycode/util/global"
+import { Image } from "@canarycode/core/image"
+import { Location } from "@canarycode/core/location"
+import { FileAccess } from "@canarycode/core/file-access"
+import { InstructionDiscovery } from "@canarycode/core/instruction-discovery"
+import { Environment } from "@canarycode/core/environment/index"
+import { Machines } from "@canarycode/core/machine/machines"
+import { Model } from "@canarycode/core/model"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Workspace } from "@canarycode/core/workspace"
+import { Permission } from "@canarycode/core/permission"
+import { Project } from "@canarycode/core/project"
+import { Provider } from "@canarycode/core/provider"
+import { ReadTool } from "@canarycode/core/tool/plugin/read"
+import { ReadToolFileSystem } from "@canarycode/core/tool/read-filesystem"
+import { SessionEvent } from "@canarycode/core/session/event"
+import { SessionExecution } from "@canarycode/core/session/execution"
+import { SessionHistory } from "@canarycode/core/session/history"
+import { SessionInstructions } from "@canarycode/core/session/instructions"
+import { SessionMessage } from "@canarycode/core/session/message"
+import { SessionProjector } from "@canarycode/core/session/projector"
+import { SessionStore } from "@canarycode/core/session/store"
+import { Session } from "@canarycode/core/session"
+import { Skill } from "@canarycode/core/skill"
+import { toLLMMessages } from "@canarycode/core/session/runner/to-llm-message"
+import { PluginHooks } from "@canarycode/core/plugin/hooks"
+import { Tool } from "@canarycode/core/tool"
 import { location, tempLocationLayer } from "./fixture/location"
 import { makeWorker } from "./fixture/machine-worker"
 import { withTempDir } from "./fixture/tmpdir"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import { testEffect } from "./lib/effect"
 import { permissionLayer } from "./lib/permission"
 import { globalProjectNode } from "./lib/project"
@@ -562,37 +562,37 @@ describe("SessionInstructions", () => {
       })
       yield* worker.restore
       const machine = yield* machines.get(id)
-      yield* machine.files.write("/home/worker/code/opencode/AGENTS.md", bytes("opencode-root"))
-      yield* machine.files.write("/home/worker/code/opencode/packages/app/CLAUDE.md", bytes("app-claude"))
-      yield* machine.files.write("/home/worker/code/opencode/packages/app/src/foo.tsx", bytes("export const x = 1\n"))
+      yield* machine.files.write("/home/worker/code/canarycode/AGENTS.md", bytes("canarycode-root"))
+      yield* machine.files.write("/home/worker/code/canarycode/packages/app/CLAUDE.md", bytes("app-claude"))
+      yield* machine.files.write("/home/worker/code/canarycode/packages/app/src/foo.tsx", bytes("export const x = 1\n"))
 
       const session = yield* Session.Service
       const registry = yield* Tool.Service
 
-      // Without a cwd on pro, walks all ancestors on pro and injects both app/CLAUDE.md and opencode/AGENTS.md.
+      // Without a cwd on pro, walks all ancestors on pro and injects both app/CLAUDE.md and canarycode/AGENTS.md.
       const s1 = (yield* session.create({ location: Location.Ref.make({ directory: locationService.directory }) })).id
-      yield* executeTool(registry, readCall(s1, "call-pro", "pro:~/code/opencode/packages/app/src/foo.tsx"))
+      yield* executeTool(registry, readCall(s1, "call-pro", "pro:~/code/canarycode/packages/app/src/foo.tsx"))
       const injected1 = yield* synthetics(s1)
       expect(injected1).toHaveLength(1)
       expect(injected1[0]!.text).toBe(
         [
-          "Instructions from: pro:/home/worker/code/opencode/packages/app/CLAUDE.md\napp-claude",
-          "Instructions from: pro:/home/worker/code/opencode/AGENTS.md\nopencode-root",
+          "Instructions from: pro:/home/worker/code/canarycode/packages/app/CLAUDE.md\napp-claude",
+          "Instructions from: pro:/home/worker/code/canarycode/AGENTS.md\ncanarycode-root",
         ].join("\n\n"),
       )
 
-      // With CurrentWorkingDirectory set to pro:/home/worker/code/opencode, stops exclusive of that cwd.
+      // With CurrentWorkingDirectory set to pro:/home/worker/code/canarycode, stops exclusive of that cwd.
       const s2 = (yield* session.create({ location: Location.Ref.make({ directory: locationService.directory }) })).id
       yield* executeTool(registry, readCall(s2, "call-pro-cwd", "packages/app/src/foo.tsx")).pipe(
         Effect.provideService(Environment.CurrentWorkingDirectory, {
-          absolute: AbsolutePath.make("/home/worker/code/opencode"),
+          absolute: AbsolutePath.make("/home/worker/code/canarycode"),
           environment: machine,
         }),
       )
       const injected2 = yield* synthetics(s2)
       expect(injected2).toHaveLength(1)
       expect(injected2[0]!.text).toBe(
-        "Instructions from: pro:/home/worker/code/opencode/packages/app/CLAUDE.md\napp-claude",
+        "Instructions from: pro:/home/worker/code/canarycode/packages/app/CLAUDE.md\napp-claude",
       )
     }),
   )

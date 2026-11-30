@@ -23,7 +23,7 @@ export const DefaultServices = EffectLogger.Default
  * @example
  * ```ts
  * import { SqliteClient } from "@effect/sql-sqlite-node"
- * import { EffectDrizzleSqlite } from "@opencode/core/database/drizzle"
+ * import { EffectDrizzleSqlite } from "@canarycode/core/database/drizzle"
  * import { Effect } from "effect"
  *
  * const db = yield* EffectDrizzleSqlite.make().pipe(

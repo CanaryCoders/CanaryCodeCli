@@ -1,8 +1,8 @@
 export * as BrowserMachine from "./machine.js"
 
-import type { Permission } from "@opencode/schema/permission"
-import type { Session } from "@opencode/schema/session"
-import { Tool } from "@opencode/schema/tool"
+import type { Permission } from "@canarycode/schema/permission"
+import type { Session } from "@canarycode/schema/session"
+import { Tool } from "@canarycode/schema/tool"
 import type { Browser } from "./rpc.js"
 import { BrowserSkill } from "./skill.js"
 import { Wildcard } from "./wildcard.js"
@@ -651,7 +651,7 @@ export function selectConnection(
       ok: false,
       error: new Tool.Error({
         message:
-          "No browser is attached to this session. It attaches when the session is open in the OpenCode desktop app. No action ran. Continue without the browser; retry only after it attaches.",
+          "No browser is attached to this session. It attaches when the session is open in the CanaryCode desktop app. No action ran. Continue without the browser; retry only after it attaches.",
       }),
     }
 

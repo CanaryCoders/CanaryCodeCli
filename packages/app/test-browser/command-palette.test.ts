@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import type { Project } from "@/runtime/server/types"
-import type { SessionInfo } from "@opencode/client/promise"
+import type { SessionInfo } from "@canarycode/client/promise"
 import { createRoot } from "solid-js"
 import {
   createCommandPaletteCommandEntry,
@@ -9,7 +9,7 @@ import {
 } from "@/shell/commands/palette"
 import { matchesCommandPaletteEntry } from "@/shell/commands/dialog"
 import { ServerConnection } from "@/runtime/server/registry"
-import { getProjectAvatarSource } from "@opencode/ui/project-avatar"
+import { getProjectAvatarSource } from "@canarycode/ui/project-avatar"
 
 const project: Project = {
   id: "project-1",

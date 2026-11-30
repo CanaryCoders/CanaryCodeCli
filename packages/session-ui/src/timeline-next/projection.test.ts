@@ -4,7 +4,7 @@ import type {
   SessionMessageInfo,
   SessionMessageUser,
   SessionStatus,
-} from "@opencode/client/promise"
+} from "@canarycode/client/promise"
 import { Predicate } from "effect"
 import { createRoot } from "solid-js"
 import { commentaryRuns, subagentReport } from "../storybook/current-session-fixtures"

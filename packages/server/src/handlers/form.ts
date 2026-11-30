@@ -1,4 +1,4 @@
-import { Form } from "@opencode/core/form"
+import { Form } from "@canarycode/core/form"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

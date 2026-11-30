@@ -3,8 +3,8 @@ export * as Identity from "./identity.js"
 import crypto from "node:crypto"
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises"
 import path from "node:path"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Global } from "@opencode/util/global"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
+import { Global } from "@canarycode/util/global"
 import { Context, Effect, Layer, Schema, Semaphore } from "effect"
 import { KV } from "../kv.js"
 
@@ -33,7 +33,7 @@ export interface Interface {
   readonly seed: () => Effect.Effect<Uint8Array, InvalidKey>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Identity") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Identity") {}
 
 const invalid = (file: string, reason: string) => new InvalidKey({ file, reason })
 

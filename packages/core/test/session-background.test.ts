@@ -1,9 +1,9 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import type { Job } from "@opencode/core/job"
-import { SessionBackground } from "@opencode/core/session/background"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionSchema } from "@opencode/core/session/schema"
+import type { Job } from "@canarycode/core/job"
+import { SessionBackground } from "@canarycode/core/session/background"
+import { SessionMessage } from "@canarycode/core/session/message"
+import { SessionSchema } from "@canarycode/core/session/schema"
 import { it } from "./lib/effect"
 
 const root = SessionSchema.ID.make("ses_root")

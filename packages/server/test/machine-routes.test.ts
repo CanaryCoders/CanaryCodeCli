@@ -1,12 +1,12 @@
 import { expect } from "bun:test"
-import { isConflictError, isForbiddenError, isInvalidRequestError, OpenCode } from "@opencode/client"
-import { Identity } from "@opencode/core/machine/identity"
-import { Machine } from "@opencode/core/machine/index"
-import { Iroh } from "@opencode/core/machine/iroh"
-import loadBinding from "@opencode/core/machine/iroh-binding"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { MACHINE_LINK_PATH } from "@opencode/protocol/groups/machine"
+import { isConflictError, isForbiddenError, isInvalidRequestError, CanaryCode } from "@canarycode/client"
+import { Identity } from "@canarycode/core/machine/identity"
+import { Machine } from "@canarycode/core/machine/index"
+import { Iroh } from "@canarycode/core/machine/iroh"
+import loadBinding from "@canarycode/core/machine/iroh-binding"
+import { Join } from "@canarycode/core/machine/join"
+import { Link } from "@canarycode/core/machine/link"
+import { MACHINE_LINK_PATH } from "@canarycode/protocol/groups/machine"
 import { Cause, Effect, Option, Queue } from "effect"
 import { HttpServer } from "effect/http"
 import { randomBytes } from "node:crypto"
@@ -14,10 +14,10 @@ import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { ServerProcess } from "../src/process"
 
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("canarycode:secret")}`
 
 const start = Effect.fnUntraced(function* (machines: boolean) {
-  const directory = (yield* tmpdirScoped("opencode-machine-routes-")).path
+  const directory = (yield* tmpdirScoped("canarycode-machine-routes-")).path
   const started = yield* ServerProcess.start<never, never>({
     password: "secret",
     app: { version: "test-version" },
@@ -34,7 +34,7 @@ const start = Effect.fnUntraced(function* (machines: boolean) {
   return {
     base,
     link,
-    api: OpenCode.make({ baseUrl: base, headers: { authorization } }),
+    api: CanaryCode.make({ baseUrl: base, headers: { authorization } }),
   }
 })
 

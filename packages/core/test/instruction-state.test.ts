@@ -1,26 +1,26 @@
 import { describe, expect } from "bun:test"
 import { and, asc, eq } from "drizzle-orm"
 import { Effect, Schema } from "effect"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Event } from "@opencode/schema/event"
-import { EventTable } from "@opencode/core/event/sql"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { InstructionState } from "@opencode/core/session/instruction-state"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionSchema } from "@opencode/core/session/schema"
+import { Database } from "@canarycode/core/database/database"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { Bus } from "@canarycode/core/bus"
+import { Event } from "@canarycode/schema/event"
+import { EventTable } from "@canarycode/core/event/sql"
+import { InstructionDiscovery } from "@canarycode/core/instruction-discovery"
+import { Instructions } from "@canarycode/core/instructions/index"
+import { Project } from "@canarycode/core/project"
+import { ProjectTable } from "@canarycode/core/project/sql"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { InstructionState } from "@canarycode/core/session/instruction-state"
+import { SessionProjector } from "@canarycode/core/session/projector"
+import { SessionSchema } from "@canarycode/core/session/schema"
 import {
   InstructionBlobTable,
   InstructionStateTable,
   SessionMessageTable,
   SessionTable,
-} from "@opencode/core/session/sql"
+} from "@canarycode/core/session/sql"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(

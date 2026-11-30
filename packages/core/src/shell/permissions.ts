@@ -1,6 +1,6 @@
 export * as ShellPermissions from "./permissions.js"
 
-import { Global } from "@opencode/util/global"
+import { Global } from "@canarycode/util/global"
 import { Effect, Result, Schema } from "effect"
 import { FileAccess } from "../file-access.js"
 import { PermissionPolicy } from "../permission/policy.js"

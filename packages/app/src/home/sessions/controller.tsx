@@ -1,8 +1,8 @@
-import type { SessionInfo } from "@opencode/client/promise"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Button } from "@opencode/ui/button"
-import { DialogFooter, DialogHeader, DialogTitleGroup, Dialog } from "@opencode/ui/dialog"
-import { prefersReducedMotion } from "@opencode/ui/motion"
+import type { SessionInfo } from "@canarycode/client/promise"
+import { useDialog } from "@canarycode/ui/context/dialog"
+import { Button } from "@canarycode/ui/button"
+import { DialogFooter, DialogHeader, DialogTitleGroup, Dialog } from "@canarycode/ui/dialog"
+import { prefersReducedMotion } from "@canarycode/ui/motion"
 import { hashKey, onlineManager, useQuery, useQueryClient } from "@tanstack/solid-query"
 import {
   type Accessor,

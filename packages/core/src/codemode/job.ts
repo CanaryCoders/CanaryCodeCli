@@ -1,6 +1,6 @@
 export * as CodeModeJob from "./job.js"
 
-import { Identifier } from "@opencode/schema/identifier"
+import { Identifier } from "@canarycode/schema/identifier"
 import { Cause, Context, Deferred, Duration, Effect, Exit, Option, type Scope, Semaphore } from "effect"
 import { extension } from "mime-types"
 import { Flag } from "../flag.js"
@@ -28,7 +28,7 @@ export type Options = { readonly timeout?: number; readonly background?: boolean
 type Run = (context: Tool.Context, execute: Execute, options?: Options) => ReturnType<Execute>
 
 /** Only a session drain can hand off work and report its result. */
-export const Current = Context.Reference<Run | undefined>("@opencode/CodeModeJob", { defaultValue: () => undefined })
+export const Current = Context.Reference<Run | undefined>("@canarycode/CodeModeJob", { defaultValue: () => undefined })
 
 export const make = Effect.fnUntraced(function* (
   jobs: Job.Interface,

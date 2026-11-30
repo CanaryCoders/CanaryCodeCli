@@ -1,12 +1,12 @@
 import { Effect } from "effect"
-import { define } from "@opencode/plugin/effect/plugin"
+import { define } from "@canarycode/plugin/effect/plugin"
 import { Integration } from "../../integration.js"
 import { Model } from "../../model.js"
 import type { Provider } from "../../provider.js"
 
-const referer = { "HTTP-Referer": "https://opencode.ai/", "X-Title": "opencode" }
+const referer = { "HTTP-Referer": "https://canarycode.ai/", "X-Title": "canarycode" }
 
-/** A provider whose endpoints expect OpenCode's attribution headers. */
+/** A provider whose endpoints expect CanaryCode's attribution headers. */
 interface Attribution {
   readonly id: string
   /** The endpoint package and, when given, the exact base URL that receive the headers. */
@@ -27,37 +27,37 @@ interface Attribution {
  */
 const attribution = {
   kilo: {
-    id: "opencode.provider.kilo",
-    match: { package: "@opencode/ai/providers/openai-compatible", baseURL: "https://api.kilo.ai/api/gateway" },
+    id: "canarycode.provider.kilo",
+    match: { package: "@canarycode/ai/providers/openai-compatible", baseURL: "https://api.kilo.ai/api/gateway" },
     headers: referer,
   },
   zenmux: {
-    id: "opencode.provider.zenmux",
-    match: { package: "@opencode/ai/providers/openai-compatible", baseURL: "https://zenmux.ai/api/v1" },
+    id: "canarycode.provider.zenmux",
+    match: { package: "@canarycode/ai/providers/openai-compatible", baseURL: "https://zenmux.ai/api/v1" },
     headers: referer,
     userWins: true,
   },
   nvidia: {
-    id: "opencode.provider.nvidia",
-    match: { package: "@opencode/ai/providers/openai-compatible", baseURL: "https://integrate.api.nvidia.com/v1" },
-    headers: { ...referer, "X-BILLING-INVOKE-ORIGIN": "OpenCode" },
+    id: "canarycode.provider.nvidia",
+    match: { package: "@canarycode/ai/providers/openai-compatible", baseURL: "https://integrate.api.nvidia.com/v1" },
+    headers: { ...referer, "X-BILLING-INVOKE-ORIGIN": "CanaryCode" },
     userWins: ["X-BILLING-INVOKE-ORIGIN"],
   },
   cerebras: {
-    id: "opencode.provider.cerebras",
-    match: { package: "@opencode/ai/providers/cerebras" },
-    headers: { "X-Cerebras-3rd-Party-Integration": "opencode" },
+    id: "canarycode.provider.cerebras",
+    match: { package: "@canarycode/ai/providers/cerebras" },
+    headers: { "X-Cerebras-3rd-Party-Integration": "canarycode" },
   },
   llmgateway: {
-    id: "opencode.provider.llmgateway",
-    match: { package: "@opencode/ai/providers/openai-compatible", baseURL: "https://api.llmgateway.io/v1" },
-    headers: { ...referer, "X-Source": "opencode" },
+    id: "canarycode.provider.llmgateway",
+    match: { package: "@canarycode/ai/providers/openai-compatible", baseURL: "https://api.llmgateway.io/v1" },
+    headers: { ...referer, "X-Source": "canarycode" },
     configuredOnly: true,
     activeOnly: true,
   },
   openrouter: {
-    id: "opencode.provider.openrouter",
-    match: { package: "@opencode/ai/providers/openrouter" },
+    id: "canarycode.provider.openrouter",
+    match: { package: "@canarycode/ai/providers/openrouter" },
     headers: referer,
     // These are OpenRouter-specific OpenAI chat aliases that do not work on the generic path. Keep custom providers
     // with matching IDs untouched.

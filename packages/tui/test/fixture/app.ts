@@ -1,7 +1,7 @@
 import { createTestRenderer, type TestRendererSetup } from "@opentui/core/testing"
 import { Effect, FileSystem } from "effect"
 import path from "node:path"
-import { Global } from "@opencode/util/global"
+import { Global } from "@canarycode/util/global"
 import type { TuiInput } from "../../src/app"
 import type { Config } from "../../src/config"
 import { tmpdir } from "./fixture"
@@ -35,12 +35,12 @@ export async function createAppFixture(
   const calls = createFetch(input.fetch, events)
   // Updates apply to a copy, as a config file would, so preference writes persist for the rest of the test.
   // Tests were written for the previous designs and theme, so they keep new designs off and use
-  // opencode-classic unless they choose otherwise.
+  // canarycode-classic unless they choose otherwise.
   const base = input.config ?? { animations: false }
   let config: Config.Info = structuredClone({
     ...base,
     experimental: { "new-designs": false, ...base.experimental },
-    theme: { name: "opencode-classic", ...base.theme },
+    theme: { name: "canarycode-classic", ...base.theme },
   })
   const server = Bun.serve({ port: 0, fetch: (request) => calls.fetch(request) })
   const task = Effect.runPromise(

@@ -11,19 +11,19 @@ import {
   type VideoAspectRatio,
   type VideoModel,
   type VideoStatus,
-} from "@opencode/ai/effect"
+} from "@canarycode/ai/effect"
 import type {
   DecisionRequest,
   DecisionResult,
   ImageRequest,
   ImageResult,
   VideoRequest,
-} from "@opencode/schema/generate"
-import { Money } from "@opencode/schema/money"
-import { SessionID } from "@opencode/schema/session-id"
+} from "@canarycode/schema/generate"
+import { Money } from "@canarycode/schema/money"
+import { SessionID } from "@canarycode/schema/session-id"
 import { absurd, Context, Effect, Layer, Schema, Stream } from "effect"
-import { RequestExecutor } from "@opencode/ai/route"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { RequestExecutor } from "@canarycode/ai/route"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import { llmClient, requestExecutor } from "./effect/app-node-platform.js"
 import { Integration } from "./integration.js"
 import { ModelResolver } from "./model-resolver.js"
@@ -134,7 +134,7 @@ export interface Interface {
   }
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Generate") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Generate") {}
 
 // Image and decision clients are built here, on the shared request executor, so only Generate depends on them.
 export const layer = Layer.effect(
@@ -161,7 +161,7 @@ export const layer = Layer.effect(
             model: resolved.model,
             prompt: input.prompt,
             // Gateways require session attribution even for a stateless call; no Session is stored.
-            headers: { "x-opencode-session": SessionID.create() },
+            headers: { "x-canarycode-session": SessionID.create() },
           }),
         )
         .pipe(
@@ -345,7 +345,7 @@ function resolutionError(ref: Model.Ref | undefined, type: Model.Type, error: Mo
         providerID: ref.providerID,
         modelID: ref.id,
         capability: type,
-        message: `${ref.providerID}/${ref.id} has no ${type} API opencode can call (package ${error.package})`,
+        message: `${ref.providerID}/${ref.id} has no ${type} API canarycode can call (package ${error.package})`,
       })
     case "SessionRunnerModel.ModelConfigurationError":
     case "SessionRunnerModel.ModelInitializationError":

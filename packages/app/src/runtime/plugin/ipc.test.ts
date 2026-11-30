@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
-import { Ipc } from "@opencode/plugin/gui"
+import { Ipc } from "@canarycode/plugin/gui"
 import { Schema } from "effect"
-import type { Bridge, BridgeMessage } from "@opencode/plugin/gui/host"
+import type { Bridge, BridgeMessage } from "@canarycode/plugin/gui/host"
 import { createIpcClients } from "./ipc"
 
 const token: Ipc = { kind: "ipc", id: "fixture", spec: { id: "fixture", methods: {} } }

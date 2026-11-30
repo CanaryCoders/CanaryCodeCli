@@ -1,13 +1,13 @@
 export * as PromiseSdk from "./promise"
 
-import { OpenCode } from "@opencode/client"
-import type { Plugin } from "@opencode/plugin"
-import { Session } from "@opencode/schema/session"
+import { CanaryCode } from "@canarycode/client"
+import type { Plugin } from "@canarycode/plugin"
+import { Session } from "@canarycode/schema/session"
 import { Effect, Schema } from "effect"
-import type { CreateOptions, Interface } from "../opencode"
+import type { CreateOptions, Interface } from "../canarycode"
 import { EmbeddedHost } from "./host"
 
-/** `OpenCode.create` with the host hooks a runtime profile (such as workerd) needs, returning the host too. */
+/** `CanaryCode.create` with the host hooks a runtime profile (such as workerd) needs, returning the host too. */
 export async function createWithHost(
   options: CreateOptions = {},
   embed: EmbeddedHost.EmbedOptions = {},
@@ -23,7 +23,7 @@ export async function createWithHost(
               key: (session) => instances.key(Schema.encodeSync(Session.Info)(session)),
               configure: (key) =>
                 Effect.gen(function* () {
-                  const { PluginPromise } = yield* Effect.promise(() => import("@opencode/core/plugin/promise"))
+                  const { PluginPromise } = yield* Effect.promise(() => import("@canarycode/core/plugin/promise"))
                   const configuration = yield* Effect.tryPromise(async () => instances.configure(key))
                   return { plugins: configuration.plugins.map(PluginPromise.fromPromise) }
                 }),
@@ -33,9 +33,9 @@ export async function createWithHost(
       embed,
     ),
   )
-  const client = OpenCode.make({ baseUrl: "http://opencode.local", fetch: host.fetch })
+  const client = CanaryCode.make({ baseUrl: "http://canarycode.local", fetch: host.fetch })
   const register = async (plugin: Plugin.Plugin) => {
-    const { PluginPromise } = await import("@opencode/core/plugin/promise")
+    const { PluginPromise } = await import("@canarycode/core/plugin/promise")
     return host.runtime.runPromise(host.plugins.register(PluginPromise.fromPromise(plugin)))
   }
   return {
@@ -53,6 +53,6 @@ export async function createWithHost(
 
 async function adaptPlugins(plugins: ReadonlyArray<Plugin.Plugin> | undefined) {
   if (!plugins?.length) return undefined
-  const { PluginPromise } = await import("@opencode/core/plugin/promise")
+  const { PluginPromise } = await import("@canarycode/core/plugin/promise")
   return plugins.map(PluginPromise.fromPromise)
 }

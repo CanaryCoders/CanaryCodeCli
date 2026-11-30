@@ -4,8 +4,8 @@ import { useServer } from "@/runtime/server/current"
 import type { ServerCtx } from "@/runtime/server/runtime"
 import { usePlatform } from "@/runtime/platform/platform"
 import { showToast } from "@/shell/notifications/toast"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { uuid } from "@opencode/util/uuid"
+import { useDialog } from "@canarycode/ui/context/dialog"
+import { uuid } from "@canarycode/util/uuid"
 import {
   createMcpState,
   type McpEffect,

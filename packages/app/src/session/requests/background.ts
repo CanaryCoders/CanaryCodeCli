@@ -5,7 +5,7 @@ import type {
   SessionMessageAssistant,
   SessionMessageInfo,
   ShellInfo,
-} from "@opencode/client/promise"
+} from "@canarycode/client/promise"
 import { Option, Schema } from "effect"
 import { createMemo, mapArray } from "solid-js"
 

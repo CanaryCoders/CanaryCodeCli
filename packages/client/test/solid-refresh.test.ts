@@ -1,15 +1,15 @@
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createData, settleMs, type CreateDataInput } from "../src/solid"
-import { OpenCode, type OpenCodeEvent, type SessionInfo } from "../src/promise"
+import { CanaryCode, type OpenCodeEvent, type SessionInfo } from "../src/promise"
 
 test("config reads and update refreshes are opt-in", async () => {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   const requests: string[] = []
   const location = { directory: "/project" }
   let model = "provider/first"
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
       const url = new URL(request.url)
@@ -66,8 +66,8 @@ test("event refreshes report failures, remain retryable, and preserve explicit r
     time: { created: 0, updated: 0, idle: 2 },
     location: { directory: "/project" },
   }
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     fetch: async () => {
       state.requests++
       if (state.offline) throw new TypeError("Failed to fetch")
@@ -123,8 +123,8 @@ test.each(["reconnecting", "disposed"] as const)("background reads respect %s ow
   const pending = Promise.withResolvers<Response>()
   const errors: unknown[] = []
   const state = { requests: 0, status: "connected" as "connected" | "reconnecting" }
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     fetch: () => {
       if (state.requests++ === 0) return Promise.resolve(Response.json({ location: { directory: "/project" }, data: [] }))
       return pending.promise
@@ -172,8 +172,8 @@ test("a burst of mcp.status.changed events refetches the server list once it set
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   const requests: string[] = []
   const location = { directory: "/project" }
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
       requests.push(new URL(request.url).pathname)
@@ -212,8 +212,8 @@ test("a burst of mcp.status.changed events refetches the server list once it set
 test("invalidations that land before a queued reload starts are absorbed by it", async () => {
   const pending: Array<PromiseWithResolvers<Response>> = []
   const location = { directory: "/project" }
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     fetch: () => {
       const deferred = Promise.withResolvers<Response>()
       pending.push(deferred)
@@ -262,8 +262,8 @@ test("event-driven session reads evict missing sessions without reporting an err
     time: { created: 0, updated: 0, idle: 1 },
     location: { directory: "/project" },
   }
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     fetch: async () =>
       Response.json(
         { _tag: "SessionNotFoundError", sessionID: session.id, message: `Session not found: ${session.id}` },
@@ -333,8 +333,8 @@ test("delayed metadata and family reads do not resurrect sessions deleted while 
   const familyStarted = Promise.withResolvers<void>()
   const familyRelease = Promise.withResolvers<void>()
   const requests: string[] = []
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     fetch: async (input, init) => {
       const url = new URL((input instanceof Request ? input : new Request(input, init)).url)
       requests.push(`${url.pathname}${url.search}`)

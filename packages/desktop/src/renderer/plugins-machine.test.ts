@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { BridgeMenubarItem } from "@opencode/plugin/gui/host"
+import type { BridgeMenubarItem } from "@canarycode/plugin/gui/host"
 import {
   createPluginBridgeState,
   selectPluginSubscriptions,

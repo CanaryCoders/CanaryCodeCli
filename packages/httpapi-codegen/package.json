@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/httpapi-codegen",
+  "name": "@canarycode/httpapi-codegen",
   "version": "2.4.3",
   "private": true,
   "type": "module",

@@ -1,7 +1,7 @@
 export * as Machines from "./machines.js"
 
-import { Info, type InviteReach, Status } from "@opencode/schema/machine"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Info, type InviteReach, Status } from "@canarycode/schema/machine"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
 import { createHash, randomBytes } from "node:crypto"
 import { eq } from "drizzle-orm"
 import { Clock, Context, Effect, Layer, Option, Schema } from "effect"
@@ -136,7 +136,7 @@ export interface Interface {
   readonly unforward: (id: string) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Machines") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Machines") {}
 
 const SECRET_BYTES = 32
 const KEY_BYTES = 32

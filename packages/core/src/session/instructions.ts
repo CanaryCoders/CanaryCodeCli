@@ -2,9 +2,9 @@ export * as SessionInstructions from "./instructions.js"
 
 import type { PlatformPath } from "path"
 import { Context, Effect, Layer, Option, Ref, Result, Schema } from "effect"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { comparablePathKey, containsDirectory, sameDirectory } from "@opencode/util/path"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
+import { FSUtil } from "@canarycode/util/fs-util"
+import { comparablePathKey, containsDirectory, sameDirectory } from "@canarycode/util/path"
 import { Bus } from "../bus.js"
 import { Database } from "../database/database.js"
 import { Environment } from "../environment/index.js"
@@ -37,7 +37,7 @@ export interface Interface {
   }) => Effect.Effect<void, MessageDecodeError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/SessionInstructions") {}
 
 /** Walks upward from `start` via `rules`, stopping inclusively at `stop` (when given) or the filesystem root. */
 export function ancestors(start: string, stop: string | undefined, rules: PlatformPath): string[] {

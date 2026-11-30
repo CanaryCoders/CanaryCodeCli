@@ -1,6 +1,6 @@
 import { describe, expect, spyOn } from "bun:test"
 import { InMemoryTransport, type JSONRPCMessage } from "@modelcontextprotocol/client"
-import { McpClient } from "@opencode/core/mcp/client"
+import { McpClient } from "@canarycode/core/mcp/client"
 import { Cause, Clock, Effect, Exit, Fiber, Layer, Queue, Stream } from "effect"
 import { TestClock } from "effect/testing"
 import { hostEnvironmentLayer } from "../fixture/environment"

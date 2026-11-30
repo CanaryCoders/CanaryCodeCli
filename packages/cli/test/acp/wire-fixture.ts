@@ -17,19 +17,19 @@ import {
   type RequestPermissionResponse,
   type SessionNotification,
 } from "@agentclientprotocol/sdk"
-import { OpenCode } from "@opencode/client/effect"
-import type { OpenCodeEventEncoded } from "@opencode/protocol/groups/event"
-import type { Agent } from "@opencode/schema/agent"
-import type { Command } from "@opencode/schema/command"
-import { Form } from "@opencode/schema/form"
-import type { Location } from "@opencode/schema/location"
-import type { Model } from "@opencode/schema/model"
-import type { Plugin } from "@opencode/schema/plugin"
-import type { Provider } from "@opencode/schema/provider"
-import type { Session } from "@opencode/schema/session"
-import type { SessionMessage } from "@opencode/schema/session-message"
-import type { Skill } from "@opencode/schema/skill"
-import type { TokenUsage } from "@opencode/schema/token-usage"
+import { CanaryCode } from "@canarycode/client/effect"
+import type { CanaryCodeEventEncoded } from "@canarycode/protocol/groups/event"
+import type { Agent } from "@canarycode/schema/agent"
+import type { Command } from "@canarycode/schema/command"
+import { Form } from "@canarycode/schema/form"
+import type { Location } from "@canarycode/schema/location"
+import type { Model } from "@canarycode/schema/model"
+import type { Plugin } from "@canarycode/schema/plugin"
+import type { Provider } from "@canarycode/schema/provider"
+import type { Session } from "@canarycode/schema/session"
+import type { SessionMessage } from "@canarycode/schema/session-message"
+import type { Skill } from "@canarycode/schema/skill"
+import type { TokenUsage } from "@canarycode/schema/token-usage"
 import type { BunRequest } from "bun"
 import { createTwoFilesPatch } from "diff"
 import { Duration, Effect, Exit, Logger, Option, Schema, Scope } from "effect"
@@ -38,7 +38,7 @@ import { ACP } from "../../src/acp/agent"
 import { ACPTurn } from "../../src/acp/turn"
 
 // The fake server sends and stores the wire form of each value.
-type OpenCodeEvent = OpenCodeEventEncoded
+type CanaryCodeEvent = CanaryCodeEventEncoded
 type AgentInfo = typeof Agent.Info.Encoded
 type CommandInfo = typeof Command.Info.Encoded
 type LocationRef = typeof Location.PublicRef.Encoded
@@ -50,12 +50,12 @@ type SkillInfo = typeof Skill.Info.Encoded
 type SessionInfo = typeof Session.Info.Encoded
 type SessionMessageInfo = typeof SessionMessage.Info.Encoded
 type TokenUsageInfo = typeof TokenUsage.Info.Encoded
-type DurableEvent = Extract<OpenCodeEvent, { durable: unknown }>
-type EphemeralEvent = Exclude<OpenCodeEvent, DurableEvent>
-type EventData<Type extends OpenCodeEvent["type"]> = Extract<OpenCodeEvent, { type: Type }>["data"]
+type DurableEvent = Extract<CanaryCodeEvent, { durable: unknown }>
+type EphemeralEvent = Exclude<CanaryCodeEvent, DurableEvent>
+type EventData<Type extends CanaryCodeEvent["type"]> = Extract<CanaryCodeEvent, { type: Type }>["data"]
 type AssistantMessage = Extract<SessionMessageInfo, { type: "assistant" }>
 
-type Events = ReadonlyArray<OpenCodeEvent> | void
+type Events = ReadonlyArray<CanaryCodeEvent> | void
 type Hook<Input> = (input: Input) => Events | Promise<Events>
 
 type ServerRequest = {
@@ -312,7 +312,7 @@ export const interrupted = (sessionID: string) =>
 export const failed = (sessionID: string, error: EventData<"session.execution.failed">["error"]) =>
   durableEvent("session.execution.failed", { sessionID, error })
 
-export function turn(sessionID: string, inboxID: string, ...events: OpenCodeEvent[]): OpenCodeEvent[] {
+export function turn(sessionID: string, inboxID: string, ...events: CanaryCodeEvent[]): CanaryCodeEvent[] {
   return [delivered(sessionID, inboxID), ...events, succeeded(sessionID)]
 }
 
@@ -470,7 +470,7 @@ export async function startWire(options: WireOptions = {}) {
   const logs: Array<Pick<Logger.Options<unknown>, "message" | "cause">> = []
   const agentScope = Scope.makeUnsafe()
   const agentConnection = await Effect.runPromise(
-    OpenCode.make({ baseUrl: server.url }).pipe(
+    CanaryCode.make({ baseUrl: server.url }).pipe(
       Effect.provide(FetchHttpClient.layer),
       Effect.flatMap((client) => ACP.connect(client, ndJsonStream(agentToClient.writable, clientToAgent.readable))),
       Scope.provide(agentScope),
@@ -484,7 +484,7 @@ export async function startWire(options: WireOptions = {}) {
   const clientStream = ndJsonStream(clientToAgent.writable, agentToClient.readable)
   const connection = client({ name: "test" })
     .onNotification("session/update", (ctx) => handled(updates, ctx.params))
-    .onNotification("opencode/session/child_update", Schema.decodeUnknownSync(ChildUpdate), (ctx) =>
+    .onNotification("canarycode/session/child_update", Schema.decodeUnknownSync(ChildUpdate), (ctx) =>
       handled(childUpdates, ctx.params),
     )
     .onRequest("session/request_permission", (ctx) => {
@@ -554,7 +554,7 @@ export async function startWire(options: WireOptions = {}) {
         ...(capabilities.elicitation ? { elicitation: { form: {} } } : {}),
         ...(capabilities.compaction !== undefined ? { session: { compaction: capabilities.compaction } } : {}),
         _meta: {
-          ...(capabilities.childSessionUpdates ? { "opencode/child-session-updates": true } : {}),
+          ...(capabilities.childSessionUpdates ? { "canarycode/child-session-updates": true } : {}),
           ...(capabilities.terminalAuth ? { "terminal-auth": true } : {}),
         },
       },
@@ -626,7 +626,7 @@ function startServer(options: WireOptions, changed: () => void) {
     projectID: "global",
     plugins: [
       {
-        id: "opencode.models.dev",
+        id: "canarycode.models.dev",
         source: { type: "builtin" },
         features: { server: true },
         state: { status: "active" },
@@ -657,7 +657,7 @@ function startServer(options: WireOptions, changed: () => void) {
     cancelledForms,
     repliedForms,
     mcp,
-    send(...events: ReadonlyArray<OpenCodeEvent>) {
+    send(...events: ReadonlyArray<CanaryCodeEvent>) {
       events.forEach((event) => {
         const seq = ++counter.events
         const stamped = {

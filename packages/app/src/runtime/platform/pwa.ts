@@ -2,7 +2,7 @@ import { useLocation } from "@solidjs/router"
 import { createEffect } from "solid-js"
 import { stripBasePath, withBasePath } from "./base-path"
 
-const LAST_ROUTE_KEY = "opencode.pwa.last-route"
+const LAST_ROUTE_KEY = "canarycode.pwa.last-route"
 
 export function isStandalone() {
   return (

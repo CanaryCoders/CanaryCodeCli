@@ -1,5 +1,5 @@
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
+import { Button } from "@canarycode/ui/button"
+import { Icon } from "@canarycode/ui/icon"
 import { Predicate } from "effect"
 import { createMemo, For, Show, type JSX } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"

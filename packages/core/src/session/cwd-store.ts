@@ -9,7 +9,7 @@ import { SessionTable } from "./sql.js"
 
 // Experimental storage inside session_v2.metadata so this stays internal with zero DB migration.
 // Stripped from public Session.Info.metadata and preserved across MetadataUpdated.
-const metadataKey = "$opencode_experimental_cwd"
+const metadataKey = "$canarycode_experimental_cwd"
 const decodePlace = Schema.decodeUnknownOption(Environment.Place)
 
 export function readStored(metadata: SessionSchema.Metadata | null | undefined): {

@@ -1,27 +1,27 @@
 import { describe, expect } from "bun:test"
-import { Agent } from "@opencode/core/agent"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { FileMutation } from "@opencode/core/file-mutation"
-import { FileWrite } from "@opencode/core/file-write"
-import { Flag } from "@opencode/core/flag"
-import { Formatter } from "@opencode/core/formatter"
-import { InstructionBuiltIns } from "@opencode/core/instructions/builtins"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Location } from "@opencode/core/location"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Model } from "@opencode/core/model"
-import { Project } from "@opencode/core/project"
-import { Provider } from "@opencode/core/provider"
-import { ReferenceInstructions } from "@opencode/core/reference/instructions"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionContext } from "@opencode/core/session/context"
-import { SkillInstructions } from "@opencode/core/skill/instructions"
-import { Workspace } from "@opencode/core/workspace"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Agent } from "@canarycode/core/agent"
+import { CodeModeApi } from "@canarycode/core/codemode/api"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { Environment } from "@canarycode/core/environment/index"
+import { FileMutation } from "@canarycode/core/file-mutation"
+import { FileWrite } from "@canarycode/core/file-write"
+import { Flag } from "@canarycode/core/flag"
+import { Formatter } from "@canarycode/core/formatter"
+import { InstructionBuiltIns } from "@canarycode/core/instructions/builtins"
+import { InstructionDiscovery } from "@canarycode/core/instruction-discovery"
+import { Instructions } from "@canarycode/core/instructions/index"
+import { Location } from "@canarycode/core/location"
+import { Mcp } from "@canarycode/core/mcp/index"
+import { Model } from "@canarycode/core/model"
+import { Project } from "@canarycode/core/project"
+import { Provider } from "@canarycode/core/provider"
+import { ReferenceInstructions } from "@canarycode/core/reference/instructions"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Session } from "@canarycode/core/session"
+import { SessionContext } from "@canarycode/core/session/context"
+import { SkillInstructions } from "@canarycode/core/skill/instructions"
+import { Workspace } from "@canarycode/core/workspace"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
 import { Effect, Layer } from "effect"
 import { testEffect } from "./lib/effect"
 import { toolIdentity } from "./lib/tool"
@@ -104,17 +104,17 @@ const localRef = Location.Ref.make({ directory: AbsolutePath.make("/project") })
 const sandboxRef = Location.Ref.make({ directory, workspaceID })
 
 describe("SessionContext Code Mode API", () => {
-  local.effect("reaches the server's API through opencode:// fetch on the local environment", () =>
+  local.effect("reaches the server's API through canarycode:// fetch on the local environment", () =>
     Effect.gen(function* () {
-      expect(yield* run(localRef, 'return await (await fetch("opencode:///api/info")).text()')).toBe("api-ok")
+      expect(yield* run(localRef, 'return await (await fetch("canarycode:///api/info")).text()')).toBe("api-ok")
     }),
   )
 
   sandbox.effect("makes CodeModeApi unavailable in a wrk_ workspace environment", () =>
     Effect.gen(function* () {
       expect(
-        yield* run(sandboxRef, 'try { await fetch("opencode:///api/info") } catch (error) { return error.message }'),
-      ).toContain("opencode:// URLs are unavailable in this environment.")
+        yield* run(sandboxRef, 'try { await fetch("canarycode:///api/info") } catch (error) { return error.message }'),
+      ).toContain("canarycode:// URLs are unavailable in this environment.")
     }),
   )
 })

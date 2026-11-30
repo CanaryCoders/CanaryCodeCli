@@ -3,7 +3,7 @@ export * as PersistentPty from "./index.js"
 import { stat } from "node:fs/promises"
 import path from "node:path"
 import { Context, Effect, FiberSet, Layer, Schema, Stream } from "effect"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
 import {
   Added,
   Handoff,
@@ -12,12 +12,12 @@ import {
   Removed,
   Updated,
   type ReadResult,
-} from "@opencode/schema/persistent-pty"
-import { Session } from "@opencode/schema/session"
-import { SessionEvent } from "@opencode/schema/session-event"
+} from "@canarycode/schema/persistent-pty"
+import { Session } from "@canarycode/schema/session"
+import { SessionEvent } from "@canarycode/schema/session-event"
 import { Bus } from "../bus.js"
-import { Pty } from "@opencode/schema/pty"
-import { Global } from "@opencode/util/global"
+import { Pty } from "@canarycode/schema/pty"
+import { Global } from "@canarycode/util/global"
 import { ShellSelect } from "../shell/select.js"
 import {
   makeDaemonTransport,
@@ -34,7 +34,7 @@ import {
 } from "./daemon.js"
 import { resolveBinary } from "#persistent-pty-binary"
 
-export { Handoff } from "@opencode/schema/persistent-pty"
+export { Handoff } from "@canarycode/schema/persistent-pty"
 export { available } from "#persistent-pty-binary"
 
 export const Options = Schema.Struct({
@@ -187,7 +187,7 @@ export interface Interface {
   readonly listPipes: () => Effect.Effect<PipeInfo[], UnavailableError | RequestError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PersistentPty") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/PersistentPty") {}
 
 const makeLayer = (options: Options = {}) =>
   Layer.effect(
@@ -234,7 +234,7 @@ const makeLayer = (options: Options = {}) =>
         input: Parameters<Interface["create"]>[1],
       ) {
         const cwd = path.resolve(input.cwd ?? "/")
-        // opencode-pty's PTY library silently falls back to $HOME when the cwd is not a directory.
+        // canarycode-pty's PTY library silently falls back to $HOME when the cwd is not a directory.
         const directory = yield* Effect.promise(() =>
           stat(cwd).then(
             (info) => info.isDirectory(),
@@ -547,13 +547,13 @@ const lookup = (daemon: DaemonTransport, id: number) =>
     Effect.flatMap((response) => {
       if (!response) return Effect.succeed(undefined)
       if (response.type !== "process")
-        return Effect.fail(new Error(`unexpected opencode-pty response: ${response.type}`))
+        return Effect.fail(new Error(`unexpected canarycode-pty response: ${response.type}`))
       return Effect.succeed(response.process)
     }),
   )
 
 const unexpected = (response: WireResponse) =>
-  Effect.fail(new UnavailableError({ message: `unexpected opencode-pty response: ${response.type}` }))
+  Effect.fail(new UnavailableError({ message: `unexpected canarycode-pty response: ${response.type}` }))
 
 const unavailable = (error: unknown) =>
   new UnavailableError({ message: error instanceof Error ? error.message : String(error) })
@@ -565,10 +565,10 @@ const pipeError = (error: DaemonError) =>
     : new UnavailableError({ message: error.message })
 
 const unexpectedPipe = (response: WireResponse) =>
-  Effect.fail(new RequestError({ message: `unexpected opencode-pty response: ${response.type}` }))
+  Effect.fail(new RequestError({ message: `unexpected canarycode-pty response: ${response.type}` }))
 
 function toInfo(value: ProcessInfo): Info {
-  if (!value.pty) throw new Error(`opencode-pty process ${value.id} is not a terminal`)
+  if (!value.pty) throw new Error(`canarycode-pty process ${value.id} is not a terminal`)
   const status = value.lifecycle.status
   return {
     ...Pty.Info.make({
@@ -591,7 +591,7 @@ function toInfo(value: ProcessInfo): Info {
 }
 
 function toPipeInfo(value: ProcessInfo): PipeInfo {
-  if (!value.pipe) throw new Error(`opencode-pty process ${value.id} is not a pipe process`)
+  if (!value.pipe) throw new Error(`canarycode-pty process ${value.id} is not a pipe process`)
   return {
     id: value.id,
     pid: value.pid ?? undefined,

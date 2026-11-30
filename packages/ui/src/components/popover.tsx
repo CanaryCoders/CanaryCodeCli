@@ -15,8 +15,8 @@ import {
   ValidComponent,
 } from "solid-js"
 import { useI18n } from "../context/i18n"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
+import { Icon } from "@canarycode/ui/icon"
+import { IconButton } from "@canarycode/ui/icon-button"
 import {
   createPopoverState,
   EMPTY_POPOVER_STACK,

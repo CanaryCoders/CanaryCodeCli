@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/cli-rs",
+  "name": "@canarycode/cli-rs",
   "private": true,
   "type": "module",
   "scripts": {
@@ -25,16 +25,16 @@
     "typecheck:tsc": "tsc --noEmit"
   },
   "devDependencies": {
-    "@opencode/httpapi-codegen": "workspace:*",
-    "@opencode/plugin": "workspace:*",
-    "@opencode/protocol": "workspace:*",
-    "@opencode/tui": "workspace:*",
     "@opentui/core": "catalog:",
     "@opentui/solid": "catalog:",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
     "@typescript/native": "catalog:",
     "effect": "catalog:",
-    "solid-js": "catalog:"
+    "solid-js": "catalog:",
+    "@canarycode/httpapi-codegen": "workspace:*",
+    "@canarycode/plugin": "workspace:*",
+    "@canarycode/protocol": "workspace:*",
+    "@canarycode/tui": "workspace:*"
   }
 }

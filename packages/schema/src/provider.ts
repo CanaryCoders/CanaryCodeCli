@@ -11,6 +11,7 @@ export const ID = Schema.String.pipe(
   Schema.annotate({ identifier: "Provider.ID" }),
   statics((schema) => ({
     opencode: schema.make("opencode"),
+    canarycode: schema.make("canarycode"),
     anthropic: schema.make("anthropic"),
     openai: schema.make("openai"),
     google: schema.make("google"),
@@ -87,7 +88,7 @@ export const Tls = Schema.Struct({
 }).annotate({ identifier: "Provider.Tls" })
 export type Tls = typeof Tls.Type
 
-// The named fields are the settings OpenCode reads itself; every other key is a provider option for the provider package.
+// The named fields are the settings CanaryCode reads itself; every other key is a provider option for the provider package.
 export const Settings = Schema.StructWithRest(
   Schema.Struct({
     timeout: Timeout,

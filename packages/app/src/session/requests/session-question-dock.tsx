@@ -1,4 +1,4 @@
-import type { FormInfo } from "@opencode/client/promise"
+import type { FormInfo } from "@canarycode/client/promise"
 import { useSettings } from "@/settings/model"
 import { SessionQuestionDockClassic } from "./session-question-dock-classic"
 

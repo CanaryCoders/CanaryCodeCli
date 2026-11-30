@@ -1,6 +1,6 @@
-import type { UsageLimitsBudget, UsageLimitsInfo } from "@opencode/client/promise"
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
+import type { UsageLimitsBudget, UsageLimitsInfo } from "@canarycode/client/promise"
+import { Button } from "@canarycode/ui/button"
+import { useDialog } from "@canarycode/ui/context/dialog"
 import { onMount } from "solid-js"
 import { DialogStoryRuntime, STORY_DIRECTORY, STORY_LOCKED_SERVER } from "@/lab/dialog-story-runtime"
 import { DialogUsage, UsageDialogContent } from "./dialog"
@@ -12,9 +12,9 @@ const resetsAt = Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 1)
 
 const hour = 3_600_000
 
-const opus = { providerID: "opencode", modelID: "claude-opus-5", name: "Claude Opus 5" }
+const opus = { providerID: "canarycode", modelID: "claude-opus-5", name: "Claude Opus 5" }
 
-const sonnet = { providerID: "opencode", modelID: "claude-sonnet-5", name: "Claude Sonnet 5" }
+const sonnet = { providerID: "canarycode", modelID: "claude-sonnet-5", name: "Claude Sonnet 5" }
 
 const budget = (input: Partial<UsageLimitsBudget> & Pick<UsageLimitsBudget, "id">): UsageLimitsBudget => ({
   limit: 150,
@@ -36,7 +36,7 @@ const anthropic = (spent: number) =>
 const pool = (spent: number) => budget({ id: "pool", scope: "combined", shared: true, limit: 1_000, spent })
 
 const info = (budgets: UsageLimitsBudget[], go?: "available" | "limited"): UsageLimitsInfo => ({
-  workspace: { id: "wrk_1", name: "Acme", usageURL: "https://opencode.ai/wrk_1/activity/overview" },
+  workspace: { id: "wrk_1", name: "Acme", usageURL: "https://canarycode.ai/wrk_1/activity/overview" },
   go: go
     ? {
         rolling: { percent: go === "limited" ? 100 : 42, limited: go === "limited", resetsAt: Date.now() + 3 * hour },

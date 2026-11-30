@@ -185,7 +185,7 @@ export async function make(transport: ProxyTransport) {
     void (async () => {
       if (!authorized(incoming.headers["proxy-authorization"])) {
         socket.end(
-          'HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm="OpenCode Browser Proxy"\r\nContent-Length: 0\r\nConnection: close\r\n\r\n',
+          'HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm="CanaryCode Browser Proxy"\r\nContent-Length: 0\r\nConnection: close\r\n\r\n',
         )
         return
       }
@@ -282,7 +282,7 @@ async function forward(
 ) {
   if (!authorized(incoming.headers["proxy-authorization"])) {
     response.writeHead(407, {
-      "Proxy-Authenticate": 'Basic realm="OpenCode Browser Proxy"',
+      "Proxy-Authenticate": 'Basic realm="CanaryCode Browser Proxy"',
       "Content-Length": "0",
       Connection: "close",
     })

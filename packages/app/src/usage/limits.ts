@@ -1,4 +1,4 @@
-import type { UsageLimitsBudget, UsageLimitsGo, UsageLimitsInfo } from "@opencode/client/promise"
+import type { UsageLimitsBudget, UsageLimitsGo, UsageLimitsInfo } from "@canarycode/client/promise"
 
 /** The model the member is using, so a per-model budget shows this model's own counter. */
 export type CurrentModel = { readonly providerID: string; readonly modelID: string; readonly name: string }
@@ -153,7 +153,7 @@ export type ModelUsage = { readonly left: number; readonly reached: boolean; rea
 
 /**
  * What the Console budgets leave for a model, when any covers it. A budget on all spend covers every model the
- * workspace serves; OpenCode Go bills its own allowance instead.
+ * workspace serves; CanaryCode Go bills its own allowance instead.
  */
 export function modelUsage(
   info: UsageLimitsInfo,
@@ -177,11 +177,11 @@ export function modelUsage(
   }
 }
 
-/** OpenCode Console serves the model, so the workspace's limits can apply; OpenCode Go bills its own allowance. */
+/** CanaryCode Console serves the model, so the workspace's limits can apply; CanaryCode Go bills its own allowance. */
 export function servedByConsole(model: {
   readonly provider: { readonly id: string; readonly integrationID?: string }
 }) {
-  return model.provider.integrationID === "opencode" && model.provider.id !== "opencode-go"
+  return model.provider.integrationID === "canarycode" && model.provider.id !== "canarycode-go"
 }
 
 /** A model as the composer reads its limits: its price per 1M input tokens and its context window. */

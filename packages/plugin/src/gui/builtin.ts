@@ -443,7 +443,7 @@ export function builtinContext(ctx: Context): BuiltinContext {
  * builtinMainContext(ctx).storage.store("keepScreenActive", {
  *   schema: Schema.Boolean,
  *   initial: false,
- *   from: { state: ["opencode.settings", "keepScreenActive"] },
+ *   from: { state: ["canarycode.settings", "keepScreenActive"] },
  * })
  * ```
  */
@@ -451,11 +451,11 @@ export type MainStoreFrom =
   | {
       /** The key in the settings file, e.g. `ssh.servers`. */
       readonly settings: string
-      /** Another settings file of the desktop app, e.g. `opencode.updater`. Defaults to the app's settings file. */
+      /** Another settings file of the desktop app, e.g. `canarycode.updater`. Defaults to the app's settings file. */
       readonly file?: string
     }
   | {
-      /** The storage namespace and the key in it, e.g. `["opencode.settings", "keepScreenActive"]`. */
+      /** The storage namespace and the key in it, e.g. `["canarycode.settings", "keepScreenActive"]`. */
       readonly state: readonly [namespace: string, key: string]
     }
 

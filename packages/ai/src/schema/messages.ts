@@ -1,6 +1,6 @@
 import { Option, Schema } from "effect"
-import { withStatics } from "@opencode/schema/schema"
-import { Tool } from "@opencode/schema/tool"
+import { withStatics } from "@canarycode/schema/schema"
+import { Tool } from "@canarycode/schema/tool"
 import {
   type BaseRequest,
   CacheHint,

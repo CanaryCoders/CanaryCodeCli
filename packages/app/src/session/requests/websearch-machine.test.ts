@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { FormCreated, FormInfo } from "@opencode/client/promise"
+import type { FormCreated, FormInfo } from "@canarycode/client/promise"
 import {
   createWebSearchState,
   selectWebSearchDockView,

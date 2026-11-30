@@ -1,6 +1,6 @@
 export * as MachineInstructions from "./instructions.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import { Environment } from "../environment/index.js"
 import { Flag } from "../flag.js"
@@ -60,7 +60,7 @@ export interface Interface {
   readonly load: () => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/MachineInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/MachineInstructions") {}
 
 const layer = Layer.effect(
   Service,

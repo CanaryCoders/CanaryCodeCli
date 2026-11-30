@@ -1,9 +1,9 @@
 import { expect } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
-import { Plugin } from "@opencode/plugin"
-import type { WorktreeDefinition } from "@opencode/plugin/effect/worktree"
-import { PluginPromise } from "@opencode/core/plugin/promise"
-import { State } from "@opencode/core/state"
+import { Plugin } from "@canarycode/plugin"
+import type { WorktreeDefinition } from "@canarycode/plugin/effect/worktree"
+import { PluginPromise } from "@canarycode/core/plugin/promise"
+import { State } from "@canarycode/core/state"
 import { it } from "../lib/effect"
 import { host } from "./host"
 

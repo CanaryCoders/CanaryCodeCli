@@ -1,15 +1,15 @@
 import { describe, expect } from "bun:test"
-import { ToolFailure } from "@opencode/ai/effect"
+import { ToolFailure } from "@canarycode/ai/effect"
 import { Effect, Option, Types } from "effect"
-import type { ToolHooks } from "@opencode/plugin/effect/tool"
-import { Agent } from "@opencode/core/agent"
-import { Environment } from "@opencode/core/environment/index"
-import { PlanPlugin } from "@opencode/core/plugin/plan"
-import { Permission } from "@opencode/core/permission"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { Tool } from "@opencode/schema/tool"
-import { Global } from "@opencode/util/global"
+import type { ToolHooks } from "@canarycode/plugin/effect/tool"
+import { Agent } from "@canarycode/core/agent"
+import { Environment } from "@canarycode/core/environment/index"
+import { PlanPlugin } from "@canarycode/core/plugin/plan"
+import { Permission } from "@canarycode/core/permission"
+import { Session } from "@canarycode/core/session"
+import { SessionMessage } from "@canarycode/core/session/message"
+import { Tool } from "@canarycode/schema/tool"
+import { Global } from "@canarycode/util/global"
 import path from "path"
 import { it } from "../lib/effect"
 import { host } from "./host"
@@ -17,7 +17,7 @@ import { host } from "./host"
 const sessionID = Session.ID.make("ses_plan_test")
 const plan = Agent.ID.make("plan")
 const home = "/home/plan-test"
-const planDirectory = path.join(home, ".opencode", "plan")
+const planDirectory = path.join(home, ".canarycode", "plan")
 
 /** Runs the plan plugin against stubbed domains, capturing the plan agent and the tool hook. */
 const run = Effect.fnUntraced(function* () {

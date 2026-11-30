@@ -2,7 +2,7 @@ export * as ClaudeSDK from "./sdk.js"
 
 const importSdk = () => import("#claude-agent-sdk")
 
-// Loaded on first use, so opencode starts without loading the SDK.
+// Loaded on first use, so canarycode starts without loading the SDK.
 let sdk: ReturnType<typeof importSdk> | undefined
 
 export function load() {

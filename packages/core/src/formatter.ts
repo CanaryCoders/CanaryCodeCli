@@ -3,8 +3,8 @@ export * as Formatter from "./formatter.js"
 import { Context, Effect, Layer } from "effect"
 import { ChildProcess } from "effect/process"
 import path from "path"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { AppProcess } from "@opencode/util/process"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
+import { AppProcess } from "@canarycode/util/process"
 import type { FileAccess } from "./file-access.js"
 import { Location } from "./location.js"
 import type { Info } from "./formatter/builtins.js"
@@ -23,7 +23,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly file: (target: FileAccess.Target) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/v2/Formatter") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/v2/Formatter") {}
 
 const layer = Layer.effect(
   Service,

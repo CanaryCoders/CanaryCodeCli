@@ -1,7 +1,7 @@
 import { beforeAll, beforeEach, expect, mock, setSystemTime, test, vi } from "bun:test"
 import { createEffect, createRoot } from "solid-js"
 import { createStore } from "solid-js/store"
-import type { OpenCodeEvent } from "@opencode/client/promise"
+import type { CanaryCodeEvent } from "@canarycode/client/promise"
 import type { ServerConnection } from "@/runtime/server/registry"
 import { ServerScope } from "@/runtime/server/scope"
 import type { Tab } from "@/shell/tabs/tabs"
@@ -163,7 +163,7 @@ test.each(
     options.scenario === "no tab"
       ? []
       : [{ type: "session", server, sessionId: options.scenario === "root tab" ? "root" : session.id }]
-  const listeners = new Array<(event: OpenCodeEvent) => void>()
+  const listeners = new Array<(event: CanaryCodeEvent) => void>()
 
   const deliveries = new Array<NotificationDelivery>()
 
@@ -176,7 +176,7 @@ test.each(
         scope: ServerScope.local,
         connection: { status: () => "connected" },
         event: {
-          listen: (listener: (event: OpenCodeEvent) => void) => {
+          listen: (listener: (event: CanaryCodeEvent) => void) => {
             listeners.push(listener)
 
             return () => {}
@@ -205,7 +205,7 @@ test.each(
   })
 
   try {
-    const event: OpenCodeEvent =
+    const event: CanaryCodeEvent =
       options.kind === "permission"
         ? {
             id: "event-1",
@@ -261,7 +261,7 @@ test.each([
 ] as const)("system alert for %s requires an open session tab", async (type, title) => {
   alerts.length = 0
   tabs.store = [{ type: "session", server, sessionId: "another-session" }]
-  const listeners = new Array<(event: OpenCodeEvent) => void>()
+  const listeners = new Array<(event: CanaryCodeEvent) => void>()
 
   const emit = (id: string) =>
     listeners.forEach((listener) =>
@@ -275,7 +275,7 @@ test.each([
         scope: ServerScope.local,
         connection: { status: () => "connected" },
         event: {
-          listen: (listener: (event: OpenCodeEvent) => void) => {
+          listen: (listener: (event: CanaryCodeEvent) => void) => {
             listeners.push(listener)
 
             return () => {}
@@ -351,7 +351,7 @@ test("manual unread edits wait for desktop storage to load", async () => {
 test("manual unread marks survive remounts and clear on read, reopen or deletion", () => {
   const views: { sessionID: string; idle: number }[] = []
 
-  const listeners = new Set<(event: OpenCodeEvent) => void>()
+  const listeners = new Set<(event: CanaryCodeEvent) => void>()
 
   const [sessions, setSessions] = createStore({
     marked: { id: "manual-marked", time: { idle: 3, viewed: 3 }, location: { directory: "/manual" } },
@@ -366,7 +366,7 @@ test("manual unread marks survive remounts and clear on read, reopen or deletion
           scope: ServerScope.local,
           connection: { status: () => "connected" },
           event: {
-            listen: (listener: (event: OpenCodeEvent) => void) => {
+            listen: (listener: (event: CanaryCodeEvent) => void) => {
               listeners.add(listener)
 
               return () => listeners.delete(listener)
@@ -547,7 +547,7 @@ test("unread state and viewing follow the server's idle and viewed watermarks", 
 })
 
 test("unread state honours the old local list until its viewed state is carried to the server, then deletes it", async () => {
-  const key = "opencode.global.dat:notification"
+  const key = "canarycode.global.dat:notification"
   const lists: unknown[] = []
   const views: { sessionID: string; idle: number }[] = []
   const failures = { remaining: 1 }

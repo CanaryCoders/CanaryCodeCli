@@ -1,32 +1,32 @@
 import { describe, expect } from "bun:test"
 import { Duration, Effect, Layer, Stream } from "effect"
-import { Config } from "@opencode/core/config"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ArtifactTools } from "@opencode/core/tool/plugin/artifact"
-import { AutomationTools } from "@opencode/core/tool/plugin/automation"
-import { ImageGenerateTool } from "@opencode/core/tool/plugin/image-generate"
-import { VideoGenerateTool } from "@opencode/core/tool/plugin/video-generate"
-import { WebSearchTool } from "@opencode/core/tool/plugin/websearch"
-import { SessionInterruptTool } from "@opencode/core/tool/plugin/session-interrupt"
+import { Config } from "@canarycode/core/config"
+import { Document, Event, Info } from "@canarycode/schema/config"
+import { ConfigExperimental } from "@canarycode/schema/config/experimental"
+import { PluginHost } from "@canarycode/core/plugin/host"
+import { ArtifactTools } from "@canarycode/core/tool/plugin/artifact"
+import { AutomationTools } from "@canarycode/core/tool/plugin/automation"
+import { ImageGenerateTool } from "@canarycode/core/tool/plugin/image-generate"
+import { VideoGenerateTool } from "@canarycode/core/tool/plugin/video-generate"
+import { WebSearchTool } from "@canarycode/core/tool/plugin/websearch"
+import { SessionInterruptTool } from "@canarycode/core/tool/plugin/session-interrupt"
 import { PluginTestLayer } from "./fixture"
 import { drain } from "../lib/clock"
-import { App } from "@opencode/core/app"
-import { ConfigPluginSource } from "@opencode/core/config/plugin/source"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Flag } from "@opencode/core/flag"
-import { Instance } from "@opencode/core/instance"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { Plugin } from "@opencode/core/plugin"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Tool } from "@opencode/core/tool"
-import { TodoTool } from "@opencode/core/tool/plugin/todo"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { Npm } from "@opencode/util/npm"
+import { App } from "@canarycode/core/app"
+import { ConfigPluginSource } from "@canarycode/core/config/plugin/source"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { Flag } from "@canarycode/core/flag"
+import { Instance } from "@canarycode/core/instance"
+import { Location } from "@canarycode/core/location"
+import { LocationServiceMap } from "@canarycode/core/location-services"
+import { Plugin } from "@canarycode/core/plugin"
+import { SdkPlugins } from "@canarycode/core/plugin/sdk"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Tool } from "@canarycode/core/tool"
+import { TodoTool } from "@canarycode/core/tool/plugin/todo"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { Global } from "@canarycode/util/global"
+import { Npm } from "@canarycode/util/npm"
 import { Bus } from "../../src/bus"
 import { Database } from "../../src/database/database"
 import { tempGlobalLayer } from "../fixture/global"
@@ -105,7 +105,7 @@ describe("PluginInternal flags", () => {
         Effect.provide(locations.get(Location.Ref.make({ directory: AbsolutePath.make(directory.path) }))),
       )
 
-      expect(registered).toContain("opencode_artifact_create")
+      expect(registered).toContain("canarycode_artifact_create")
       expect(registered).toContain("shell")
       expect(registered).not.toContain(TodoTool.name)
       expect(direct).not.toContain("shell")
@@ -156,7 +156,7 @@ describe("Flag-driven tool reloads", () => {
       yield* drain
       expect(builds.count).toBe(initial + 1)
       expect((yield* tools.list()).map((tool) => tool.id)).toContain(TodoTool.name)
-      expect((yield* tools.list()).map((tool) => tool.id)).toContain("opencode_artifact_create")
+      expect((yield* tools.list()).map((tool) => tool.id)).toContain("canarycode_artifact_create")
       expect((yield* toolDefinitions(tools)).map((tool) => tool.name)).not.toContain("websearch")
 
       yield* config.setEntries([])

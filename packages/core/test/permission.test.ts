@@ -1,24 +1,24 @@
 import { describe, expect, test } from "bun:test"
 import { Cause, Deferred, Effect, Fiber, Layer, Schema } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Location } from "@opencode/core/location"
-import { Permission } from "@opencode/core/permission"
-import { PermissionTable } from "@opencode/core/permission/sql"
-import { PermissionSaved } from "@opencode/core/permission/saved"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionTable } from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { ShellParse } from "@opencode/core/shell/parse"
-import { Tool } from "@opencode/core/tool"
-import { Wildcard } from "@opencode/core/util/wildcard"
+import { Agent } from "@canarycode/core/agent"
+import { Database } from "@canarycode/core/database/database"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { Bus } from "@canarycode/core/bus"
+import { Location } from "@canarycode/core/location"
+import { Permission } from "@canarycode/core/permission"
+import { PermissionTable } from "@canarycode/core/permission/sql"
+import { PermissionSaved } from "@canarycode/core/permission/saved"
+import { PluginHooks } from "@canarycode/core/plugin/hooks"
+import { Project } from "@canarycode/core/project"
+import { ProjectTable } from "@canarycode/core/project/sql"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Session } from "@canarycode/core/session"
+import { SessionTable } from "@canarycode/core/session/sql"
+import { SessionStore } from "@canarycode/core/session/store"
+import { ShellParse } from "@canarycode/core/shell/parse"
+import { Tool } from "@canarycode/core/tool"
+import { Wildcard } from "@canarycode/core/util/wildcard"
 import { eq } from "drizzle-orm"
 import { location } from "./fixture/location"
 import { testEffect } from "./lib/effect"
@@ -109,16 +109,16 @@ function waitForRequest(input: Partial<Permission.AssertInput> = {}) {
 }
 
 test("Permission.site saves a web URL's site as written, and only the URL itself when its site isn't plain", () => {
-  expect(Permission.site("https://opencode.ai/docs/x?y#z")).toEqual(["https://opencode.ai", "https://opencode.ai/*"])
-  expect(Permission.site("HTTPS://OpenCode.ai:8443")).toEqual([
-    "HTTPS://OpenCode.ai:8443",
-    "HTTPS://OpenCode.ai:8443/*",
+  expect(Permission.site("https://canarycode.ai/docs/x?y#z")).toEqual(["https://canarycode.ai", "https://canarycode.ai/*"])
+  expect(Permission.site("HTTPS://CanaryCode.ai:8443")).toEqual([
+    "HTTPS://CanaryCode.ai:8443",
+    "HTTPS://CanaryCode.ai:8443/*",
   ])
   // URL parsers end the site at a backslash, so this goes to evil.com.
-  expect(Permission.site("https://evil.com\\@opencode.ai/x")).toEqual(["https://evil.com", "https://evil.com/*"])
-  for (const url of ["https://opencode.ai@evil.com/x", "https://opencode.ai\t.evil.com/", "ftp://opencode.ai/x"])
+  expect(Permission.site("https://evil.com\\@canarycode.ai/x")).toEqual(["https://evil.com", "https://evil.com/*"])
+  for (const url of ["https://canarycode.ai@evil.com/x", "https://canarycode.ai\t.evil.com/", "ftp://canarycode.ai/x"])
     expect(Permission.site(url)).toEqual([url])
-  for (const url of ["https://*/x", "https://*.com/x", "https://opencode.ai@evil.com/x?y"])
+  for (const url of ["https://*/x", "https://*.com/x", "https://canarycode.ai@evil.com/x?y"])
     expect(Permission.site(url)).toEqual([])
 })
 
@@ -371,7 +371,7 @@ describe("Permission", () => {
   test("matches file rules without case where file systems ignore it by default", () => {
     const rules: Permission.Ruleset = [
       { action: "*", resource: "*", effect: "allow" },
-      { action: "edit", resource: ".opencode/*", effect: "ask" },
+      { action: "edit", resource: ".canarycode/*", effect: "ask" },
       { action: "read", resource: "*.env", effect: "deny" },
       { action: "shell", resource: "git push*", effect: "ask" },
     ]
@@ -382,8 +382,8 @@ describe("Permission", () => {
     expect(Permission.evaluate("shell", "GIT PUSH origin dev", rules).effect).toBe(
       process.platform === "win32" ? "ask" : "allow",
     )
-    expect(Wildcard.match(".OPENCODE/x", ".opencode/*", true)).toBe(true)
-    expect(Wildcard.match(".OPENCODE/x", ".opencode/*")).toBe(process.platform === "win32")
+    expect(Wildcard.match(".OPENCODE/x", ".canarycode/*", true)).toBe(true)
+    expect(Wildcard.match(".OPENCODE/x", ".canarycode/*")).toBe(process.platform === "win32")
   })
 
   test("matches a Windows machine's file rules without case on any server", () => {

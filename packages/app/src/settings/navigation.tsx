@@ -1,7 +1,7 @@
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import { Menu } from "@opencode/ui/menu"
-import { Tabs } from "@opencode/ui/tabs"
+import { Button } from "@canarycode/ui/button"
+import { Icon } from "@canarycode/ui/icon"
+import { Menu } from "@canarycode/ui/menu"
+import { Tabs } from "@canarycode/ui/tabs"
 import {
   createEffect,
   ErrorBoundary,

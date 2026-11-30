@@ -1,7 +1,7 @@
 import { For, Show, createEffect, createMemo, on, onCleanup, onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { ModelSelection } from "@/providers/models/selection"
-import { STORY_MODEL } from "@opencode/session-ui/storybook"
+import { STORY_MODEL } from "@canarycode/session-ui/storybook"
 import { Composer } from "./composer"
 import type { ComposerModel } from "./model"
 import { createComposerEditor } from "./editor/interaction"
@@ -44,7 +44,7 @@ const drafts: Record<State, string> = {
 const selectedModel = {
   id: STORY_MODEL.id,
   providerID: STORY_MODEL.providerID,
-  api: { id: STORY_MODEL.id, url: "https://opencode.ai", npm: "@ai-sdk/anthropic" },
+  api: { id: STORY_MODEL.id, url: "https://canarycode.ai", npm: "@ai-sdk/anthropic" },
   name: "Claude Opus 5.5",
   family: "claude-opus",
   capabilities: {
@@ -63,7 +63,7 @@ const selectedModel = {
   headers: {},
   release_date: "2026-05-22",
   variants: { medium: {}, high: {} },
-  provider: { id: STORY_MODEL.providerID, name: "OpenCode", source: "custom", env: [], options: {}, models: {} },
+  provider: { id: STORY_MODEL.providerID, name: "CanaryCode", source: "custom", env: [], options: {}, models: {} },
   latest: true,
 } satisfies NonNullable<ReturnType<ModelSelection["current"]>>
 
@@ -205,7 +205,7 @@ function TouchComposer(props: { state: State }) {
       <div class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-3" data-scrollable>
         <Show
           when={!session.fresh}
-          fallback={<p class="m-auto text-14-regular text-v2-text-text-faint">New session · opencode / dev</p>}
+          fallback={<p class="m-auto text-14-regular text-v2-text-text-faint">New session · canarycode / dev</p>}
         >
           <p class="text-14-regular text-v2-text-text-base">
             Recorded the session-layer split as deferred, so it won't come up again as an open question.
@@ -288,7 +288,7 @@ function TouchStates(props: { state: State }) {
 }
 
 export default {
-  title: "OpenCode/Composer/Touch",
+  title: "CanaryCode/Composer/Touch",
   parameters: { layout: "fullscreen" },
   args: { state: "steer" },
   argTypes: { state: { control: "select", options: states.map((state) => state.id) } },

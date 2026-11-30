@@ -4,8 +4,8 @@ import { describe, expect } from "bun:test"
 import { Effect, Layer, Sink, Stream } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { ExitCode, makeHandle, ProcessId } from "effect/process/ChildProcessSpawner"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { CrossSpawnSpawner } from "@canarycode/util/cross-spawn-spawner"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
 import { AppNodeBuilder } from "../src/effect/app-node-builder"
 import { EnvironmentHost } from "../src/environment/host"
 import { EnvironmentUnavailable } from "../src/environment/unavailable"
@@ -208,7 +208,7 @@ environmentConformance("memory environment", () =>
 environmentConformance("local environment", () =>
   Effect.gen(function* () {
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner
-    const tmp = yield* Effect.promise(() => tmpdir("opencode-local-environment-"))
+    const tmp = yield* Effect.promise(() => tmpdir("canarycode-local-environment-"))
     return {
       files: makeFiles(makeLocalDriver(spawner)),
       root: tmp.path,
@@ -231,7 +231,7 @@ environmentConformance(
   () =>
     Effect.gen(function* () {
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner
-      const tmp = yield* Effect.promise(() => tmpdir("opencode-environment-"))
+      const tmp = yield* Effect.promise(() => tmpdir("canarycode-environment-"))
       return {
         files: execDefaults(spawner),
         root: tmp.path,

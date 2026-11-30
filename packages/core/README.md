@@ -1,3 +1,3 @@
-# @opencode/core
+# @canarycode/core
 
-Core runtime services for OpenCode.
+Core runtime services for CanaryCode.

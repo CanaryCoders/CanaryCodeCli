@@ -1,6 +1,6 @@
 export * as Voice from "./voice.js"
 
-import { type AIError } from "@opencode/ai/effect"
+import { type AIError } from "@canarycode/ai/effect"
 import {
   Realtime,
   type RealtimeEngine,
@@ -8,9 +8,9 @@ import {
   type RealtimeTransport,
   type RealtimeTransportInput,
   type RealtimeTransportType,
-} from "@opencode/ai/experimental"
-import { RequestExecutor } from "@opencode/ai/route"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+} from "@canarycode/ai/experimental"
+import { RequestExecutor } from "@canarycode/ai/route"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import { Context, Effect, Layer, Redacted, Schema } from "effect"
 import { Credential } from "./credential.js"
 import { requestExecutor } from "./effect/app-node-platform.js"
@@ -54,7 +54,7 @@ export interface Interface {
   readonly session: (input: SessionInput) => Effect.Effect<RealtimeTransport, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Voice") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Voice") {}
 
 export const layer = Layer.effect(
   Service,
@@ -73,7 +73,7 @@ export const layer = Layer.effect(
         )
 
     // Where an engine's sessions start: its provider with the server's key or, for GPT-Live without an OpenAI key,
-    // OpenCode's hosted GPT-Live with the server's OpenCode Console connection, whose sign-in works as well as a key.
+    // CanaryCode's hosted GPT-Live with the server's CanaryCode Console connection, whose sign-in works as well as a key.
     const source = Effect.fnUntraced(function* (engine: RealtimeEngine) {
       const connection = yield* findConnection(engine.provider)
       if (connection) return { provider: engine.provider, connection }
@@ -169,12 +169,12 @@ export const node = makeLocationNode({
   deps: [Integration.node, Model.node, ModelsDev.node, requestExecutor],
 })
 
-/** OpenCode hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
-const openCodeLive = { provider: "opencode" } as const
+/** CanaryCode hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
+const openCodeLive = { provider: "canarycode" } as const
 
 /**
- * What a credential starts a session with: a provider's API key on its own API, or an OpenCode Console API key or
- * account sign-in on OpenCode's hosted GPT-Live, at the model's URL, for the workspace the sign-in chose.
+ * What a credential starts a session with: a provider's API key on its own API, or an CanaryCode Console API key or
+ * account sign-in on CanaryCode's hosted GPT-Live, at the model's URL, for the workspace the sign-in chose.
  */
 const sessionAccess = (provider: string, credential: Credential.Value, model: Model.Info | undefined) => {
   if (provider !== openCodeLive.provider)
@@ -185,12 +185,12 @@ const sessionAccess = (provider: string, credential: Credential.Value, model: Mo
   return {
     apiKey: Redacted.make(credential.type === "oauth" ? credential.access : credential.key),
     baseURL,
-    ...(typeof orgID === "string" ? { headers: { "x-opencode-org-id": orgID } } : {}),
+    ...(typeof orgID === "string" ? { headers: { "x-canarycode-org-id": orgID } } : {}),
   }
 }
 
 const missingLiveKeyMessage =
-  "GPT-Live needs an OpenAI API key (a stored key or OPENAI_API_KEY) or an OpenCode Console connection on the server. ChatGPT sign-in can't start voice sessions."
+  "GPT-Live needs an OpenAI API key (a stored key or OPENAI_API_KEY) or an CanaryCode Console connection on the server. ChatGPT sign-in can't start voice sessions."
 
 const missingKeyMessage = {
   openai:

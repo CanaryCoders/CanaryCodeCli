@@ -1,8 +1,8 @@
 export * as CdTool from "./cd.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { FSUtil } from "@opencode/util/fs-util"
+import { ToolFailure } from "@canarycode/ai/effect"
+import type { Context } from "@canarycode/plugin/effect/plugin"
+import { FSUtil } from "@canarycode/util/fs-util"
 import { Effect, Schema } from "effect"
 import { Environment } from "../../environment/index.js"
 import { FileAccess } from "../../file-access.js"
@@ -23,7 +23,7 @@ const Output = Schema.Struct({
 })
 
 export const Plugin = {
-  id: "opencode.tool.cd",
+  id: "canarycode.tool.cd",
   effect: Effect.fn("CdTool.Plugin")(function* (ctx: Context) {
     if (!(yield* Flag.enabled("machines"))) return
     const access = yield* FileAccess.Service
@@ -36,7 +36,7 @@ export const Plugin = {
           name: "cd",
           description: [
             "Change this session's working directory. Plain paths resolve in the current working directory's environment; use `local:/path` (or `null` to reset to the session default) to return to the server host, `gpu:/work/app` for a paired computer, or `wrk_…:/workspace` for a sandbox.",
-            "Takes effect from the next step (other tool calls in the same step keep the current working directory). Loads the new directory's AGENTS.md automatically; project .opencode/ plugins stay with the session's Location.",
+            "Takes effect from the next step (other tool calls in the same step keep the current working directory). Loads the new directory's AGENTS.md automatically; project .canarycode/ plugins stay with the session's Location.",
           ].join(" "),
           input: Input,
           output: Output,

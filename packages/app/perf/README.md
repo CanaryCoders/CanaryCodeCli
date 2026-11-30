@@ -66,11 +66,11 @@ strobe bench packages/app/perf/review.bench.ts --base origin/dev --head . --para
 strobe bench packages/app/perf/timeline.bench.ts --aa --head .
 
 # Two installed desktop channels, or the desktop's launch (packages/desktop/README.md).
-strobe bench packages/app/perf/desktop.bench.ts --base app:opencode --head app:opencode-beta
-strobe bench packages/desktop/perf/startup.bench.ts --target desktop --base app:opencode --head app:opencode-beta
+strobe bench packages/app/perf/desktop.bench.ts --base app:canarycode --head app:canarycode-beta
+strobe bench packages/desktop/perf/startup.bench.ts --target desktop --base app:canarycode --head app:canarycode-beta
 
 # Core and UI code, in a Bun process. The snapshot fixtures are generated once (a minute or two).
-bun packages/core/perf/snapshot.ts medium opencode
+bun packages/core/perf/snapshot.ts medium canarycode
 strobe bench packages/core/perf/snapshot.bench.ts --base origin/dev --head .
 
 # The interactive report, and the results block in pull request <n> (see "In a pull request").
@@ -86,7 +86,7 @@ does. Then `strobe report experiment <exp_…> --format pr --update-pr <n>` adds
 the block (strobe refuses to update a hand-edited one); put your reading of the numbers above or below it. Without
 `--update-pr`, the block goes to stdout for pasting.
 
-Every page target expects the `OpenCode` title (`expect`): a block that lands on another page (an error page, a blank
+Every page target expects the `CanaryCode` title (`expect`): a block that lands on another page (an error page, a blank
 document) is refused `WrongScreen` instead of timed, and the block's `On screen:` line says what each block showed.
 
 `bunx strobe` runs the strobe version pinned in the root catalog (`@hona/strobe`), which ships builds for Windows x64,
@@ -100,7 +100,7 @@ every OS. Page and desktop cases measure the most on Windows:
   isolated launch cannot move a Cocoa app's `~/Library`, so strobe refuses rather than write into yours.
 - Linux finds windows through X11 (XWayland works; a native Wayland window is invisible to other apps).
 
-Set `OPENCODE_PERF_SESSION` to a session export to add two cases to `tabs.bench.ts` on your own session: open it cold,
+Set `CANARYCODE_PERF_SESSION` to a session export to add two cases to `tabs.bench.ts` on your own session: open it cold,
 and switch to it warm.
 
 ## Why did it change?
@@ -129,7 +129,7 @@ which grows while the JIT warms up:
 ```sh
 strobe bench packages/app/perf/tabs.bench.ts --filter "switch tab with a large model catalog" --head . --probes memory --repeat 10
 strobe query <rec_…> leaks                            # objects from the first half still alive at the end, and what holds them
-strobe record app:opencode --probes memory --for 60s  # the same over time, for an app left running
+strobe record app:canarycode --probes memory --for 60s  # the same over time, for an app left running
 ```
 
 ## Which commit moved it?
@@ -177,9 +177,9 @@ strobe bench packages/app/perf/timeline.bench.ts --filter "scroll*" --bisect <go
 - `apps` are the desktop profiles. Strobe gives every launch a private home; a profile adds what the desktop needs on
   top: its own database and config, a private service port, a file where the updater keeps its download cache
   (otherwise an older channel downloads the next release mid-run and looks like it idles at 10% CPU), the user's
-  service registration as guarded state (strobe stops if it changes), and the `opencode://` key, which strobe saves
+  service registration as guarded state (strobe stops if it changes), and the `canarycode://` key, which strobe saves
   and restores around each launch. The Dev channel has no profile on purpose. A source build is packed with
-  `OPENCODE_CHANNEL=beta` or `prod` and passed as `exe:<path>`.
+  `CANARYCODE_CHANNEL=beta` or `prod` and passed as `exe:<path>`.
 
 ## Not benchmarks
 

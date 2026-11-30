@@ -56,7 +56,7 @@ const METADATA_HOSTS: ReadonlySet<string> = new Set([
 ])
 
 export interface AttachmentPolicyOptions {
-  /** Server-owned local ports (such as the OpenCode HTTP API itself) that page traffic must never reach. */
+  /** Server-owned local ports (such as the CanaryCode HTTP API itself) that page traffic must never reach. */
   readonly reservedLocalPorts?: () => ReadonlySet<number>
   /** Explicit server policy permitting non-management private/RFC1918/ULA LAN targets. Default false. */
   readonly allowPrivateLan?: boolean
@@ -67,7 +67,7 @@ export interface AttachmentPolicyOptions {
 export type AttachmentPolicy = ReturnType<typeof makePolicy>
 
 export function readAllowPrivateLanEnv(env: Readonly<Record<string, string | undefined>> = process.env) {
-  const value = env.OPENCODE_BROWSER_ALLOW_PRIVATE_LAN?.trim().toLowerCase()
+  const value = env.CANARYCODE_BROWSER_ALLOW_PRIVATE_LAN?.trim().toLowerCase()
   return value === "1" || value === "true" || value === "yes"
 }
 

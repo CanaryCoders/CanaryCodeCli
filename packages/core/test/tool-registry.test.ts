@@ -1,18 +1,18 @@
 import { describe, expect } from "bun:test"
-import { Agent } from "@opencode/core/agent"
-import { Permission } from "@opencode/core/permission"
-import { Flag } from "@opencode/core/flag"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Image } from "@opencode/core/image"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { State } from "@opencode/core/state"
-import { CodeModeJob } from "@opencode/core/codemode/job"
-import { CodeModeTool } from "@opencode/core/codemode/tool"
-import { Tool } from "@opencode/core/tool"
-import type { Info } from "@opencode/schema/tool"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Agent } from "@canarycode/core/agent"
+import { Permission } from "@canarycode/core/permission"
+import { Flag } from "@canarycode/core/flag"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { Image } from "@canarycode/core/image"
+import { PluginHooks } from "@canarycode/core/plugin/hooks"
+import { Session } from "@canarycode/core/session"
+import { SessionMessage } from "@canarycode/core/session/message"
+import { State } from "@canarycode/core/state"
+import { CodeModeJob } from "@canarycode/core/codemode/job"
+import { CodeModeTool } from "@canarycode/core/codemode/tool"
+import { Tool } from "@canarycode/core/tool"
+import type { Info } from "@canarycode/schema/tool"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
 import { codeModeListings, executeTool, toolDefinitions, toolNodeReplacements } from "./lib/tool"
 import { Deferred, Effect, Exit, Fiber, Layer, Logger, Schema, SchemaGetter, SchemaIssue, Scope } from "effect"
 import { z } from "zod"
@@ -1063,18 +1063,18 @@ describe("Tool", () => {
   it.effect("denies a nested-namespace tool by its flattened name in Code Mode and as a direct tool", () =>
     Effect.gen(function* () {
       const service = yield* Tool.Service
-      yield* transform(service, { move: make(), rename: make() }, { namespace: "opencode.session" })
-      const deny = Permission.Policy.fromRules([{ action: "opencode_session_move", resource: "*", effect: "deny" }])
+      yield* transform(service, { move: make(), rename: make() }, { namespace: "canarycode.session" })
+      const deny = Permission.Policy.fromRules([{ action: "canarycode_session_move", resource: "*", effect: "deny" }])
 
       const codeMode = yield* service.snapshot(deny)
       const paths = codeModeListings(codeMode.codeModeCatalog!).map((entry) => entry.path)
-      expect(paths).toContain("opencode.session.rename")
-      expect(paths).not.toContain("opencode.session.move")
+      expect(paths).toContain("canarycode.session.rename")
+      expect(paths).not.toContain("canarycode.session.move")
 
       const direct = yield* service.snapshot(
         Permission.Policy.override(deny, [{ action: "execute", resource: "*", effect: "deny" }]),
       )
-      expect(direct.definitions.map((tool) => tool.name)).toEqual(["opencode_session_rename"])
+      expect(direct.definitions.map((tool) => tool.name)).toEqual(["canarycode_session_rename"])
     }),
   )
 

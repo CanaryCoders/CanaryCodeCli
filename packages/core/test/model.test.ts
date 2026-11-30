@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
+import { Model } from "@canarycode/core/model"
+import { Provider } from "@canarycode/core/provider"
 
 describe("Model.parse", () => {
   test.each([

@@ -1,4 +1,4 @@
-import { Machine } from "@opencode/schema/machine"
+import { Machine } from "@canarycode/schema/machine"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"
 import { ConflictError, ForbiddenError, InvalidRequestError, MachineNotFoundError } from "../errors.js"

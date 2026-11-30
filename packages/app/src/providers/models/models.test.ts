@@ -30,12 +30,12 @@ test("a tie in release date keeps the first model listed", () => {
 })
 
 test("groups free models apart from their paid twin", () => {
-  const free = { ...model("opencode", "x-free", "2026-01-01", "x"), cost: { input: 0 } }
-  const paid = { ...model("opencode", "x", "2026-01-01", "x"), cost: { input: 1 } }
+  const free = { ...model("canarycode", "x-free", "2026-01-01", "x"), cost: { input: 0 } }
+  const paid = { ...model("canarycode", "x", "2026-01-01", "x"), cost: { input: 1 } }
 
   expect(latestModels([free, paid])).toEqual([
-    { providerID: "opencode", modelID: "x-free" },
-    { providerID: "opencode", modelID: "x" },
+    { providerID: "canarycode", modelID: "x-free" },
+    { providerID: "canarycode", modelID: "x" },
   ])
 })
 

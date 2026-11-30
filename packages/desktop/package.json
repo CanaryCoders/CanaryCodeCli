@@ -1,13 +1,12 @@
 {
-  "name": "@opencode/desktop",
+  "name": "@canarycode/desktop",
   "private": true,
   "version": "2.4.3",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://opencode.ai",
+  "homepage": "https://canarycoders.es",
   "author": {
-    "name": "OpenCode",
-    "email": "hello@opencode.ai"
+    "name": "CanaryCode"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",
@@ -33,12 +32,12 @@
     "@effect/platform-node": "catalog:",
     "@hona/strobe": "catalog:",
     "@lydell/node-pty": "catalog:",
-    "@opencode/app": "workspace:*",
-    "@opencode/gui-plugins": "workspace:*",
-    "@opencode/plugin": "workspace:*",
-    "@opencode/client": "workspace:*",
-    "@opencode/schema": "workspace:*",
-    "@opencode/ui": "workspace:*",
+    "@canarycode/app": "workspace:*",
+    "@canarycode/gui-plugins": "workspace:*",
+    "@canarycode/plugin": "workspace:*",
+    "@canarycode/client": "workspace:*",
+    "@canarycode/schema": "workspace:*",
+    "@canarycode/ui": "workspace:*",
     "@sentry/solid": "catalog:",
     "@solidjs/router": "catalog:",
     "@types/bun": "catalog:",

@@ -7,7 +7,7 @@ import { useUsageFormat } from "./format"
 import { modelUsage, servedByConsole, type LimitedModel } from "./limits"
 
 /**
- * The member's Console usage limits for this location: undefined until loaded, null when signed out. Only OpenCode
+ * The member's Console usage limits for this location: undefined until loaded, null when signed out. Only CanaryCode
  * Console limits models, so only a model it serves loads them. Spend moves with every request, so loaded limits reload
  * as the session's turns end.
  */

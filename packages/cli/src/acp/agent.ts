@@ -9,7 +9,7 @@ import {
   type JsonRpcId,
   type Stream,
 } from "@agentclientprotocol/sdk"
-import type { OpenCodeClient } from "@opencode/client/effect"
+import type { OpenCodeClient } from "@canarycode/client/effect"
 import { Cause, Deferred, Effect, Ref, Result, Schema, type Scope } from "effect"
 import { ACPCapabilities } from "./capabilities"
 import { ACPCatalog } from "./catalog"
@@ -55,7 +55,7 @@ export const connect = Effect.fnUntraced(function* (client: OpenCodeClient, stre
       )
       return (ctx: HandlerContext<Params>) => run(handler(ctx))
     }
-  const app = agent({ name: "opencode" })
+  const app = agent({ name: "canarycode" })
   const request = <Method extends AgentRequestMethod>(
     method: Method,
     make: (name: string) => AgentRequestHandlersByMethod[Method],

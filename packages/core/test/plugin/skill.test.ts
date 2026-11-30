@@ -1,13 +1,13 @@
 import { describe, expect } from "bun:test"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Config } from "@opencode/core/config"
-import { Environment } from "@opencode/core/environment/index"
-import { Workspace } from "@opencode/core/workspace"
-import { Document, Info } from "@opencode/schema/config"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { Config } from "@canarycode/core/config"
+import { Environment } from "@canarycode/core/environment/index"
+import { Workspace } from "@canarycode/core/workspace"
+import { Document, Info } from "@canarycode/schema/config"
 import { Effect, Layer, Stream } from "effect"
-import { SkillPlugin } from "@opencode/core/plugin/skill"
-import { Skill } from "@opencode/core/skill"
-import { Flag } from "@opencode/core/flag"
+import { SkillPlugin } from "@canarycode/core/plugin/skill"
+import { Skill } from "@canarycode/core/skill"
+import { Flag } from "@canarycode/core/flag"
 import { testEffect } from "../lib/effect"
 import { host } from "./host"
 
@@ -49,10 +49,10 @@ describe("SkillPlugin.Plugin", () => {
 
       expect(skills).toContainEqual(
         expect.objectContaining({
-          id: "opencode",
-          name: "OpenCode",
-          path: "skill://opencode/SKILL.md",
-          description: expect.stringContaining("any question about OpenCode itself"),
+          id: "canarycode",
+          name: "CanaryCode",
+          path: "skill://canarycode/SKILL.md",
+          description: expect.stringContaining("any question about CanaryCode itself"),
         }),
       )
       expect(skills).toContainEqual(
@@ -60,10 +60,10 @@ describe("SkillPlugin.Plugin", () => {
           id: "report",
           name: "Report",
           path: "skill://report/SKILL.md",
-          description: expect.stringContaining("opencode issue"),
+          description: expect.stringContaining("canarycode issue"),
         }),
       )
-      expect(report?.content).toContain("- opencode version: 1.2.3")
+      expect(report?.content).toContain("- canarycode version: 1.2.3")
       expect(report?.content).toContain("- install/channel: beta")
     }),
   )
@@ -91,7 +91,7 @@ describe("SkillPlugin.Plugin", () => {
     ),
   )
 
-  it.effect("leaves opencode:// fetch out of the opencode skill in a confined workspace environment", () =>
+  it.effect("leaves canarycode:// fetch out of the canarycode skill in a confined workspace environment", () =>
     Effect.gen(function* () {
       const skill = yield* Skill.Service
       yield* SkillPlugin.Plugin.effect(
@@ -103,13 +103,13 @@ describe("SkillPlugin.Plugin", () => {
         Effect.provide(Flag.testLayer([], { app: { channel: "local" } })),
         Effect.provide(sandboxEnvironment),
       )
-      const opencode = (yield* skill.list()).find((item) => item.id === "opencode")
-      expect(opencode?.content).toBe(SkillPlugin.OpencodeContent)
-      expect(opencode?.content).not.toContain("opencode://")
+      const canarycode = (yield* skill.list()).find((item) => item.id === "canarycode")
+      expect(canarycode?.content).toBe(SkillPlugin.OpencodeContent)
+      expect(canarycode?.content).not.toContain("canarycode://")
     }),
   )
 
-  it.effect("advertises opencode:// fetch in the opencode skill on the server's own environment", () =>
+  it.effect("advertises canarycode:// fetch in the canarycode skill on the server's own environment", () =>
     Effect.gen(function* () {
       const skill = yield* Skill.Service
       yield* SkillPlugin.Plugin.effect(
@@ -121,8 +121,8 @@ describe("SkillPlugin.Plugin", () => {
         Effect.provide(Flag.testLayer([], { app: { channel: "local" } })),
         Effect.provide(localEnvironment),
       )
-      const opencode = (yield* skill.list()).find((item) => item.id === "opencode")
-      expect(opencode?.content).toContain("opencode://")
+      const canarycode = (yield* skill.list()).find((item) => item.id === "canarycode")
+      expect(canarycode?.content).toContain("canarycode://")
     }),
   )
 })

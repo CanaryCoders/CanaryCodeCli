@@ -2,7 +2,7 @@ export * as SpaceRows from "./space.js"
 
 import { and, asc, count, eq, isNotNull, isNull, lte, max, sql, type SQL } from "drizzle-orm"
 import { Effect } from "effect"
-import type { Space } from "@opencode/schema/space"
+import type { Space } from "@canarycode/schema/space"
 import type { Database } from "./database/database.js"
 import { SpaceTable } from "./space/sql.js"
 

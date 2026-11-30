@@ -1,7 +1,7 @@
 export * as CodeModeTool from "./tool.js"
 
-import { ToolFailure, type ToolDefinition } from "@opencode/ai/effect"
-import { CodeMode, Namespace, Tool } from "@opencode/codemode"
+import { ToolFailure, type ToolDefinition } from "@canarycode/ai/effect"
+import { CodeMode, Namespace, Tool } from "@canarycode/codemode"
 import type {
   Content,
   Context as ToolContext,
@@ -10,10 +10,10 @@ import type {
   Metadata,
   Namespace as ToolNamespace,
   Result,
-} from "@opencode/schema/tool"
-import { Identifier } from "@opencode/schema/identifier"
-import { TextBoundary } from "@opencode/util/text-boundary"
-import { CallID } from "@opencode/schema/tool"
+} from "@canarycode/schema/tool"
+import { Identifier } from "@canarycode/schema/identifier"
+import { TextBoundary } from "@canarycode/util/text-boundary"
+import { CallID } from "@canarycode/schema/tool"
 import { Clock, Context, Effect, Option, Ref, Schema, Scope, Semaphore } from "effect"
 import { toSessionError } from "../session/to-session-error.js"
 import { definition, normalizedName } from "../tool/runtime.js"
@@ -78,10 +78,10 @@ class Run extends Context.Service<
     readonly executeTool: (name: string, tool: Info, input: unknown) => Effect.Effect<unknown, unknown>
     readonly hooks: CodeMode.Hooks
   }
->()("@opencode/CodeModeTool/Run") {}
+>()("@canarycode/CodeModeTool/Run") {}
 
 /** The `execute` call a script's tool calls run under. */
-export const Parent = Context.Reference<CallID | undefined>("@opencode/CodeModeTool/Parent", {
+export const Parent = Context.Reference<CallID | undefined>("@canarycode/CodeModeTool/Parent", {
   defaultValue: () => undefined,
 })
 
@@ -96,7 +96,7 @@ export const services: Effect.Effect<Context.Context<Services>, never, Services>
   return Option.isSome(environment) ? Context.add(picked, Environment.Service, environment.value) : picked
 })
 
-/** What `opencode://` fetch acts through: this process's OpenCode API and the session's Location. */
+/** What `canarycode://` fetch acts through: this process's CanaryCode API and the session's Location. */
 export type Api = CodeModeApi.Service | Location.Service
 
 export type Inventory = {
@@ -176,7 +176,7 @@ export const create = (
   permission: Permission.Interface,
   /** With `full_codemode`, the session's services, which turn on the experimental `path` and `Bun` globals. */
   services?: Context.Context<Services>,
-  /** What `opencode://` fetch sends requests through. Without it, `opencode://` fails as unavailable. */
+  /** What `canarycode://` fetch sends requests through. Without it, `canarycode://` fails as unavailable. */
   api?: Context.Context<Api>,
   /** With `codemode_agents`, what runs agent() and llm(). Without it, programs don't get them. */
   agents?: Context.Context<Agents>,
@@ -540,7 +540,7 @@ function flattenTools(node: ToolNode, path: ReadonlyArray<string>, tools: Tools)
   for (const [name, child] of node.children) flattenTools(child, [...path, name], tools)
 }
 
-/** An inventory tool and its registry ID, by registry ID or by the path a program calls it at (`opencode.session.search`). */
+/** An inventory tool and its registry ID, by registry ID or by the path a program calls it at (`canarycode.session.search`). */
 export const find = (inventory: Inventory, name: string) => {
   const registration = inventory.tools.get(name)
   if (registration) return { id: name, registration }

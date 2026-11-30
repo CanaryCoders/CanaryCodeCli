@@ -1,8 +1,8 @@
-import { Generate } from "@opencode/core/generate"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { AbsolutePath } from "@opencode/core/schema"
+import { Generate } from "@canarycode/core/generate"
+import { VideoGeneration } from "@canarycode/core/video-generation"
+import { Location } from "@canarycode/core/location"
+import { LocationServiceMap } from "@canarycode/core/location-services"
+import { AbsolutePath } from "@canarycode/core/schema"
 import {
   VideoNotFoundError,
   InvalidRequestError,
@@ -10,10 +10,10 @@ import {
   ProviderRequestError,
   ServiceUnavailableError,
   UnsupportedModelError,
-} from "@opencode/protocol/errors"
-import type { DecisionRequest, VideoID, ImageRequest, VideoRequest } from "@opencode/schema/generate"
-import { Global } from "@opencode/util/global"
-import { Model } from "@opencode/schema/model"
+} from "@canarycode/protocol/errors"
+import type { DecisionRequest, VideoID, ImageRequest, VideoRequest } from "@canarycode/schema/generate"
+import { Global } from "@canarycode/util/global"
+import { Model } from "@canarycode/schema/model"
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/http-api"
 import { Api } from "../api"

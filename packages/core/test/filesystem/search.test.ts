@@ -5,16 +5,16 @@ import os from "os"
 import path from "path"
 import { Context, Deferred, Effect, Exit, Fiber, Layer, Scope } from "effect"
 import { TestClock } from "effect/testing"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { EnvironmentUnavailable } from "@opencode/core/environment/unavailable"
-import { FileSystem } from "@opencode/core/filesystem"
-import { Protected } from "@opencode/core/filesystem/protected"
-import { FileSystemSearch } from "@opencode/core/filesystem/search"
-import { Location } from "@opencode/core/location"
-import { Ripgrep } from "@opencode/core/ripgrep"
-import { AbsolutePath, RelativePath } from "@opencode/core/schema"
-import { Workspace } from "@opencode/core/workspace"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { Environment } from "@canarycode/core/environment/index"
+import { EnvironmentUnavailable } from "@canarycode/core/environment/unavailable"
+import { FileSystem } from "@canarycode/core/filesystem"
+import { Protected } from "@canarycode/core/filesystem/protected"
+import { FileSystemSearch } from "@canarycode/core/filesystem/search"
+import { Location } from "@canarycode/core/location"
+import { Ripgrep } from "@canarycode/core/ripgrep"
+import { AbsolutePath, RelativePath } from "@canarycode/core/schema"
+import { Workspace } from "@canarycode/core/workspace"
 import { location } from "../fixture/location"
 import { tmpdir } from "../fixture/tmpdir"
 import { it } from "../lib/effect"
@@ -61,7 +61,7 @@ const fakeFff = () => {
     Layer.provide(
       Layer.succeed(
         Location.Service,
-        Location.Service.of(location({ directory: AbsolutePath.make(path.join(os.tmpdir(), "opencode-fff-fake")) })),
+        Location.Service.of(location({ directory: AbsolutePath.make(path.join(os.tmpdir(), "canarycode-fff-fake")) })),
       ),
     ),
   )
@@ -148,7 +148,7 @@ describe("FileSystemSearch", () => {
 
   it.live("honors wildcard directory rules from .gitignore", () =>
     Effect.gen(function* () {
-      const directory = (yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-fff-ignore-")))).path
+      const directory = (yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("canarycode-fff-ignore-")))).path
       yield* Effect.promise(() => mkdir(path.join(directory, "rust/target/debug/deps"), { recursive: true }))
       yield* Effect.promise(() => Bun.write(path.join(directory, ".gitignore"), "**/target/\n"))
       yield* Effect.promise(() => Bun.write(path.join(directory, "rust/target/debug/deps/ignored.rs"), "ignored"))
@@ -177,7 +177,7 @@ describe("FileSystemSearch", () => {
 
   it.live("real fff finds files on first search", () =>
     Effect.gen(function* () {
-      const directory = (yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-fff-lazy-")))).path
+      const directory = (yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("canarycode-fff-lazy-")))).path
       yield* Effect.promise(() => Bun.write(path.join(directory, "src/existing-alpha.ts"), "alpha"))
       expect(Bun.spawnSync(["git", "init", "-q"], { cwd: directory }).exitCode).toBe(0)
 
@@ -204,7 +204,7 @@ describe("FileSystemSearch", () => {
 
   it.live("selects the ripgrep layer for workspace-backed locations even when vcs would pick fff", () =>
     Effect.gen(function* () {
-      const directory = (yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-search-workspace-"))))
+      const directory = (yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("canarycode-search-workspace-"))))
         .path
       // A local file that only an fff index of the server directory could surface.
       // The fff-vs-ripgrep discrimination only bites where Fff.available() is
@@ -314,7 +314,7 @@ describe("FileSystemSearch", () => {
           Layer.succeed(
             Location.Service,
             Location.Service.of(
-              location({ directory: AbsolutePath.make(path.join(os.tmpdir(), "opencode-search-atomic")) }),
+              location({ directory: AbsolutePath.make(path.join(os.tmpdir(), "canarycode-search-atomic")) }),
             ),
           ),
         ),
@@ -383,7 +383,7 @@ describe("FileSystemSearch", () => {
           Layer.succeed(
             Location.Service,
             Location.Service.of(
-              location({ directory: AbsolutePath.make(path.join(os.tmpdir(), "opencode-search-cache")) }),
+              location({ directory: AbsolutePath.make(path.join(os.tmpdir(), "canarycode-search-cache")) }),
             ),
           ),
         ),

@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/codemode",
+  "name": "@canarycode/codemode",
   "version": "2.4.3",
   "description": "Effect-native confined code execution over schema-described tools",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "https://github.com/kyandesutter/CanaryCodeCli.git",
     "directory": "packages/codemode"
   },
   "publishConfig": {

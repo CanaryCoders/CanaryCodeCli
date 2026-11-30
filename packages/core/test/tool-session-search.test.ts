@@ -1,23 +1,23 @@
 import { describe, expect } from "bun:test"
 import { DateTime, Effect, Layer, Schema } from "effect"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { Location } from "@opencode/core/location"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionSearch } from "@opencode/core/session/search"
-import { SessionSearchIndex } from "@opencode/core/session/search-index"
-import { SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { Tool } from "@opencode/core/tool"
-import { SessionSearchTools } from "@opencode/core/tool/plugin/session-search"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
+import { Bus } from "@canarycode/core/bus"
+import { Config } from "@canarycode/core/config"
+import { Database } from "@canarycode/core/database/database"
+import { Location } from "@canarycode/core/location"
+import { Plugin } from "@canarycode/core/plugin"
+import { PluginHost } from "@canarycode/core/plugin/host"
+import { Project } from "@canarycode/core/project"
+import { ProjectTable } from "@canarycode/core/project/sql"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Session } from "@canarycode/core/session"
+import { SessionMessage } from "@canarycode/core/session/message"
+import { SessionSearch } from "@canarycode/core/session/search"
+import { SessionSearchIndex } from "@canarycode/core/session/search-index"
+import { SessionMessageTable, SessionTable } from "@canarycode/core/session/sql"
+import { Tool } from "@canarycode/core/tool"
+import { SessionSearchTools } from "@canarycode/core/tool/plugin/session-search"
+import { Document, Event, Info } from "@canarycode/schema/config"
+import { ConfigExperimental } from "@canarycode/schema/config/experimental"
 import { testEffect } from "./lib/effect"
 import { drain } from "./lib/clock"
 import { codeModeListings, executeTool, toolIdentity } from "./lib/tool"
@@ -61,25 +61,25 @@ describe("SessionSearchTools", () => {
       yield* config.setEntries(documents(false))
       yield* SessionSearchTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
 
-      expect(yield* paths(tools)).not.toContain("opencode.session.search")
-      expect(yield* paths(tools)).not.toContain("opencode.session.read")
+      expect(yield* paths(tools)).not.toContain("canarycode.session.search")
+      expect(yield* paths(tools)).not.toContain("canarycode.session.read")
 
       yield* config.setEntries(documents(true))
       yield* bus.publish(Event.Updated, {})
       const deadline = Date.now() + 5_000
-      while (!(yield* paths(tools)).includes("opencode.session.search") && Date.now() < deadline) {
+      while (!(yield* paths(tools)).includes("canarycode.session.search") && Date.now() < deadline) {
         yield* Effect.sleep("5 millis")
       }
 
-      expect(yield* paths(tools)).toContain("opencode.session.search")
-      expect(yield* paths(tools)).toContain("opencode.session.read")
+      expect(yield* paths(tools)).toContain("canarycode.session.search")
+      expect(yield* paths(tools)).toContain("canarycode.session.read")
 
       const listed = yield* tools.list()
       const searchTool = listed.find((def) => def.name === "search")
       const readTool = listed.find((def) => def.name === "read")
-      expect(searchTool?.options?.namespace).toBe("opencode.session")
+      expect(searchTool?.options?.namespace).toBe("canarycode.session")
       expect(searchTool?.options?.codemode).toBe(true)
-      expect(readTool?.options?.namespace).toBe("opencode.session")
+      expect(readTool?.options?.namespace).toBe("canarycode.session")
       expect(readTool?.options?.codemode).toBe(true)
     }),
   )
@@ -160,17 +160,17 @@ describe("SessionSearchTools", () => {
       yield* SessionSearchTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
 
       // Defaults to the caller's project; scope: "all" widens it.
-      const searched = yield* runCode(tools, `return await tools.opencode.session.search({ query: "walrus" })`)
+      const searched = yield* runCode(tools, `return await tools.canarycode.session.search({ query: "walrus" })`)
       expect(searched.status).toBe("completed")
       const scoped = JSON.parse(searched.content?.[0]?.type === "text" ? searched.content[0].text : "")
       expect(scoped.results.map((r: { sessionID: string }) => r.sessionID)).toEqual([targetSession])
-      const everywhere = yield* runCode(tools, `return await tools.opencode.session.search({ query: "walrus", scope: "all" })`)
+      const everywhere = yield* runCode(tools, `return await tools.canarycode.session.search({ query: "walrus", scope: "all" })`)
       const all = JSON.parse(everywhere.content?.[0]?.type === "text" ? everywhere.content[0].text : "")
       expect(all.results.map((r: { sessionID: string }) => r.sessionID).toSorted()).toEqual(["ses_elsewhere", targetSession].toSorted())
 
       const read = yield* runCode(
         tools,
-        `return await tools.opencode.session.read({ sessionID: ${JSON.stringify(targetSession)}, messageID: ${JSON.stringify(targetMessage)} })`,
+        `return await tools.canarycode.session.read({ sessionID: ${JSON.stringify(targetSession)}, messageID: ${JSON.stringify(targetMessage)} })`,
       )
       expect(read.status).toBe("completed")
       expect(JSON.parse(read.content?.[0]?.type === "text" ? read.content[0].text : "")).toMatchObject({

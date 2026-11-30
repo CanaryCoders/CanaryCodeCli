@@ -1,5 +1,5 @@
-import { OpenCode } from "@opencode/client"
-import { Service } from "@opencode/client/effect/service"
+import { CanaryCode } from "@canarycode/client"
+import { Service } from "@canarycode/client/effect/service"
 import { Effect } from "effect"
 import { EOL } from "node:os"
 import { Commands } from "../commands"
@@ -11,7 +11,7 @@ export default Runtime.handler(
   Commands.commands.models,
   Effect.fn("cli.models")(function* () {
     const server = yield* ServerConnection.resolve()
-    const client = OpenCode.make({
+    const client = CanaryCode.make({
       baseUrl: server.endpoint.url,
       headers: Service.headers(server.endpoint),
     })

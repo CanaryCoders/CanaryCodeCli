@@ -2,16 +2,16 @@ import fs from "fs/promises"
 import path from "path"
 import { describe, expect } from "bun:test"
 import { Deferred, Effect, Fiber } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Bus } from "@opencode/core/bus"
-import { Database } from "@opencode/core/database/database"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { Plugin } from "@opencode/core/plugin"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Info } from "@opencode/schema/config"
-import { Global } from "@opencode/util/global"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { Bus } from "@canarycode/core/bus"
+import { Database } from "@canarycode/core/database/database"
+import { LocationServiceMap } from "@canarycode/core/location-services"
+import { Plugin } from "@canarycode/core/plugin"
+import { SdkPlugins } from "@canarycode/core/plugin/sdk"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Info } from "@canarycode/schema/config"
+import { Global } from "@canarycode/util/global"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
 import { FileAccess } from "../src/file-access"
 import { Formatter } from "../src/formatter"
 import { Location } from "../src/location"
@@ -38,7 +38,7 @@ function withFormatter<A, E, R>(
 ) {
   return withTemp((directory) =>
     Effect.promise(() =>
-      fs.writeFile(path.join(directory, "opencode.json"), JSON.stringify({ formatter: configured })),
+      fs.writeFile(path.join(directory, "canarycode.json"), JSON.stringify({ formatter: configured })),
     ).pipe(
       Effect.andThen(
         Effect.gen(function* () {
@@ -71,7 +71,7 @@ function append(expression: string) {
 const markdown = { command: append("'md'"), extensions: [".md"] }
 const project = { command: append("'project'"), extensions: [".project"] }
 
-// Writes formatter config layers from lowest to highest priority: global, project, then project .opencode.
+// Writes formatter config layers from lowest to highest priority: global, project, then project .canarycode.
 function withLayers<A, E, R>(
   layers: ConfigInput["formatter"][],
   body: (formatter: Formatter.Interface, directory: string) => Effect.Effect<A, E, R>,
@@ -80,11 +80,11 @@ function withLayers<A, E, R>(
     Effect.gen(function* () {
       const global = yield* Global.Service
       yield* Effect.promise(async () => {
-        await fs.mkdir(path.join(directory, ".opencode"))
+        await fs.mkdir(path.join(directory, ".canarycode"))
         const files = [
-          path.join(global.config, "opencode.jsonc"),
-          path.join(directory, "opencode.json"),
-          path.join(directory, ".opencode", "opencode.jsonc"),
+          path.join(global.config, "canarycode.jsonc"),
+          path.join(directory, "canarycode.json"),
+          path.join(directory, ".canarycode", "canarycode.jsonc"),
         ]
         await Promise.all(layers.map((formatter, index) => fs.writeFile(files[index], JSON.stringify({ formatter }))))
       })

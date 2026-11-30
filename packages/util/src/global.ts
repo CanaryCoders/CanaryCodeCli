@@ -8,21 +8,34 @@ import { Context, Effect, Layer } from "effect"
 import { roots } from "#global-roots"
 import { Flock } from "./flock.js"
 import { makeGlobalNode } from "./effect/app-node.js"
+import { Environment } from "./environment.js"
 
-const app = "opencode"
+const app = "canarycode"
 const { data, cache, config, state, tmp } = roots(app)
+const legacy = roots("opencode")
+// Keep existing installations usable during the rebrand. Explicit CanaryCode
+// directories win; legacy paths are fallbacks rather than moves.
+const dataRoot =
+  fs.existsSync(data) || !process.env.OPENCODE_TEST_HOME
+    ? data
+    : !process.env.XDG_DATA_HOME && fs.existsSync(path.join(os.homedir(), ".opencode", "data"))
+      ? path.join(os.homedir(), ".opencode", "data")
+      : legacy.data
+const configRoot = fs.existsSync(config) || !process.env.OPENCODE_TEST_HOME ? config : legacy.config
+const cacheRoot = fs.existsSync(cache) || !process.env.OPENCODE_TEST_HOME ? cache : legacy.cache
+const stateRoot = fs.existsSync(state) || !process.env.OPENCODE_TEST_HOME ? state : legacy.state
 
 const paths = {
   get home() {
-    return process.env.OPENCODE_TEST_HOME ?? os.homedir()
+    return Environment.aliasLegacy("CANARYCODE_TEST_HOME") ?? os.homedir()
   },
-  data,
-  bin: path.join(cache, "bin"),
-  log: path.join(data, "log"),
-  repos: path.join(data, "repos"),
-  cache,
-  config,
-  state,
+  data: dataRoot,
+  bin: path.join(cacheRoot, "bin"),
+  log: path.join(dataRoot, "log"),
+  repos: path.join(dataRoot, "repos"),
+  cache: cacheRoot,
+  config: configRoot,
+  state: stateRoot,
   tmp,
 }
 
@@ -30,7 +43,7 @@ export const Path = paths
 
 Flock.setGlobal({ state })
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Global") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Global") {}
 
 export interface Interface {
   readonly home: string
@@ -49,13 +62,13 @@ export function make(input: Partial<Interface> = {}): Interface {
   return {
     home: Path.home,
     data: Path.data,
-    cache: Path.cache,
-    config: Path.config,
-    state: Path.state,
-    tmp: input.tmp ?? Path.tmp,
     bin: Path.bin,
     log: Path.log,
     repos: Path.repos,
+    cache: Path.cache,
+    config: Environment.aliasLegacy("CANARYCODE_CONFIG_DIR") ?? Path.config,
+    state: Path.state,
+    tmp: input.tmp ?? Path.tmp,
     ...input,
   }
 }
@@ -76,7 +89,7 @@ const acquire = (input: Partial<Interface>) =>
 
 const layer = Layer.effect(
   Service,
-  Effect.suspend(() => acquire({ config: process.env.OPENCODE_CONFIG_DIR ?? Path.config })),
+  Effect.suspend(() => acquire({})),
 )
 
 export const node = makeGlobalNode({ service: Service, layer: layer, deps: [] })

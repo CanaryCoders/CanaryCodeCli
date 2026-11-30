@@ -1,5 +1,5 @@
-import type { Plugin } from "@opencode/plugin/tui"
-import { Goal } from "@opencode/schema/goal"
+import type { Plugin } from "@canarycode/plugin/tui"
+import { Goal } from "@canarycode/schema/goal"
 import type { ScrollBoxRenderable } from "@opentui/core"
 import { useTerminalDimensions } from "@opentui/solid"
 import { createEffect, createMemo, createSignal, on, onCleanup, Show, type Accessor } from "solid-js"

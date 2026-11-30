@@ -1,12 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/simulation",
+  "name": "@canarycode/simulation",
   "version": "2.4.3",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "https://github.com/kyandesutter/CanaryCodeCli.git",
     "directory": "packages/simulation"
   },
   "publishConfig": {
@@ -31,11 +31,11 @@
     "typecheck:tsc": "tsc -b"
   },
   "dependencies": {
-    "@opencode/core": "workspace:*",
-    "@opencode/ai": "workspace:*",
-    "@opencode/plugin": "workspace:*",
-    "@opencode/protocol": "workspace:*",
-    "@opencode/util": "workspace:*",
+    "@canarycode/core": "workspace:*",
+    "@canarycode/ai": "workspace:*",
+    "@canarycode/plugin": "workspace:*",
+    "@canarycode/protocol": "workspace:*",
+    "@canarycode/util": "workspace:*",
     "@opentui/core": "catalog:",
     "effect": "catalog:",
     "ws": "8.21.0"

@@ -16,7 +16,7 @@ const NORMAL_CLOSE = 1000
 /** Custom WHATWG-valid close code (3000–4999) so standard WebSocket implementations (Node, Bun, workerd) accept it. */
 const POLICY_CLOSE = 4008
 
-/** Encodes a single UTF-8 JSON payload with a 4-byte big-endian uint32 length prefix for `opencode-worker stdio`. */
+/** Encodes a single UTF-8 JSON payload with a 4-byte big-endian uint32 length prefix for `canarycode-worker stdio`. */
 export const encodeStdioFrame = (payload: Uint8Array): Result.Result<Uint8Array, Link.Refused> => {
   if (payload.byteLength === 0 || payload.byteLength > Frames.MAX_MESSAGE) return Result.fail(new Link.Refused())
   const frame = new Uint8Array(HEADER_BYTES + payload.byteLength)
@@ -26,7 +26,7 @@ export const encodeStdioFrame = (payload: Uint8Array): Result.Result<Uint8Array,
 }
 
 /**
- * O(N) incremental parser for 4-byte big-endian uint32 length-prefixed `opencode-worker stdio` frames.
+ * O(N) incremental parser for 4-byte big-endian uint32 length-prefixed `canarycode-worker stdio` frames.
  * Reads each 4-byte header into a fixed buffer, allocates each payload once, and slices chunks via `subarray`.
  */
 export const createStdioFrameDecoder = () => {
@@ -200,7 +200,7 @@ export const fromWebSocket = Effect.fn("WorkerClient.fromWebSocket")(function* (
 })
 
 /**
- * Pull mode: attaches to a listening `opencode-worker serve` (or a relay-bridged worker) over any binary
+ * Pull mode: attaches to a listening `canarycode-worker serve` (or a relay-bridged worker) over any binary
  * `Link.Carrier`, authenticates via Noise XX against `peerKey`, and returns a scoped `Environment.Driver`.
  */
 export const dial = Effect.fn("WorkerClient.dial")(function* (
@@ -220,7 +220,7 @@ export interface StdioPipe {
 
 /**
  * Pipe mode: speaks 4-byte big-endian length-prefixed `wire.ts` JSON frames over an already-authenticated
- * duplex byte stream (such as `ssh host opencode-worker stdio` or container `exec`) and returns a scoped `Environment.Driver`.
+ * duplex byte stream (such as `ssh host canarycode-worker stdio` or container `exec`) and returns a scoped `Environment.Driver`.
  */
 export const stdio = Effect.fn("WorkerClient.stdio")(function* (
   id: Environment.ID | Workspace.ID,

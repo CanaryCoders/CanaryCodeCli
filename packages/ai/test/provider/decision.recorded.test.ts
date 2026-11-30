@@ -8,7 +8,7 @@ import {
   DigitalOcean,
   Google,
   OpenAI,
-  OpenCode,
+  CanaryCode,
   OpenRouter,
   TypeSafeAI,
 } from "../../src/providers.js"
@@ -48,11 +48,11 @@ const typesafe = recordedTests({
   metadata: { model: "jev-latest" },
 })
 
-const opencode = recordedTests({
-  prefix: "opencode-decision",
-  provider: "opencode",
+const canarycode = recordedTests({
+  prefix: "canarycode-decision",
+  provider: "canarycode",
   protocol: "system-one",
-  requires: ["OPENCODE_API_KEY"],
+  requires: ["CANARYCODE_API_KEY"],
   metadata: { model: "jev-1.13-free" },
 })
 
@@ -123,8 +123,8 @@ describe("Decision recorded", () => {
     assertDecision(TypeSafeAI.configure({ apiKey: process.env.TYPESAFE_API_KEY ?? "fixture" }).decision("jev-latest")),
   )
 
-  opencode.effect("decides choice score and predicate questions", () =>
-    assertDecision(OpenCode.configure({ apiKey: process.env.OPENCODE_API_KEY ?? "fixture" }).decision("jev-1.13-free")),
+  canarycode.effect("decides choice score and predicate questions", () =>
+    assertDecision(CanaryCode.configure({ apiKey: process.env.CANARYCODE_API_KEY ?? "fixture" }).decision("jev-1.13-free")),
   )
 
   openrouter.effect("decides choice score and predicate questions", () =>

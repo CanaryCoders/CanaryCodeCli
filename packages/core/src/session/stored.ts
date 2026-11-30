@@ -1,10 +1,10 @@
 export * as SessionStored from "./stored.js"
 
 import { Schema } from "effect"
-import { FileAttachment, MediaRef } from "@opencode/schema/prompt"
-import { optional } from "@opencode/schema/schema"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { Tool } from "@opencode/schema/tool"
+import { FileAttachment, MediaRef } from "@canarycode/schema/prompt"
+import { optional } from "@canarycode/schema/schema"
+import { SessionInbox } from "@canarycode/schema/session-inbox"
+import { Tool } from "@canarycode/schema/tool"
 import { SessionMessage } from "./message.js"
 
 /**

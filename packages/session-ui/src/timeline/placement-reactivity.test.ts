@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionMessageInfo } from "@opencode/client/promise"
+import type { SessionMessageInfo } from "@canarycode/client/promise"
 import { createRoot, createSignal } from "solid-js"
 import { isServer } from "solid-js/web"
 import { storyTool } from "../storybook/current-session-scenarios"

@@ -1,9 +1,9 @@
-# OpenCode HTTP API
+# CanaryCode HTTP API
 
-Call any endpoint below from Code Mode with `fetch("opencode:///api/...")`. Each group's file lists its parameters, bodies and responses.
+Call any endpoint below from Code Mode with `fetch("canarycode:///api/...")`. Each group's file lists its parameters, bodies and responses.
 
-- `current` in place of a session ID names the calling session, as in `opencode:///api/session/current`.
-- Requests use the session's directory unless the `location[directory]` query or `x-opencode-directory` header sets one.
+- `current` in place of a session ID names the calling session, as in `canarycode:///api/session/current`.
+- Requests use the session's directory unless the `location[directory]` query or `x-canarycode-directory` header sets one.
 - Failed requests return a non-2xx status with `{ _tag, message }`.
 
 ## api/agent.md

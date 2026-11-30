@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import type { SessionInfo } from "@opencode/client/promise"
+import type { SessionInfo } from "@canarycode/client/promise"
 import type { HomeSessionRecord } from "./records"
 import {
   HOME_SESSION_LOOKUP_TIMEOUT_MS,

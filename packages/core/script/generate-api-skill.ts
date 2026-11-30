@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 
-// Writes the `opencode` skill's API reference (`skill://opencode/api.md` and `api/<group>.md`) from the protocol's
+// Writes the `canarycode` skill's API reference (`skill://canarycode/api.md` and `api/<group>.md`) from the protocol's
 // OpenAPI document. Protocol's `bun run generate` runs it after writing openapi.json; `bun run generate:api-skill` from
-// packages/core runs it alone. test/opencode-api-skill.test.ts fails when the files are stale.
+// packages/core runs it alone. test/canarycode-api-skill.test.ts fails when the files are stale.
 
 import fs from "node:fs/promises"
 import path from "node:path"
@@ -102,12 +102,12 @@ const SHOWN = [
 ]
 
 const INDEX_HEADER = [
-  "# OpenCode HTTP API",
+  "# CanaryCode HTTP API",
   "",
-  'Call any endpoint below from Code Mode with `fetch("opencode:///api/...")`. Each group\'s file lists its parameters, bodies and responses.',
+  'Call any endpoint below from Code Mode with `fetch("canarycode:///api/...")`. Each group\'s file lists its parameters, bodies and responses.',
   "",
-  "- `current` in place of a session ID names the calling session, as in `opencode:///api/session/current`.",
-  "- Requests use the session's directory unless the `location[directory]` query or `x-opencode-directory` header sets one.",
+  "- `current` in place of a session ID names the calling session, as in `canarycode:///api/session/current`.",
+  "- Requests use the session's directory unless the `location[directory]` query or `x-canarycode-directory` header sets one.",
   "- Failed requests return a non-2xx status with `{ _tag, message }`.",
   "",
 ]
@@ -118,7 +118,7 @@ const COMPACT = 240
 // Groups larger than this split into a folder by their next literal path segment.
 const SPLIT_BYTES = 8192
 
-export const directory = path.join(import.meta.dir, "../src/plugin/skill/opencode")
+export const directory = path.join(import.meta.dir, "../src/plugin/skill/canarycode")
 
 export async function render(): Promise<Record<string, string>> {
   const document: Document = await Bun.file(path.join(import.meta.dir, "../../protocol/openapi.json")).json()

@@ -1,13 +1,13 @@
 export * as ConfigSessionSearchPlugin from "./session-search.js"
 
-import { define } from "@opencode/plugin/effect/plugin"
+import { define } from "@canarycode/plugin/effect/plugin"
 import { Effect, Stream } from "effect"
 import { Flag } from "../../flag.js"
 import { SessionSearchBuild } from "../../session/search-build.js"
 
 /** Starts the session search build once this location has the `sqlite_fts` flag on. Goes away with the flag. */
 export const Plugin = define({
-  id: "opencode.config.session-search",
+  id: "canarycode.config.session-search",
   effect: Effect.fn(function* () {
     const build = yield* SessionSearchBuild.Service
     const flags = yield* Flag.Service

@@ -1,3 +1,3 @@
-export { RegistrationError } from "@opencode/core/tool"
-export { Error } from "@opencode/schema/tool"
-export type { ToolContext as Context, Info } from "@opencode/plugin/promise/tool"
+export { RegistrationError } from "@canarycode/core/tool"
+export { Error } from "@canarycode/schema/tool"
+export type { ToolContext as Context, Info } from "@canarycode/plugin/promise/tool"

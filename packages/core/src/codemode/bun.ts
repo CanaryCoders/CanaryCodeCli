@@ -1,7 +1,7 @@
 export * as CodeModeBun from "./bun.js"
 
-import { Extension } from "@opencode/codemode"
-import { Glob } from "@opencode/util/glob"
+import { Extension } from "@canarycode/codemode"
+import { Glob } from "@canarycode/util/glob"
 import { isUtf8 } from "buffer"
 import { Context, Effect, Option } from "effect"
 import { constants } from "os"

@@ -2,19 +2,19 @@ import { expect } from "bun:test"
 import { randomBytes } from "node:crypto"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { Frames } from "@opencode/core/machine/frames"
-import { Identity } from "@opencode/core/machine/identity"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { Machines } from "@opencode/core/machine/machines"
-import { Noise } from "@opencode/core/machine/noise"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { Machine } from "@opencode/core/machine/index"
-import { FromWorker, ToWorker } from "@opencode/core/machine/wire"
+import { Database } from "@canarycode/core/database/database"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { Environment } from "@canarycode/core/environment/index"
+import { Frames } from "@canarycode/core/machine/frames"
+import { Identity } from "@canarycode/core/machine/identity"
+import { Join } from "@canarycode/core/machine/join"
+import { Link } from "@canarycode/core/machine/link"
+import { Machines } from "@canarycode/core/machine/machines"
+import { Noise } from "@canarycode/core/machine/noise"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { Global } from "@canarycode/util/global"
+import { Machine } from "@canarycode/core/machine/index"
+import { FromWorker, ToWorker } from "@canarycode/core/machine/wire"
 import { Cause, Effect, Exit, Fiber, Option, Queue, Result, Schema, type Scope, Stream } from "effect"
 import { TestClock } from "effect/testing"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -35,8 +35,8 @@ const everyByte = (message: Uint8Array) => Array.from({ length: message.length }
 const refused = (result: Result.Result<unknown, Link.Refused>) =>
   expect(Result.isFailure(result) && result.failure).toEqual(new Link.Refused())
 const newWorker = () => Identity.fromSeed(randomBytes(32))
-const HOME_LABEL = text("opencode-link-v1/home:")
-const MACHINE_LABEL = text("opencode-link-v1/machine:")
+const HOME_LABEL = text("canarycode-link-v1/home:")
+const MACHINE_LABEL = text("canarycode-link-v1/machine:")
 
 const layers = (directory: string) =>
   AppNodeBuilder.build(LayerNode.group([Database.node, Machines.node, Identity.node]), [
@@ -52,7 +52,7 @@ const layers = (directory: string) =>
         repos: directory,
       }),
     ),
-    Database.node.replace(Database.configured({ path: path.join(directory, "opencode.db") })),
+    Database.node.replace(Database.configured({ path: path.join(directory, "canarycode.db") })),
   ])
 
 /** A home of its own in a fresh directory, holding `seed` as its key when given and a key of its own otherwise. */
@@ -126,7 +126,7 @@ const connect = (options: Link.DialOptions, setup?: Setup) => run((carrier) => L
 const forged = (worker: Identity.Key, flag: number, secret: Uint8Array) => (carrier: Link.Carrier) =>
   Effect.gen(function* () {
     const local = Noise.generateKeyPair()
-    const noise = ok(Noise.handshake({ initiator: true, prologue: text("opencode-link-v1"), static: local }))
+    const noise = ok(Noise.handshake({ initiator: true, prologue: text("canarycode-link-v1"), static: local }))
     yield* carrier.send(ok(noise.write(new Uint8Array(0))))
     ok(noise.read(yield* carrier.receive))
     const signature = worker.sign(concat(MACHINE_LABEL, local.publicKey, noise.hash ?? new Uint8Array(0)))
@@ -466,7 +466,7 @@ it.effect("refuses a peer that sends message 1 and then nothing, after 10 second
         { startImmediately: true },
       )
       const noise = ok(
-        Noise.handshake({ initiator: true, prologue: text("opencode-link-v1"), static: Noise.generateKeyPair() }),
+        Noise.handshake({ initiator: true, prologue: text("canarycode-link-v1"), static: Noise.generateKeyPair() }),
       )
       yield* Queue.offer(toHome, ok(noise.write(new Uint8Array(0))))
       // Message 2 has been sent, so the home now waits on message 3.
@@ -496,7 +496,7 @@ it.effect("stays interrupted when its caller interrupts it, on either side", () 
   ),
 )
 
-it.effect("refuses an invalid welcome label in Link.dial, matching Rust opencode-worker", () =>
+it.effect("refuses an invalid welcome label in Link.dial, matching Rust canarycode-worker", () =>
   Effect.gen(function* () {
     const homeKey = Identity.fromSeed(new Uint8Array(randomBytes(32)))
     const workerKey = newWorker()
@@ -514,10 +514,10 @@ it.effect("refuses an invalid welcome label in Link.dial, matching Rust opencode
         { startImmediately: true },
       )
       const local = Noise.generateKeyPair()
-      const noise = ok(Noise.handshake({ initiator: false, prologue: text("opencode-link-v1"), static: local }))
+      const noise = ok(Noise.handshake({ initiator: false, prologue: text("canarycode-link-v1"), static: local }))
       ok(noise.read(yield* Queue.take(toHome)))
       const sig = homeKey.sign(
-        new Uint8Array([...text("opencode-link-v1/home:"), ...local.publicKey, ...(noise.hash ?? [])]),
+        new Uint8Array([...text("canarycode-link-v1/home:"), ...local.publicKey, ...(noise.hash ?? [])]),
       )
       yield* Queue.offer(toWorker, ok(noise.write(new Uint8Array([...homeKey.publicKey, ...sig]))))
       ok(noise.read(yield* Queue.take(toHome)))

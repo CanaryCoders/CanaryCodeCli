@@ -8,7 +8,7 @@ import { serveRoutes } from "./fixture/routes"
 
 it.live("lists configured skills and reads their files", () =>
   Effect.gen(function* () {
-    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-skill-endpoint-")))
+    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("canarycode-skill-endpoint-")))
     yield* Effect.promise(() => fs.mkdir(path.join(tmp.path, "skills", "demo"), { recursive: true }))
     yield* Effect.promise(() =>
       fs.writeFile(
@@ -17,7 +17,7 @@ it.live("lists configured skills and reads their files", () =>
       ),
     )
     yield* Effect.promise(() =>
-      fs.writeFile(path.join(tmp.path, "opencode.json"), JSON.stringify({ skills: [path.join(tmp.path, "skills")] })),
+      fs.writeFile(path.join(tmp.path, "canarycode.json"), JSON.stringify({ skills: [path.join(tmp.path, "skills")] })),
     )
     const server = yield* serveRoutes({
       database: { path: ":memory:" },
@@ -26,7 +26,7 @@ it.live("lists configured skills and reads their files", () =>
       models: { fetch: false },
     })
     yield* server.pluginsLoaded(tmp.path)
-    const url = new URL("/api/skill", "http://opencode.local")
+    const url = new URL("/api/skill", "http://canarycode.local")
     url.searchParams.set("location[directory]", tmp.path)
     const response = yield* Effect.promise(() => server.fetch(url))
 
@@ -36,7 +36,7 @@ it.live("lists configured skills and reads their files", () =>
     expect(body["data"].some((skill) => isRecord(skill) && skill["name"] === "demo")).toBeTrue()
 
     const file = (id: string, name: string) => {
-      const url = new URL(`/api/experimental/skill/${id}/file/${name}`, "http://opencode.local")
+      const url = new URL(`/api/experimental/skill/${id}/file/${name}`, "http://canarycode.local")
       url.searchParams.set("location[directory]", tmp.path)
       return Effect.promise(() => server.fetch(url))
     }

@@ -18,22 +18,22 @@ import {
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { ExitCode, makeHandle, ProcessId } from "effect/process/ChildProcessSpawner"
 import { TestClock } from "effect/testing"
-import { Config } from "@opencode/core/config"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { EnvironmentHost } from "@opencode/core/environment/host"
-import { Environment, makeMemoryDriver } from "@opencode/core/environment/index"
-import { EnvironmentPath } from "@opencode/core/environment/path"
-import { FileAccess } from "@opencode/core/file-access"
-import { Flag } from "@opencode/core/flag"
-import { Location } from "@opencode/core/location"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Shell } from "@opencode/core/shell"
-import { Workspace } from "@opencode/core/workspace"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { Config } from "@canarycode/core/config"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { EnvironmentHost } from "@canarycode/core/environment/host"
+import { Environment, makeMemoryDriver } from "@canarycode/core/environment/index"
+import { EnvironmentPath } from "@canarycode/core/environment/path"
+import { FileAccess } from "@canarycode/core/file-access"
+import { Flag } from "@canarycode/core/flag"
+import { Location } from "@canarycode/core/location"
+import { PersistentPty } from "@canarycode/core/persistent-pty"
+import { AbsolutePath } from "@canarycode/core/schema"
+import { Shell } from "@canarycode/core/shell"
+import { Workspace } from "@canarycode/core/workspace"
+import { CrossSpawnSpawner } from "@canarycode/util/cross-spawn-spawner"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { FSUtil } from "@canarycode/util/fs-util"
+import { Global } from "@canarycode/util/global"
 import { hostEnvironmentLayer } from "./fixture/environment"
 import { tempGlobalLayer } from "./fixture/global"
 import { location, tempLocationLayer } from "./fixture/location"
@@ -270,7 +270,7 @@ describe("Shell unified lifecycle and remote output capture", () => {
           expect(spawned[0]?._tag === "StandardCommand" && spawned[0].options.extendEnv).toBe(true)
 
           // Off-Location remote output path is project-scoped under /tmp when home is absent and prefixed with target ID.
-          const expectedPath = `/tmp/opencode-shell-${loc.project.id}/${info.id}.out`
+          const expectedPath = `/tmp/canarycode-shell-${loc.project.id}/${info.id}.out`
           expect(info.file).toBe(EnvironmentPath.format(env.id, expectedPath))
           const parsed = EnvironmentPath.parse(info.file)
           expect(parsed).toEqual({ environment: env.id, path: expectedPath })
@@ -369,7 +369,7 @@ describe("Shell unified lifecycle and remote output capture", () => {
         })
         // POSIX remote machine with home stores output under user's private home cache, not shared /tmp.
         expect(info.file).toBe(
-          EnvironmentPath.format(remote.env.id, `/home/alice/.cache/opencode/shell/${info.id}.out`),
+          EnvironmentPath.format(remote.env.id, `/home/alice/.cache/canarycode/shell/${info.id}.out`),
         )
         const parsed = EnvironmentPath.parse(info.file)!
 
@@ -609,8 +609,8 @@ describe("Shell unified lifecycle and remote output capture", () => {
 
         const createSpan = spans.find((span) => span.name === "Shell.create")
         const getSpan = spans.find((span) => span.name === "Shell.get")
-        expect(createSpan?.attributes.get("opencode.shell.background")).toBe(true)
-        expect(getSpan?.attributes.get("opencode.shell.background")).toBe(true)
+        expect(createSpan?.attributes.get("canarycode.shell.background")).toBe(true)
+        expect(getSpan?.attributes.get("canarycode.shell.background")).toBe(true)
       }).pipe(Effect.provide(shellLayer()), Effect.withTracer(tracer))
     }),
   )
@@ -626,7 +626,7 @@ describe("Shell unified lifecycle and remote output capture", () => {
       yield* Effect.gen(function* () {
         const shell = yield* Shell.Service
         const info = yield* shell.create({ command: "echo ok", cwd: "C:\\repo", environment: env })
-        const expected = `C:\\Users\\dev\\AppData\\Local\\Temp\\opencode-shell\\${info.id}.out`
+        const expected = `C:\\Users\\dev\\AppData\\Local\\Temp\\canarycode-shell\\${info.id}.out`
         expect(info.file).toBe(EnvironmentPath.format(env.id, expected))
         expect(EnvironmentPath.parse(info.file)).toEqual({ environment: env.id, path: expected })
       }).pipe(Effect.provide(shellLayer()))
@@ -647,19 +647,19 @@ describe("Shell unified lifecycle and remote output capture", () => {
         const posixCwd = yield* shell.create({ command: "echo posix", cwd: "/repo", environment: env })
         expect(EnvironmentPath.parse(posixCwd.file)).toEqual({
           environment: env.id,
-          path: `C:\\opencode-shell-${loc.project.id}\\${posixCwd.id}.out`,
+          path: `C:\\canarycode-shell-${loc.project.id}\\${posixCwd.id}.out`,
         })
 
         const driveRelative = yield* shell.create({ command: "echo rel", cwd: "C:sub", environment: env })
         expect(EnvironmentPath.parse(driveRelative.file)).toEqual({
           environment: env.id,
-          path: `C:\\opencode-shell-${loc.project.id}\\${driveRelative.id}.out`,
+          path: `C:\\canarycode-shell-${loc.project.id}\\${driveRelative.id}.out`,
         })
 
         const driveRoot = yield* shell.create({ command: "echo d", cwd: "D:\\work", environment: env })
         expect(EnvironmentPath.parse(driveRoot.file)).toEqual({
           environment: env.id,
-          path: `D:\\opencode-shell-${loc.project.id}\\${driveRoot.id}.out`,
+          path: `D:\\canarycode-shell-${loc.project.id}\\${driveRoot.id}.out`,
         })
       }).pipe(Effect.provide(shellLayer()))
     }),
@@ -860,7 +860,7 @@ describe("Shell unified lifecycle and remote output capture", () => {
         const access = yield* FileAccess.Service
         const info = yield* shell.create({ command: "seq 2050", cwd: "/workspace" })
         // Same environment as the sandboxed Location: plain POSIX path (no wrk_...: prefix).
-        expect(info.file).toBe(`/tmp/opencode-shell-${loc.project.id}/${info.id}.out`)
+        expect(info.file).toBe(`/tmp/canarycode-shell-${loc.project.id}/${info.id}.out`)
         const res = yield* shell.result(info)
         expect(res.capture?.truncated).toBe(true)
 
@@ -952,7 +952,7 @@ describe("Shell unified lifecycle and remote output capture", () => {
       const longOutput = [Buffer.from(Array.from({ length: 2050 }, (_, i) => `line ${i}\n`).join(""))]
       const remote = makeRemoteEnv("pro", { home: "/home/alice", chunks: longOutput })
       const offline = makeRemoteEnv("broken", { home: "/home/bob", chunks: longOutput })
-      const remoteDir = "/home/alice/.cache/opencode/shell"
+      const remoteDir = "/home/alice/.cache/canarycode/shell"
       const expiredShell = `${remoteDir}/sh_000000000001expired.out`
       const expiredOther = `${remoteDir}/notes.out`
       const recentShell = `${remoteDir}/sh_ffffffffffffrecent.out`

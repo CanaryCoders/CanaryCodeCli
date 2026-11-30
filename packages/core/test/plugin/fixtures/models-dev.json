@@ -31,13 +31,13 @@
           "generate-content": {
             "base_url": "https://api.acme.test/v1",
             "sdk": {
-              "opencodeai": "@opencode/ai/providers/google"
+              "canarycodeai": "@canarycode/ai/providers/google"
             }
           },
           "interactions": {
             "base_url": "https://api.acme.test/v1beta",
             "sdk": {
-              "opencodeai": "@opencode/ai/providers/google/interactions"
+              "canarycodeai": "@canarycode/ai/providers/google/interactions"
             }
           }
         }
@@ -50,9 +50,9 @@
     "env": [],
     "models": {}
   },
-  "opencode": {
-    "id": "opencode",
-    "name": "OpenCode",
+  "canarycode": {
+    "id": "canarycode",
+    "name": "CanaryCode",
     "env": [],
     "models": {
       "gpt-5.5": {
@@ -80,7 +80,7 @@
         },
         "api": {
           "responses": {
-            "base_url": "https://console.opencode.ai/inference/openai/v1",
+            "base_url": "https://console.canarycode.ai/inference/openai/v1",
             "sdk": {
               "aisdk": "@ai-sdk/openai"
             }

@@ -1,6 +1,6 @@
 import { intro, log, outro, select, spinner, text } from "@clack/prompts"
 import { Effect, Option } from "effect"
-import type { FormAnswer, IntegrationInfo, OpenCodeClient } from "@opencode/client"
+import type { FormAnswer, IntegrationInfo, OpenCodeClient } from "@canarycode/client"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
 import { selectIntegration, type IntegrationChoice } from "../../../ui/integration-picker"
@@ -19,8 +19,8 @@ import {
 } from "./shared"
 
 const integrationPriority = new Map([
-  ["opencode-go", 0],
-  ["opencode", 1],
+  ["canarycode-go", 0],
+  ["canarycode", 1],
   ["openai", 2],
   ["anthropic", 3],
   ["claude-agent", 4],
@@ -77,13 +77,13 @@ const findIntegration = Effect.fn("cli.auth.login.integration")(function* (clien
   return yield* resolveIntegration(integrations, id)
 })
 
-// OpenCode Go connects through OpenCode, so it's only offered to people who already saved a Go key.
+// CanaryCode Go connects through CanaryCode, so it's only offered to people who already saved a Go key.
 export function loginChoices(integrations: IntegrationInfo[]): IntegrationChoice[] {
   return integrations
     .filter((integration) => connectMethods(integration).length > 0)
     .filter(
       (integration) =>
-        integration.id !== "opencode-go" ||
+        integration.id !== "canarycode-go" ||
         integration.connections.some((connection) => connection.type === "credential"),
     )
     .toSorted(

@@ -255,7 +255,7 @@ function nativePickerPath(path: string) {
   return value
 }
 
-import { getFilename } from "@opencode/util/path"
+import { getFilename } from "@canarycode/util/path"
 import fuzzysort from "fuzzysort"
 import { ServerSDK } from "@/runtime/server/client"
 import {

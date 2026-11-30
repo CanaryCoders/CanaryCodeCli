@@ -118,12 +118,12 @@ test.each([
   ["file search", pickerFileSearchQuery("/home/luke", "~/repos/op", "/home/luke"), "repos/op"],
   [
     "recent short 2-level tilde",
-    shortenPickerRecentPath("/home/luke/Developer/opencode", "/home/luke"),
-    "~/Developer/opencode",
+    shortenPickerRecentPath("/home/luke/Developer/canarycode", "/home/luke"),
+    "~/Developer/canarycode",
   ],
   [
     "recent deep tilde",
-    shortenPickerRecentPath("/home/luke/workspaces/anomalyco/opencode/packages/app", "/home/luke"),
+    shortenPickerRecentPath("/home/luke/workspaces/anomalyco/canarycode/packages/app", "/home/luke"),
     "~/…/packages/app",
   ],
   [
@@ -136,7 +136,7 @@ test.each([
     shortenPickerRecentPath("/srv/clients/acme/services/payments-gateway", "/home/luke"),
     "/srv/…/services/payments-gateway",
   ],
-  ["recent short Windows", shortenPickerRecentPath("C:/OpenCode/NewProject", ""), "C:\\OpenCode\\NewProject"],
+  ["recent short Windows", shortenPickerRecentPath("C:/CanaryCode/NewProject", ""), "C:\\CanaryCode\\NewProject"],
   [
     "recent deep Windows",
     shortenPickerRecentPath("C:/Users/luke/work/acme/repo", "C:/Users/luke"),

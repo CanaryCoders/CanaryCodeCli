@@ -2,17 +2,17 @@ import { describe, expect, test } from "bun:test"
 import fs from "node:fs/promises"
 import path from "node:path"
 import FastCheck from "fast-check"
-import { ConfigMCP } from "@opencode/schema/config/mcp"
-import { Environment } from "@opencode/core/environment/index"
-import { EnvironmentUnavailable } from "@opencode/core/environment/unavailable"
-import { McpTarget } from "@opencode/core/mcp/target"
+import { ConfigMCP } from "@canarycode/schema/config/mcp"
+import { Environment } from "@canarycode/core/environment/index"
+import { EnvironmentUnavailable } from "@canarycode/core/environment/unavailable"
+import { McpTarget } from "@canarycode/core/mcp/target"
 import { Effect, Fiber, Layer, Schema, type Scope } from "effect"
 import { TestClock } from "effect/testing"
 import { tmpdirScoped } from "../fixture/tmpdir"
 import { testEffect } from "../lib/effect"
 import { serve, type Era, type Fixture } from "./fixture/http"
 import { README, type Spec } from "./fixture/server"
-import { isRecord } from "@opencode/util/record"
+import { isRecord } from "@canarycode/util/record"
 import { first, remote, stdio, world, type Place } from "./harness"
 
 const it = testEffect(Layer.empty)
@@ -397,8 +397,8 @@ describe("MCP config boundary", () => {
         command: FastCheck.constantFrom(
           [],
           [""],
-          ["opencode-missing-mcp-server"],
-          ["opencode-missing-mcp-server", "--x"],
+          ["canarycode-missing-mcp-server"],
+          ["canarycode-missing-mcp-server", "--x"],
         ),
         cwd: FastCheck.constantFrom("", "~", "../..", "missing"),
         environment: FastCheck.constantFrom({}, { "": "" }),

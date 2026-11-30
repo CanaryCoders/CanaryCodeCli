@@ -3,11 +3,11 @@ import { FREE_GROUP_KEY, pickerSections, signInAccounts, splitFreeModels } from 
 
 const provider = (id: string, name: string, integrationID = id) => ({ id, name, integrationID })
 
-const root = provider("opencode", "NVIDIA / OpenCode", "opencode")
+const root = provider("canarycode", "NVIDIA / CanaryCode", "canarycode")
 
-const go = provider("opencode-go", "NVIDIA / OpenCode Go", "opencode")
+const go = provider("canarycode-go", "NVIDIA / CanaryCode Go", "canarycode")
 
-const google = provider("console-google", "NVIDIA / Google", "opencode")
+const google = provider("console-google", "NVIDIA / Google", "canarycode")
 
 const anthropic = provider("anthropic", "Anthropic")
 
@@ -28,8 +28,8 @@ const gemini = model(google, "gemini")
 const sonnet = model(anthropic, "sonnet")
 
 const groups = [
-  { category: "opencode-go", items: [kimi] },
-  { category: "opencode", items: [pickle, opus] },
+  { category: "canarycode-go", items: [kimi] },
+  { category: "canarycode", items: [pickle, opus] },
   { category: "anthropic", items: [sonnet] },
   { category: "console-google", items: [gemini] },
 ]
@@ -39,19 +39,19 @@ const all = [kimi, pickle, opus, sonnet, gemini]
 const sections = (input: { favorites?: (typeof all)[number][]; searching?: boolean } = {}) =>
   pickerSections({ groups, all, favorites: input.favorites ?? [], recent: [], searching: input.searching ?? false })
 
-test("lists the workspace's providers together, OpenCode's own then Go's first, and the free models last", () => {
+test("lists the workspace's providers together, CanaryCode's own then Go's first, and the free models last", () => {
   const list = sections()
-  expect(list.map((section) => section.key)).toEqual(["opencode", "opencode-go", "console-google", "anthropic", "free"])
+  expect(list.map((section) => section.key)).toEqual(["canarycode", "canarycode-go", "console-google", "anthropic", "free"])
   expect(list.map((section) => section.workspace)).toEqual(["lead", "sub", "sub", undefined, undefined])
   expect(list[0].items).toEqual([opus])
   expect(list[4]).toEqual({ key: "free", list: "free", items: [pickle] })
 })
 
-test("the workspace's first listed provider heads its group when OpenCode has no paid models left", () => {
+test("the workspace's first listed provider heads its group when CanaryCode has no paid models left", () => {
   const list = pickerSections({ groups, all, favorites: [opus], recent: [], searching: false })
   expect(list.map((section) => [section.key, section.workspace])).toEqual([
     ["favorite", undefined],
-    ["opencode-go", "lead"],
+    ["canarycode-go", "lead"],
     ["console-google", "sub"],
     ["anthropic", undefined],
     ["free", undefined],
@@ -61,25 +61,25 @@ test("the workspace's first listed provider heads its group when OpenCode has no
 test("a favorite free model leaves the Free group, which stays last while searching", () => {
   expect(sections({ favorites: [pickle] }).map((section) => section.key)).toEqual([
     "favorite",
-    "opencode",
-    "opencode-go",
+    "canarycode",
+    "canarycode-go",
     "console-google",
     "anthropic",
   ])
   expect(sections({ favorites: [pickle], searching: true }).map((section) => section.key)).toEqual([
-    "opencode",
-    "opencode-go",
+    "canarycode",
+    "canarycode-go",
     "console-google",
     "anthropic",
     "free",
   ])
 })
 
-test("the free group keeps OpenCode's key only when OpenCode has no paid models listed", () => {
+test("the free group keeps CanaryCode's key only when CanaryCode has no paid models listed", () => {
   expect(splitFreeModels(groups).free?.category).toBe(FREE_GROUP_KEY)
-  expect(splitFreeModels([{ category: "opencode", items: [pickle] }])).toEqual({
+  expect(splitFreeModels([{ category: "canarycode", items: [pickle] }])).toEqual({
     groups: [],
-    free: { category: "opencode", items: [pickle] },
+    free: { category: "canarycode", items: [pickle] },
   })
   expect(splitFreeModels([{ category: "anthropic", items: [sonnet] }])).toEqual({
     groups: [{ category: "anthropic", items: [sonnet] }],

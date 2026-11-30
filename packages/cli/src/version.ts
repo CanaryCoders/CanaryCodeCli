@@ -1,28 +1,28 @@
 import { Option, Schema } from "effect"
 
-declare const OPENCODE_VERSION: string
-declare const OPENCODE_CHANNEL: string
-declare const OPENCODE_ARTIFACT: string
-declare const OPENCODE_RELEASE_HIGHLIGHTS: string
+declare const CANARYCODE_VERSION: string
+declare const CANARYCODE_CHANNEL: string
+declare const CANARYCODE_ARTIFACT: string
+declare const CANARYCODE_RELEASE_HIGHLIGHTS: string
 
-const version = typeof OPENCODE_VERSION === "string" ? OPENCODE_VERSION : "local"
-const channel = typeof OPENCODE_CHANNEL === "string" ? OPENCODE_CHANNEL : "local"
-const artifact = typeof OPENCODE_ARTIFACT === "string" ? OPENCODE_ARTIFACT : "cli"
+const version = typeof CANARYCODE_VERSION === "string" ? CANARYCODE_VERSION : "local"
+const channel = typeof CANARYCODE_CHANNEL === "string" ? CANARYCODE_CHANNEL : "local"
+const artifact = typeof CANARYCODE_ARTIFACT === "string" ? CANARYCODE_ARTIFACT : "cli"
 // Stable release builds embed the release notes' Highlights; every other build has none.
 const highlights =
-  typeof OPENCODE_RELEASE_HIGHLIGHTS === "string"
+  typeof CANARYCODE_RELEASE_HIGHLIGHTS === "string"
     ? Option.getOrElse(
         Schema.decodeUnknownOption(
           Schema.fromJsonString(Schema.Array(Schema.Struct({ title: Schema.String, body: Schema.String }))),
-        )(OPENCODE_RELEASE_HIGHLIGHTS),
+        )(CANARYCODE_RELEASE_HIGHLIGHTS),
         () => [],
       )
     : []
 
 export {
-  version as OPENCODE_VERSION,
-  channel as OPENCODE_CHANNEL,
-  artifact as OPENCODE_ARTIFACT,
-  highlights as OPENCODE_HIGHLIGHTS,
+  version as CANARYCODE_VERSION,
+  channel as CANARYCODE_CHANNEL,
+  artifact as CANARYCODE_ARTIFACT,
+  highlights as CANARYCODE_HIGHLIGHTS,
 }
-export const OPENCODE_LOCAL = channel === "local"
+export const CANARYCODE_LOCAL = channel === "local"

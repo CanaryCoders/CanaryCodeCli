@@ -1,22 +1,22 @@
 import path from "path"
 import { describe, expect } from "bun:test"
-import { Money } from "@opencode/schema/money"
+import { Money } from "@canarycode/schema/money"
 import { Context, Effect, Exit, Layer, Scope } from "effect"
 import { TestClock } from "effect/testing"
-import { Integration } from "@opencode/core/integration"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Flag } from "@opencode/core/flag"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { ModelsDevPlugin } from "@opencode/core/plugin/models-dev"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ProviderPlugins } from "@opencode/core/plugin/provider"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
+import { Integration } from "@canarycode/core/integration"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { Bus } from "@canarycode/core/bus"
+import { Flag } from "@canarycode/core/flag"
+import { Location } from "@canarycode/core/location"
+import { Model } from "@canarycode/core/model"
+import { ModelsDev } from "@canarycode/core/models-dev"
+import { ModelsDevPlugin } from "@canarycode/core/plugin/models-dev"
+import { Plugin } from "@canarycode/core/plugin"
+import { PluginHost } from "@canarycode/core/plugin/host"
+import { ProviderPlugins } from "@canarycode/core/plugin/provider"
+import { Provider } from "@canarycode/core/provider"
+import { AbsolutePath } from "@canarycode/core/schema"
 import { withEnv } from "../fixture/env"
 import { location } from "../fixture/location"
 import { testEffect } from "../lib/effect"
@@ -76,7 +76,7 @@ const richSnapshot = (name = "Acme") => {
         id: providerID,
         name,
         activation: "auto",
-        package: "@opencode/ai/providers/openai-compatible",
+        package: "@canarycode/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.acme.test/v1", thinking: { type: "adaptive", display: "summarized" } },
         headers: { "x-acme": "provider" },
         body: { service_tier: "default", tags: ["stable"] },
@@ -137,7 +137,7 @@ describe("ModelsDevPlugin", () => {
       )
       yield* activate(location.providers)
       const model = required(yield* location.models.get(providerID, modelID))
-      expect(model.package).toBe("@opencode/ai/providers/google/interactions")
+      expect(model.package).toBe("@canarycode/ai/providers/google/interactions")
       expect(model.settings?.baseURL).toBe("https://api.acme.test/v1beta")
       expect(model.variants.find((variant) => variant.id === "low")?.settings).toEqual({
         thinkingLevel: "low",
@@ -358,7 +358,7 @@ describe("ModelsDevPlugin", () => {
                 id: providerID,
                 name: "Acme",
                 activation: "auto",
-                package: "@opencode/ai/providers/openai-compatible",
+                package: "@canarycode/ai/providers/openai-compatible",
               },
               environment: [],
               models: [
@@ -415,7 +415,7 @@ describe("ModelsDevPlugin", () => {
             id: providerID,
             name: "Acme",
             activation: "auto",
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@canarycode/ai/providers/openai-compatible",
             settings: { baseURL: "https://api.acme.test/v1" },
             headers: { "x-acme": "provider" },
           },
@@ -494,7 +494,7 @@ describe("ModelsDevPlugin", () => {
                 id: providerID,
                 name: "Acme",
                 activation: "auto",
-                package: "@opencode/ai/providers/openai-compatible",
+                package: "@canarycode/ai/providers/openai-compatible",
                 settings: { baseURL: "https://api.acme.test/v1" },
               },
               environment: [],
@@ -546,7 +546,7 @@ describe("ModelsDevPlugin", () => {
                   providerID,
                   name: "GPT-5.4 Fast",
                   family: Model.Family.make("gpt"),
-                  package: "@opencode/ai/providers/openai-compatible",
+                  package: "@canarycode/ai/providers/openai-compatible",
                   settings: { baseURL: "https://api.acme.test/v1" },
                   headers: { "x-mode": "fast" },
                   body: { service_tier: "priority" },
@@ -609,7 +609,7 @@ describe("ModelsDevPlugin", () => {
         modelID: "gpt-5.4",
         providerID: "acme",
         name: "GPT-5.4 Fast",
-        package: "@opencode/ai/providers/openai-compatible",
+        package: "@canarycode/ai/providers/openai-compatible",
         settings: { baseURL: "https://api.acme.test/v1" },
         headers: { "x-mode": "fast" },
         body: { service_tier: "priority" },
@@ -674,7 +674,7 @@ describe("ModelsDevPlugin", () => {
             id: providerID,
             name: "Acme",
             activation: "auto",
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@canarycode/ai/providers/openai-compatible",
           },
           environment: [],
           models: [
@@ -751,7 +751,7 @@ describe("ModelsDevPlugin", () => {
           id: providerID,
           name: "Acme",
           activation: "auto",
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@canarycode/ai/providers/openai-compatible",
         },
         environment: [],
         models: Object.entries(types).map(([id, type]) => ({
@@ -846,7 +846,7 @@ describe("ModelsDevPlugin", () => {
                         id: providerID,
                         name: "Acme",
                         activation: "auto",
-                        package: "@opencode/ai/providers/openai-compatible",
+                        package: "@canarycode/ai/providers/openai-compatible",
                         settings: { baseURL: "https://${ACME_HOST}/${UNDECLARED_HOST}/v1" },
                       },
                       environment: ["ACME_HOST", "ACME_MODEL_PATH", "ACME_API_KEY"],
@@ -898,7 +898,7 @@ describe("ModelsDevPlugin", () => {
           id: providerID,
           name: "Acme",
           activation: "auto",
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@canarycode/ai/providers/openai-compatible",
         },
         environment: [],
         models: [
@@ -991,8 +991,8 @@ describe("ModelsDevPlugin", () => {
       expect(yield* integrations.get(Integration.ID.make("google-vertex"))).toBeDefined()
       expect(yield* integrations.get(Integration.ID.make("azure-cognitive-services"))).toBeUndefined()
       expect(yield* integrations.get(Integration.ID.make("google-vertex-anthropic"))).toBeUndefined()
-      expect(ProviderPlugins.map((plugin) => plugin.id)).not.toContain("opencode.provider.azure.cognitive.services")
-      expect(ProviderPlugins.map((plugin) => plugin.id)).not.toContain("opencode.provider.google.vertex.anthropic")
+      expect(ProviderPlugins.map((plugin) => plugin.id)).not.toContain("canarycode.provider.azure.cognitive.services")
+      expect(ProviderPlugins.map((plugin) => plugin.id)).not.toContain("canarycode.provider.google.vertex.anthropic")
     }),
   )
 
@@ -1017,7 +1017,7 @@ describe("ModelsDevPlugin", () => {
                     id: Provider.ID.make("cloudflare-workers-ai"),
                     name: "Cloudflare Workers AI",
                     activation: "auto",
-                    package: "@opencode/ai/providers/cloudflare-workers-ai",
+                    package: "@canarycode/ai/providers/cloudflare-workers-ai",
                   },
                   environment: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_KEY"],
                   models: [],
@@ -1027,7 +1027,7 @@ describe("ModelsDevPlugin", () => {
                     id: Provider.ID.make("google-vertex"),
                     name: "Google Vertex",
                     activation: "auto",
-                    package: "@opencode/ai/providers/google-vertex",
+                    package: "@canarycode/ai/providers/google-vertex",
                   },
                   environment: ["GOOGLE_VERTEX_PROJECT", "GOOGLE_VERTEX_LOCATION", "GOOGLE_APPLICATION_CREDENTIALS"],
                   models: [],
@@ -1151,7 +1151,7 @@ describe("ModelsDevPlugin", () => {
         })),
       )
 
-      const minimax = yield* modelState.get(Provider.ID.make("opencode-go"), Model.ID.make("minimax-m3"))
+      const minimax = yield* modelState.get(Provider.ID.make("canarycode-go"), Model.ID.make("minimax-m3"))
       expect(minimax?.variants).toEqual([
         { id: Model.VariantID.make("none"), settings: { thinking: { type: "disabled" } } },
         {

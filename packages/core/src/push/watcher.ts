@@ -1,12 +1,12 @@
 export * as PushWatcher from "./watcher.js"
 
 import { Effect, Layer, Option, Schema, Stream } from "effect"
-import { Form } from "@opencode/schema/form"
-import { Permission } from "@opencode/schema/permission"
-import { SessionError } from "@opencode/schema/session-error"
-import { SessionEvent } from "@opencode/schema/session-event"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Form } from "@canarycode/schema/form"
+import { Permission } from "@canarycode/schema/permission"
+import { SessionError } from "@canarycode/schema/session-error"
+import { SessionEvent } from "@canarycode/schema/session-event"
+import { SessionMessage } from "@canarycode/schema/session-message"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
 import { Bus } from "../bus.js"
 import { Job } from "../job.js"
 import { Session } from "../session.js"
@@ -85,7 +85,7 @@ const layer = Layer.effectDiscard(
         sessionID,
         directory: session.location.directory,
         time,
-        title: session.title || "OpenCode",
+        title: session.title || "CanaryCode",
         body: bodies[outcome],
         data: {
           outcome,
@@ -123,7 +123,7 @@ const layer = Layer.effectDiscard(
         sessionID: session.id,
         directory: session.location.directory,
         time,
-        title: session.title || "OpenCode",
+        title: session.title || "CanaryCode",
         body: field.description || field.title || form.title,
         // The top-level session is the one to open and the one bells apply to; the form belongs to this one.
         data: {
@@ -164,7 +164,7 @@ const layer = Layer.effectDiscard(
         sessionID: session.id,
         directory: session.location.directory,
         time,
-        title: session.title || "OpenCode",
+        title: session.title || "CanaryCode",
         body: `Needs permission: ${request.action}`,
         // A reply has to name the session that asked, which may be a subagent's.
         data: {

@@ -1,10 +1,10 @@
-import { activeQuestionRequest, questionPendingDocument } from "@opencode/session-ui/storybook"
-import type { FormInfo } from "@opencode/client/promise"
+import { activeQuestionRequest, questionPendingDocument } from "@canarycode/session-ui/storybook"
+import type { FormInfo } from "@canarycode/client/promise"
 import { SessionPreview } from "./story-model"
 import { SessionQuestionDockClassic } from "./requests/session-question-dock-classic"
 
 export default {
-  title: "OpenCode/Session/Question switch",
+  title: "CanaryCode/Session/Question switch",
   id: "session-question-switch",
   component: SessionPreview,
   parameters: {
@@ -102,7 +102,7 @@ export const ComposerAnswer = {
   render: () => (
     <SessionPreview
       title="Add the Session review panel"
-      description="opencode · question composer"
+      description="canarycode · question composer"
       document={questionPendingDocument}
       draft="Keep the review panel compact on smaller screens."
       composerPreview={(finish) => (
@@ -127,7 +127,7 @@ export const QuestionSeries = {
   render: () => (
     <SessionPreview
       title="Decide what to build next"
-      description="opencode · modular-session-ui"
+      description="canarycode · modular-session-ui"
       document={questionPendingDocument}
       request={{
         type: "question",
@@ -199,7 +199,7 @@ export const LinkPrompt = {
   render: () => (
     <SessionPreview
       title="Harden package publishing"
-      description="opencode · release"
+      description="canarycode · release"
       document={questionPendingDocument}
       request={{
         type: "question",
@@ -227,7 +227,7 @@ export const LongList = {
   render: () => (
     <SessionPreview
       title="Polish the docs site"
-      description="opencode · docs"
+      description="canarycode · docs"
       document={questionPendingDocument}
       request={{
         type: "question",
@@ -352,7 +352,7 @@ const longMobileOptions = [
     value: "opt-11",
     label: "11. Offline CLI migration subcommand with progress bar",
     description:
-      "Require explicit operator confirmation via opencode db migrate and refuse automatic background writes on startup.",
+      "Require explicit operator confirmation via canarycode db migrate and refuse automatic background writes on startup.",
   },
   {
     value: "opt-12",
@@ -384,7 +384,7 @@ export const LongPrompt = {
   render: () => (
     <SessionPreview
       title="Plan the storage migration"
-      description="opencode · storage-rollout"
+      description="canarycode · storage-rollout"
       document={questionPendingDocument}
       request={{
         type: "question",
@@ -449,7 +449,7 @@ export const FreeResponse = {
   render: () => (
     <SessionPreview
       title="Name the release"
-      description="opencode · release"
+      description="canarycode · release"
       document={questionPendingDocument}
       request={{
         type: "question",

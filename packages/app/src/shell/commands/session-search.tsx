@@ -1,4 +1,4 @@
-import { useDialog, useDialogLayer } from "@opencode/ui/context/dialog"
+import { useDialog, useDialogLayer } from "@canarycode/ui/context/dialog"
 import { startTransition } from "solid-js"
 import { useGlobal } from "@/runtime/server/runtime"
 import { useLanguage } from "@/runtime/i18n/language"

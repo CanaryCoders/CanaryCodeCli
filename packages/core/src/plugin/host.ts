@@ -1,10 +1,10 @@
 export * as PluginHost from "./host.js"
 
-import { Plugin } from "@opencode/plugin/effect"
-import type { IntegrationMethodRegistration } from "@opencode/plugin/effect/integration"
-import { EventManifest } from "@opencode/schema/event-manifest"
-import type { Event } from "@opencode/schema/event"
-import { ServerConfig } from "@opencode/schema/mcp"
+import { Plugin } from "@canarycode/plugin/effect"
+import type { IntegrationMethodRegistration } from "@canarycode/plugin/effect/integration"
+import { EventManifest } from "@canarycode/schema/event-manifest"
+import type { Event } from "@canarycode/schema/event"
+import { ServerConfig } from "@canarycode/schema/mcp"
 import { App } from "../app.js"
 import { Effect, Schema, Stream } from "effect"
 import { Agent } from "../agent.js"
@@ -40,7 +40,7 @@ import { Generate } from "../generate.js"
 import { Permission } from "../permission.js"
 import { PluginHooks } from "./hooks.js"
 import type { Interface } from "../plugin.js"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
 
 const mutable = <T>(value: T) => value as DeepMutable<T>
 type RpcEvent = Event.Payload & {

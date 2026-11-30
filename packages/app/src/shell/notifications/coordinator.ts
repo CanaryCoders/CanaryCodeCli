@@ -2,9 +2,9 @@ import { onCleanup, untrack } from "solid-js"
 import { Predicate } from "effect"
 import { INITIAL_FOCUS_LOCK_STATE, transitionFocusLock, type FocusLockEvent } from "./focus-lock-machine"
 
-const FOCUS_LOCK = "opencode:notification-focus"
+const FOCUS_LOCK = "canarycode:notification-focus"
 
-const DELIVERY_LOCK = "opencode:notification-delivery"
+const DELIVERY_LOCK = "canarycode:notification-delivery"
 
 const MAX_CLAIMED = 500
 
@@ -71,7 +71,7 @@ export function createNotificationCoordinator() {
     }
 
     if (!locks) return execute()
-    await locks.request(`opencode:notification:${key}`, execute)
+    await locks.request(`canarycode:notification:${key}`, execute)
   }
 
   return {
@@ -94,7 +94,7 @@ export function createNotificationCoordinator() {
       const focus = () => {
         if (!locks) return void open()
         void locks
-          .request("opencode:tip", { ifAvailable: true }, (lock) => (lock ? open() : undefined))
+          .request("canarycode:tip", { ifAvailable: true }, (lock) => (lock ? open() : undefined))
           .catch(() => undefined)
       }
 
@@ -138,7 +138,7 @@ function claim(kind: "sound" | "system", eventID: string, claimed: Set<string>) 
 
   if (typeof localStorage !== "undefined") {
     try {
-      const storageKey = `opencode:notification-${kind}`
+      const storageKey = `canarycode:notification-${kind}`
       const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]")
       const events = Array.isArray(value) ? value.filter(Predicate.isString) : []
 

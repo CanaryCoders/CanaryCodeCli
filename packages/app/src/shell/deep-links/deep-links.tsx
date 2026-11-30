@@ -1,8 +1,8 @@
 import { Show, createEffect, createMemo, onCleanup, untrack } from "solid-js"
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Dialog, DialogFooter, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
-import { getFilename } from "@opencode/util/path"
+import { Button } from "@canarycode/ui/button"
+import { useDialog } from "@canarycode/ui/context/dialog"
+import { Dialog, DialogFooter, DialogHeader, DialogTitleGroup } from "@canarycode/ui/dialog"
+import { getFilename } from "@canarycode/util/path"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ServerConnection, useServers } from "@/runtime/server/registry"
@@ -17,7 +17,7 @@ import {
 } from "./machine"
 import { promptPreview } from "./prompt-preview"
 
-/** Opens the `opencode://` links the desktop app receives, for as long as the shell lives. */
+/** Opens the `canarycode://` links the desktop app receives, for as long as the shell lives. */
 export function useDeepLinks() {
   const platform = usePlatform()
   const servers = useServers()

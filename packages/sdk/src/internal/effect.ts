@@ -1,15 +1,15 @@
 export * as EffectSdk from "./effect"
 
-import { OpenCode } from "@opencode/client/effect"
-import { Session } from "@opencode/core/session"
-import type { Workspace } from "@opencode/core/workspace"
+import { CanaryCode } from "@canarycode/client/effect"
+import { Session } from "@canarycode/core/session"
+import type { Workspace } from "@canarycode/core/workspace"
 import { Effect } from "effect"
 import type { Config, Scope } from "effect"
 import { FetchHttpClient, HttpClient } from "effect/http"
-import type { CreateOptions, Interface } from "../effect/opencode"
+import type { CreateOptions, Interface } from "../effect/canarycode"
 import { EmbeddedHost } from "./host"
 
-/** `OpenCode.create` with the host hooks a runtime profile (such as workerd) needs. */
+/** `CanaryCode.create` with the host hooks a runtime profile (such as workerd) needs. */
 export const create = <R = never>(
   options?: CreateOptions<R>,
   embed?: EmbeddedHost.EmbedOptions,
@@ -24,13 +24,13 @@ export const createWithHost: <R = never>(
   { readonly sdk: Interface; readonly host: EmbeddedHost.Interface },
   Config.ConfigError | Error,
   Scope.Scope | R
-> = Effect.fn("OpenCode.create")(function* <R = never>(
+> = Effect.fn("CanaryCode.create")(function* <R = never>(
   options: CreateOptions<R> = {},
   embed: EmbeddedHost.EmbedOptions = {},
 ) {
   const host = yield* Effect.acquireRelease(EmbeddedHost.create(options, embed), (host) => Effect.promise(host.close))
   const httpClient = yield* HttpClient.HttpClient.pipe(Effect.provide(FetchHttpClient.layer))
-  const client = yield* OpenCode.make({ baseUrl: "http://opencode.local" }).pipe(
+  const client = yield* CanaryCode.make({ baseUrl: "http://canarycode.local" }).pipe(
     Effect.provideService(
       HttpClient.HttpClient,
       // FetchHttpClient reads Fetch at request time; callers must not replace this host's in-process transport.

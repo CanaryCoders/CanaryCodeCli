@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createClientConnection } from "../src/solid"
-import { OpenCode, type OpenCodeEvent } from "../src/promise"
+import { CanaryCode, type OpenCodeEvent } from "../src/promise"
 
 const connected = { id: "evt_connected", created: 1, type: "server.connected", data: {} }
 
@@ -15,8 +15,8 @@ function server() {
     error: (reason: Error) => void
     aborted: boolean
   }[] = []
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
       let controller!: ReadableStreamDefaultController<Uint8Array>

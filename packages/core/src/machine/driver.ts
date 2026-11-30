@@ -1,5 +1,5 @@
-import { Refusal, type Transport } from "@opencode/schema/machine"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
+import { Refusal, type Transport } from "@canarycode/schema/machine"
+import { CrossSpawnSpawner } from "@canarycode/util/cross-spawn-spawner"
 import { posix, win32 } from "node:path"
 import { Cause, Deferred, Effect, PlatformError, Queue, Redacted, Schema, Sink, Stream } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
@@ -30,10 +30,10 @@ export const describeRefusal = (refusal: Refusal) => {
   switch (refusal.type) {
     case "protocol-mismatch":
       return `worker speaks protocol ${refusal.worker}, this server needs ${refusal.server}; ${
-        refusal.worker < refusal.server ? "update opencode-worker on that machine" : "update OpenCode on this server"
+        refusal.worker < refusal.server ? "update canarycode-worker on that machine" : "update CanaryCode on this server"
       }`
     case "protocol-error":
-      return "worker sent a first message this server can't read; update opencode-worker on that machine"
+      return "worker sent a first message this server can't read; update canarycode-worker on that machine"
   }
 }
 

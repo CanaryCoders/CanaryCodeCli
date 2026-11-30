@@ -1,12 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/util",
+  "name": "@canarycode/util",
   "version": "2.4.3",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "https://github.com/kyandesutter/CanaryCodeCli.git",
     "directory": "packages/util"
   },
   "publishConfig": {

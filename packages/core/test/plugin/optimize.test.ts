@@ -1,16 +1,16 @@
 import { describe, expect } from "bun:test"
-import { SystemPart } from "@opencode/ai/effect"
-import { Agent } from "@opencode/core/agent"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { IdentityPlugin } from "@opencode/core/plugin/identity"
-import { OptimizePlugin } from "@opencode/core/plugin/optimize"
-import { Session } from "@opencode/core/session"
-import { SessionSystemPrompt } from "@opencode/core/session/system-prompt"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
-import { Model } from "@opencode/schema/model"
-import { Provider } from "@opencode/core/provider"
+import { SystemPart } from "@canarycode/ai/effect"
+import { Agent } from "@canarycode/core/agent"
+import { Plugin } from "@canarycode/core/plugin"
+import { PluginHooks } from "@canarycode/core/plugin/hooks"
+import { PluginHost } from "@canarycode/core/plugin/host"
+import { IdentityPlugin } from "@canarycode/core/plugin/identity"
+import { OptimizePlugin } from "@canarycode/core/plugin/optimize"
+import { Session } from "@canarycode/core/session"
+import { SessionSystemPrompt } from "@canarycode/core/session/system-prompt"
+import type { SessionHooks } from "@canarycode/plugin/effect/session"
+import { Model } from "@canarycode/schema/model"
+import { Provider } from "@canarycode/core/provider"
 import { Effect } from "effect"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
@@ -153,7 +153,7 @@ describe("OptimizePlugin", () => {
         SessionSystemPrompt.render(PROMPT_GPT, Object.keys(event.tools)),
         "Project instructions",
       ])
-      expect(event.system[0]?.text).not.toContain("${OPENCODE_TOOL_GUIDANCE}")
+      expect(event.system[0]?.text).not.toContain("${CANARYCODE_TOOL_GUIDANCE}")
       expect(Object.keys(event.tools).sort()).toEqual(["edit", "glob", "grep", "patch", "read", "shell", "write"])
     }),
   )

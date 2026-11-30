@@ -1,4 +1,4 @@
-import type { SessionMessageAssistantReasoning, SessionMessageAssistantTool } from "@opencode/client/promise"
+import type { SessionMessageAssistantReasoning, SessionMessageAssistantTool } from "@canarycode/client/promise"
 import { storyTool } from "../storybook/current-session-scenarios"
 
 // Representative groups whose labels the timeline tests pin.

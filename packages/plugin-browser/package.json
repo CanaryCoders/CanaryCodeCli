@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/plugin-browser",
+  "name": "@canarycode/plugin-browser",
   "version": "2.4.3",
-  "description": "OpenCode's desktop browser plugin",
+  "description": "CanaryCode's desktop browser plugin",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "https://github.com/kyandesutter/CanaryCodeCli.git",
     "directory": "packages/plugin-browser"
   },
   "publishConfig": {
@@ -33,9 +33,9 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@opencode/plugin": "workspace:*",
-    "@opencode/schema": "workspace:*",
-    "@opencode/util": "workspace:*",
+    "@canarycode/plugin": "workspace:*",
+    "@canarycode/schema": "workspace:*",
+    "@canarycode/util": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

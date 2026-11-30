@@ -1,7 +1,7 @@
 export * as Workspace from "./workspace.js"
 
-import { Workspace } from "@opencode/schema/workspace"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Workspace } from "@canarycode/schema/workspace"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
 import { eq } from "drizzle-orm"
 import {
   Cause,
@@ -121,7 +121,7 @@ export interface Options {
   readonly onIdleCleared?: () => Effect.Effect<void, unknown>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Workspace") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/Workspace") {}
 
 interface Connection {
   readonly driver: WorkspaceDriver.Interface

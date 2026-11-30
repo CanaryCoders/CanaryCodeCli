@@ -6,7 +6,7 @@ let stop: () => void
 beforeEach(() => {
   document.body.innerHTML = `
     <header>
-      <a href="/" data-nav-logo aria-label="OpenCode home" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="25"></svg></a>
+      <a href="/" data-nav-logo aria-label="CanaryCode home" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="25"></svg></a>
       <a href="/data" data-nav-name>Data</a>
     </header>
     <main><a href="#elsewhere">Elsewhere</a></main>`
@@ -42,11 +42,11 @@ describe("logo menu", () => {
         .slice(8)
         .map((item) => item.getAttribute("href")),
     ).toEqual([
-      "https://example.test/files/site/2026-11/opencode-brand-assets.zip",
+      "https://example.test/files/site/2026-11/canarycode-brand-assets.zip",
       "https://example.test/brand",
       "https://example.test/press",
     ])
-    expect(items(menu)[0]!.getAttribute("download")).toBe("opencode-logo-transparent-light.svg")
+    expect(items(menu)[0]!.getAttribute("download")).toBe("canarycode-logo-transparent-light.svg")
     expect(items(menu)[0]!.querySelector("svg")).not.toBeNull()
   })
 
@@ -110,7 +110,7 @@ describe("closing", () => {
 
   test("tells the host when it opens, so it can close its own menus", () => {
     const opened: string[] = []
-    document.addEventListener("opencode-nav-menu-open", () => opened.push("open"), { once: true })
+    document.addEventListener("canarycode-nav-menu-open", () => opened.push("open"), { once: true })
 
     press(logo(), "ContextMenu")
 

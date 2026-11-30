@@ -11,10 +11,10 @@ import {
   type SessionMessageAssistantTool,
   type SessionMessageIdle,
   type SessionMessageInfo,
-} from "@opencode/client/promise"
-import { SessionMessage } from "@opencode/schema/session-message"
+} from "@canarycode/client/promise"
+import { SessionMessage } from "@canarycode/schema/session-message"
 import { EOL } from "node:os"
-import { toolOutputText, type MiniToolPart } from "@opencode/tui/mini/tool"
+import { toolOutputText, type MiniToolPart } from "@canarycode/tui/mini/tool"
 import { UI } from "./ui"
 
 type Input = {
@@ -126,7 +126,7 @@ export async function runNonInteractivePrompt(input: Input) {
         { sessionID: form.sessionID, formID: form.id, ...(question ? { message: QUESTION_CANCELLED_FEEDBACK } : {}) },
         // A global form is found through its location.
         ...(form.sessionID === "global"
-          ? [{ headers: { "x-opencode-directory": encodeURIComponent(input.location.directory) } }]
+          ? [{ headers: { "x-canarycode-directory": encodeURIComponent(input.location.directory) } }]
           : []),
       )
       .catch((error) => {

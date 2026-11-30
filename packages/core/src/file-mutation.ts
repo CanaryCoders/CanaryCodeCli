@@ -1,11 +1,11 @@
 export * as FileMutation from "./file-mutation.js"
 
 import { isUtf8 } from "node:buffer"
-import { makeGlobalNode, makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode, makeLocationNode } from "@canarycode/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import { KeyedMutex } from "./effect/keyed-mutex.js"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Bom } from "@opencode/util/bom"
+import { FSUtil } from "@canarycode/util/fs-util"
+import { Bom } from "@canarycode/util/bom"
 import { Environment } from "./environment/index.js"
 import type { Files } from "./environment/index.js"
 import { FileAccess } from "./file-access.js"
@@ -51,7 +51,7 @@ export interface Interface {
   ) => Effect.Effect<TextWriteResult, Environment.WrongKind | Environment.Failed>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/FileMutation") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/FileMutation") {}
 
 export class InvalidUtf8Error extends Schema.TaggedError<InvalidUtf8Error>()("FileMutation.InvalidUtf8Error", {
   path: Schema.String,
@@ -89,7 +89,7 @@ export const syncTextBom = Effect.fn("FileMutation.syncTextBom")(function* (
 
 /** Share transaction locks across Location graphs within the same host. */
 class TransactionLocks extends Context.Service<TransactionLocks, KeyedMutex.KeyedMutex<string>>()(
-  "@opencode/FileMutation.TransactionLocks",
+  "@canarycode/FileMutation.TransactionLocks",
 ) {}
 
 const transactionLocksNode = makeGlobalNode({
@@ -99,7 +99,7 @@ const transactionLocksNode = makeGlobalNode({
 })
 
 /**
- * Mutation locking is host-local and serializes cooperating OpenCode
+ * Mutation locking is host-local and serializes cooperating CanaryCode
  * changes; external writes can still race.
  */
 const layer = Layer.effect(

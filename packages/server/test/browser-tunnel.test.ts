@@ -7,20 +7,20 @@ import {
   BROWSER_TUNNEL_PROTOCOL_HEADER,
   BROWSER_TUNNEL_SESSION_HEADER,
   BROWSER_TUNNEL_TICKET_HEADER,
-} from "@opencode/protocol/groups/experimental/browser-tunnel"
-import { AbsolutePath } from "@opencode/schema/schema"
+} from "@canarycode/protocol/groups/experimental/browser-tunnel"
+import { AbsolutePath } from "@canarycode/schema/schema"
 import { Deferred, Effect, Fiber, Schedule, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpServer } from "effect/http"
 import { once } from "node:events"
 import { connect } from "node:net"
-import { OpenCode } from "../../client/src/effect/index"
+import { CanaryCode } from "../../client/src/effect/index"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { Browser } from "../../plugin-browser/src/rpc"
 import { BrowserTunnelHost, StreamWire } from "../../plugin-browser/src/stream"
 import { ServerProcess } from "../src/process"
 
-const authHeader = `Basic ${btoa("opencode:secret")}`
+const authHeader = `Basic ${btoa("canarycode:secret")}`
 
 // Refusals are HTTP responses. Reading them before any WebSocket exists avoids runtime-specific WS error events.
 const upgradeStatus = (url: URL, headers: Record<string, string>) =>
@@ -68,7 +68,7 @@ const echoServer = Effect.acquireRelease(
 
 const bootServer = (enabled = true) =>
   Effect.gen(function* () {
-    const directory = (yield* tmpdirScoped("opencode-browser-tunnel-")).path
+    const directory = (yield* tmpdirScoped("canarycode-browser-tunnel-")).path
     const server = yield* ServerProcess.start<never, never>({
       hostname: "127.0.0.1",
       port: 0,
@@ -85,7 +85,7 @@ const bootServer = (enabled = true) =>
     })
     const base = HttpServer.formatAddress(server.address)
     const http = yield* HttpClient.HttpClient
-    const client = yield* OpenCode.make({ baseUrl: base }).pipe(
+    const client = yield* CanaryCode.make({ baseUrl: base }).pipe(
       Effect.provideService(
         HttpClient.HttpClient,
         HttpClient.mapRequest(http, HttpClientRequest.setHeader("authorization", authHeader)),
@@ -94,7 +94,7 @@ const bootServer = (enabled = true) =>
     const location = { directory: AbsolutePath.make(directory) }
     yield* client.plugin.list({ location }).pipe(
       Effect.repeat({
-        until: (res) => res.data.some((p) => p.id === "opencode.browser"),
+        until: (res) => res.data.some((p) => p.id === "canarycode.browser"),
         schedule: Schedule.spaced("50 millis").pipe(Schedule.upTo({ duration: "10 seconds" })),
       }),
     )

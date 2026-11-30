@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect } from "bun:test"
 import { Effect, Schema } from "effect"
-import { Integration } from "@opencode/core/integration"
-import { WebSearch } from "@opencode/core/websearch"
-import { WebSearchExa } from "@opencode/core/plugin/websearch/exa"
-import { WebSearchFirecrawl } from "@opencode/core/plugin/websearch/firecrawl"
-import { WebSearchMcp } from "@opencode/core/plugin/websearch/mcp"
-import { WebSearchParallel } from "@opencode/core/plugin/websearch/parallel"
-import { WebSearchTavily } from "@opencode/core/plugin/websearch/tavily"
-import { WebSearchTinyFish } from "@opencode/core/plugin/websearch/tinyfish"
+import { Integration } from "@canarycode/core/integration"
+import { WebSearch } from "@canarycode/core/websearch"
+import { WebSearchExa } from "@canarycode/core/plugin/websearch/exa"
+import { WebSearchFirecrawl } from "@canarycode/core/plugin/websearch/firecrawl"
+import { WebSearchMcp } from "@canarycode/core/plugin/websearch/mcp"
+import { WebSearchParallel } from "@canarycode/core/plugin/websearch/parallel"
+import { WebSearchTavily } from "@canarycode/core/plugin/websearch/tavily"
+import { WebSearchTinyFish } from "@canarycode/core/plugin/websearch/tinyfish"
 import { host, integrationHost, webSearchHost } from "./host"
 import {
   requests,
@@ -287,7 +287,7 @@ describe("built-in web search providers", () => {
       )
       expect(requests[0]).toMatchObject({
         url: WebSearchTavily.endpoint,
-        headers: { "x-client-name": "opencode2", "x-tavily-access-mode": "keyless" },
+        headers: { "x-client-name": "canarycode2", "x-tavily-access-mode": "keyless" },
         body: {
           query: "effect typescript",
           search_depth: "basic",
@@ -303,7 +303,7 @@ describe("built-in web search providers", () => {
       })
       yield* websearch.query(query)
       expect(requests[1]).toMatchObject({
-        headers: { authorization: "Bearer tavily-secret", "x-client-name": "opencode2" },
+        headers: { authorization: "Bearer tavily-secret", "x-client-name": "canarycode2" },
       })
       expect(requests[1]?.headers["x-tavily-access-mode"]).toBeUndefined()
     }),

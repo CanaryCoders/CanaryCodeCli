@@ -1,7 +1,7 @@
 export * as WorkspaceConnector from "./workspace-connector.js"
 
-import type { Workspace } from "@opencode/schema/workspace"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import type { Workspace } from "@canarycode/schema/workspace"
+import { makeGlobalNode } from "@canarycode/util/effect/app-node"
 import { Context, Effect, Layer } from "effect"
 import { type Driver, EnvironmentDriver } from "./driver.js"
 
@@ -10,7 +10,7 @@ export interface Interface {
   readonly connect: (workspaceID: Workspace.ID) => Effect.Effect<Driver>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/WorkspaceConnector") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/WorkspaceConnector") {}
 
 /**
  * Default fail-closed connector for hosts and tests without workspaces: every operation in a workspace

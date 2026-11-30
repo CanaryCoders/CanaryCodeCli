@@ -3,9 +3,9 @@
 // machine links with WebSocket Hibernation.
 import { Context, Effect, Scope } from "effect"
 import { ChildProcess } from "effect/process"
-import type { DurableObjectStorage } from "@opencode/core/database/sqlite.workerd"
-import { Environment } from "@opencode/core/environment/index"
-import { Machines } from "@opencode/core/machine/machines"
+import type { DurableObjectStorage } from "@canarycode/core/database/sqlite.workerd"
+import { Environment } from "@canarycode/core/environment/index"
+import { Machines } from "@canarycode/core/machine/machines"
 import { ServerFetch } from "../src/fetch"
 import { ServerWorkerd } from "../src/workerd"
 import type { WorkerdMachineLink } from "../src/workerd-machine-link"
@@ -41,7 +41,7 @@ type Ctx = State & WorkerdMachineLink.State & { abort(reason?: string): void }
 
 /**
  * A home whose machine links hibernate: `ctx` is passed as `state` and its WebSocket methods are forwarded. Routes
- * under `/__probe/` exist only for the probe. workerd evicts an idle object after ten seconds, but OpenCode's server
+ * under `/__probe/` exist only for the probe. workerd evicts an idle object after ten seconds, but CanaryCode's server
  * holds Effect timers that keep it from ever being idle, so `wake` stands in: it forgets this wake's server without
  * closing anything, as hibernation does, and boots the next over the same storage and sockets through a fresh `ctx`, as
  * each wake has. `abort` resets the object as a crash or deploy does, which drops its sockets. `roundtrip` writes a

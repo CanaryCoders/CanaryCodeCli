@@ -1,6 +1,6 @@
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
-import { Dialog } from "@opencode/ui/dialog"
+import { Button } from "@canarycode/ui/button"
+import { useDialog } from "@canarycode/ui/context/dialog"
+import { Dialog } from "@canarycode/ui/dialog"
 import { showToast } from "@/shell/notifications/toast"
 import { onMount } from "solid-js"
 import { ConnectedModelPicker } from "./connected-models"
@@ -25,12 +25,12 @@ const google: Groups = [
 
 const workspace: Groups = [
   {
-    provider: { id: "opencode-go", name: "Acme / OpenCode Go" },
-    models: models("opencode-go", ["GLM-5 Go", "Kimi K3", "DeepSeek V4 Pro", "Qwen 4 Coder"]),
+    provider: { id: "canarycode-go", name: "Acme / CanaryCode Go" },
+    models: models("canarycode-go", ["GLM-5 Go", "Kimi K3", "DeepSeek V4 Pro", "Qwen 4 Coder"]),
   },
   {
-    provider: { id: "opencode", name: "Acme / OpenCode Zen" },
-    models: models("opencode", ["Claude Opus 5.5", "Claude Sonnet 5", "GPT-5.6", "Gemini 3 Pro", "Big Pickle"]),
+    provider: { id: "canarycode", name: "Acme / CanaryCode Zen" },
+    models: models("canarycode", ["Claude Opus 5.5", "Claude Sonnet 5", "GPT-5.6", "Gemini 3 Pro", "Big Pickle"]),
   },
 ]
 
@@ -73,12 +73,12 @@ export const SingleProvider = { render: () => <PickerStory providerName="Google"
 
 /** A Console workspace: one section per provider, named without the workspace prefix. */
 export const ConsoleWorkspace = {
-  render: () => <PickerStory providerName="OpenCode" groups={workspace} workspace={{ prefix: "Acme / " }} />,
+  render: () => <PickerStory providerName="CanaryCode" groups={workspace} workspace={{ prefix: "Acme / " }} />,
 }
 
 /** A Console sign-in through a remote server names the server it is stored on. */
 export const ConsoleRemote = {
   render: () => (
-    <PickerStory providerName="OpenCode" groups={workspace} workspace={{ prefix: "Acme / " }} server="Dev box" />
+    <PickerStory providerName="CanaryCode" groups={workspace} workspace={{ prefix: "Acme / " }} server="Dev box" />
   ),
 }

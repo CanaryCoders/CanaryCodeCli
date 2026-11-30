@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, jest, test } from "bun:test"
-import type { SessionRef } from "@opencode/plugin/gui"
+import type { SessionRef } from "@canarycode/plugin/gui"
 import type { ModelSelection } from "@/providers/models/selection"
 import { PROMPT_GATE_TIMEOUT_MS, settlePromptGates } from "@/runtime/plugin/prompt-gate"
 import type { SessionMessageHandoff } from "@/session/handoff"
-import { Skill } from "@opencode/schema/skill"
+import { Skill } from "@canarycode/schema/skill"
 import { createRoot } from "solid-js"
 import type {
   ActiveComposerAdapter,

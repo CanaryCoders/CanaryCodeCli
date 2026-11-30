@@ -6,13 +6,13 @@ const file = (name: string) => ({ name, directory: false })
 const directory = (name: string) => ({ name, directory: true })
 
 describe("hasExistingAppState", () => {
-  test("recognizes state from an earlier OpenCode launch but not files Electron creates on a fresh install", () => {
+  test("recognizes state from an earlier CanaryCode launch but not files Electron creates on a fresh install", () => {
     expect(hasExistingAppState([])).toBe(false)
     expect(hasExistingAppState([file("Local State"), directory("Crashpad")])).toBe(false)
-    expect(hasExistingAppState([file("opencode.settings")])).toBe(true)
-    expect(hasExistingAppState([file("opencode.global.dat")])).toBe(true)
+    expect(hasExistingAppState([file("canarycode.settings")])).toBe(true)
+    expect(hasExistingAppState([file("canarycode.global.dat")])).toBe(true)
     expect(hasExistingAppState([file("drafts.sqlite")])).toBe(true)
     expect(hasExistingAppState([file("window-state-abc.json")])).toBe(true)
-    expect(hasExistingAppState([directory("opencode")])).toBe(true)
+    expect(hasExistingAppState([directory("canarycode")])).toBe(true)
   })
 })

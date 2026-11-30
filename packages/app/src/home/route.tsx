@@ -1,4 +1,4 @@
-import { ScrollView } from "@opencode/ui/scroll-view"
+import { ScrollView } from "@canarycode/ui/scroll-view"
 import { createMediaQuery } from "@solid-primitives/media"
 import { useNavigate } from "@solidjs/router"
 import { createMemo, onMount, Show } from "solid-js"

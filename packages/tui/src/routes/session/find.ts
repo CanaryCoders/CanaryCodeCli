@@ -1,4 +1,4 @@
-import type { SessionMessageInfo } from "@opencode/client"
+import type { SessionMessageInfo } from "@canarycode/client"
 import type { LineInfo, TextChunk } from "@opentui/core"
 import { stringWidth } from "../../util/string-width"
 import { resolvePart, type SessionRow } from "./rows"

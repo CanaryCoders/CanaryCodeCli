@@ -19,18 +19,18 @@ import {
 import { createStore } from "solid-js/store"
 import { useLocal, type ModelSelection } from "@/providers/models/selection"
 import { isFreeModel } from "@/providers/models/models"
-import { useDialog } from "@opencode/ui/context/dialog"
+import { useDialog } from "@canarycode/ui/context/dialog"
 import { popularProviders } from "@/providers/catalog/providers"
-import { Button } from "@opencode/ui/button"
-import { Badge } from "@opencode/ui/badge"
-import { Dialog, DialogBody, DialogTitle } from "@opencode/ui/dialog"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
-import { Keybind } from "@opencode/ui/keybind"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
-import { SearchHighlight, SearchList, type SearchListHandle, type SearchListRow } from "@opencode/ui/search-list"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { TextInput } from "@opencode/ui/text-input"
+import { Button } from "@canarycode/ui/button"
+import { Badge } from "@canarycode/ui/badge"
+import { Dialog, DialogBody, DialogTitle } from "@canarycode/ui/dialog"
+import { Icon } from "@canarycode/ui/icon"
+import { IconButton } from "@canarycode/ui/icon-button"
+import { Keybind } from "@canarycode/ui/keybind"
+import { MenuScroll } from "@canarycode/ui/menu-scroll"
+import { SearchHighlight, SearchList, type SearchListHandle, type SearchListRow } from "@canarycode/ui/search-list"
+import { Tooltip } from "@canarycode/ui/tooltip"
+import { TextInput } from "@canarycode/ui/text-input"
 import { ModelTooltip } from "./tooltip"
 import { ModelDetails } from "./details"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -654,7 +654,7 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
     signInAccounts(providerAccounts(integrations.list().find((integration) => integration.id === CONSOLE_INTEGRATION))),
   )
 
-  const go = () => !!labels.group()?.providers.some((provider) => provider.id === "opencode-go")
+  const go = () => !!labels.group()?.providers.some((provider) => provider.id === "canarycode-go")
 
   // Loaded with the budgets above. Only a workspace the member subscribes to Go in has an allowance.
   const goUsage = () => data.location.usage.limits(location().ref)?.go
@@ -752,8 +752,8 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
     void dialog.show(() => <DialogConnectProvider directory={location().directory} selection={props.model} />)
   }
 
-  // Add account signs in to another OpenCode account; Manage accounts opens OpenCode's accounts.
-  const connectOpenCode = async (accounts: boolean) => {
+  // Add account signs in to another CanaryCode account; Manage accounts opens CanaryCode's accounts.
+  const connectCanaryCode = async (accounts: boolean) => {
     const { DialogConnectProvider, useProviderConnectController } = await import("@/providers/connect/dialog")
     const controller = useProviderConnectController()
     controller.select(CONSOLE_INTEGRATION)
@@ -1149,7 +1149,7 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
         type="button"
         {...row.attrs}
         // The highlight moves with the arrow keys while the search field keeps focus, so Tab skips the rows and reaches
-        // the controls among them, such as the OpenCode account menu.
+        // the controls among them, such as the CanaryCode account menu.
         tabIndex={-1}
         data-option-key={row.model.id}
         aria-current={selected() ? "true" : undefined}
@@ -1293,22 +1293,22 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
                       onActivate={(account) =>
                         void accountActions.activate({
                           integrationID: CONSOLE_INTEGRATION,
-                          provider: language.t("provider.connect.opencode.name"),
+                          provider: language.t("provider.connect.canarycode.name"),
                           account,
                         })
                       }
-                      onAdd={() => void connectOpenCode(false)}
-                      onManage={() => void connectOpenCode(true)}
+                      onAdd={() => void connectCanaryCode(false)}
+                      onManage={() => void connectCanaryCode(true)}
                       onViewUsage={() => void dialog.show(() => <DialogUsage location={location().ref} />)}
                     />
                   )}
                 </Show>
-                {/* OpenCode's own models sit right under the group's header, which also heads Go's when they lead. */}
+                {/* CanaryCode's own models sit right under the group's header, which also heads Go's when they lead. */}
                 <Show
                   when={
                     !(
                       row.workspace === "lead" &&
-                      (row.item.provider.id === "opencode" || row.item.provider.id === "opencode-go")
+                      (row.item.provider.id === "canarycode" || row.item.provider.id === "canarycode-go")
                     )
                   }
                 >
@@ -1320,7 +1320,7 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
                     <span class="min-w-0 truncate">
                       {row.list
                         ? language.t(listTitles[row.list])
-                        : row.workspace && row.item.provider.id === "opencode-go"
+                        : row.workspace && row.item.provider.id === "canarycode-go"
                           ? language.t("dialog.model.group.go")
                           : labels.name(row.item.provider)}
                     </span>

@@ -1,6 +1,6 @@
 export * as Join from "./join.js"
 
-import { InviteReach } from "@opencode/schema/machine"
+import { InviteReach } from "@canarycode/schema/machine"
 import { Option, Schema } from "effect"
 
 const PREFIX = "ocjoin_"

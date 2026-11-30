@@ -1,6 +1,6 @@
-import type { UsageLimitsInfo } from "@opencode/client/promise"
-import { Button } from "@opencode/ui/button"
-import { useDialog } from "@opencode/ui/context/dialog"
+import type { UsageLimitsInfo } from "@canarycode/client/promise"
+import { Button } from "@canarycode/ui/button"
+import { useDialog } from "@canarycode/ui/context/dialog"
 import { onMount } from "solid-js"
 import { createStore } from "solid-js/store"
 import { DialogStoryRuntime } from "@/lab/dialog-story-runtime"
@@ -27,7 +27,7 @@ function makeModel(input: {
     api: {
       id: input.id,
       url: `https://api.${input.providerID}.example/v1`,
-      npm: `@opencode/ai/providers/${input.providerID}`,
+      npm: `@canarycode/ai/providers/${input.providerID}`,
     },
     name: input.name,
     family: input.family,
@@ -64,8 +64,8 @@ const models: StoryModel[] = [
   makeModel({
     id: "kimi-k3",
     name: "Kimi K3",
-    providerID: "opencode-go",
-    providerName: "OpenCode Go",
+    providerID: "canarycode-go",
+    providerName: "CanaryCode Go",
     family: "kimi",
     inputCost: 1,
     outputCost: 3,
@@ -74,8 +74,8 @@ const models: StoryModel[] = [
   makeModel({
     id: "big-pickle",
     name: "Big Pickle",
-    providerID: "opencode",
-    providerName: "OpenCode Zen",
+    providerID: "canarycode",
+    providerName: "CanaryCode Zen",
     family: "pickle",
     inputCost: 0,
     outputCost: 0,
@@ -83,8 +83,8 @@ const models: StoryModel[] = [
   makeModel({
     id: "claude-opus-5-5",
     name: "Claude Opus 5.5",
-    providerID: "opencode",
-    providerName: "OpenCode Zen",
+    providerID: "canarycode",
+    providerName: "CanaryCode Zen",
     family: "claude-opus",
     inputCost: 5,
     outputCost: 25,
@@ -118,13 +118,13 @@ const manyModels: StoryModel[] = [
   ),
 ]
 
-// A Console workspace's catalog, its free model, a paid model of OpenCode's own and its Go models, beside Anthropic.
+// A Console workspace's catalog, its free model, a paid model of CanaryCode's own and its Go models, beside Anthropic.
 const workspaceModels: StoryModel[] = [
   ...[
     { id: "big-pickle", name: "Big Pickle", family: "pickle", inputCost: 0, outputCost: 0 },
     { id: "claude-opus-5-5", name: "Claude Opus 5.5", family: "claude-opus", inputCost: 5, outputCost: 25 },
   ].map((model) =>
-    makeModel({ ...model, providerID: "opencode", providerName: "Personal / OpenCode", integrationID: "opencode" }),
+    makeModel({ ...model, providerID: "canarycode", providerName: "Personal / CanaryCode", integrationID: "canarycode" }),
   ),
   ...[
     { id: "kimi-k3", name: "Kimi K3", family: "kimi" },
@@ -132,9 +132,9 @@ const workspaceModels: StoryModel[] = [
   ].map((model) =>
     makeModel({
       ...model,
-      providerID: "opencode-go",
-      providerName: "Personal / OpenCode Go",
-      integrationID: "opencode",
+      providerID: "canarycode-go",
+      providerName: "Personal / CanaryCode Go",
+      integrationID: "canarycode",
       inputCost: 1,
       outputCost: 3,
     }),
@@ -145,10 +145,10 @@ const workspaceModels: StoryModel[] = [
 // The sign-in accounts, the active one first, and an API key the picker's menu leaves out.
 const consoleAccounts = (...labels: string[]) => [
   {
-    id: "opencode",
-    name: "OpenCode Console",
+    id: "canarycode",
+    name: "CanaryCode Console",
     methods: [
-      { type: "oauth" as const, id: "console", label: "OpenCode Console account" },
+      { type: "oauth" as const, id: "console", label: "CanaryCode Console account" },
       { type: "key" as const, label: "API key (service account)" },
     ],
     connections: [
@@ -174,7 +174,7 @@ const goUsage = (percents: [number, number, number], limited = false): UsageLimi
   })
 
   return {
-    workspace: { id: "wrk_story", name: "Personal", usageURL: "https://opencode.ai/workspace/wrk_story/usage" },
+    workspace: { id: "wrk_story", name: "Personal", usageURL: "https://canarycode.ai/workspace/wrk_story/usage" },
     go: { rolling: window(percents[0], 2), weekly: window(percents[1], 96), monthly: window(percents[2], 432) },
     budgets: [],
   }
@@ -194,7 +194,7 @@ function SelectorStory(props: {
   const dialog = useDialog()
 
   const [store, setStore] = createStore<{ current: string; favorite: string[]; variant?: string }>({
-    current: props.empty ? "" : "opencode:claude-opus-5-5",
+    current: props.empty ? "" : "canarycode:claude-opus-5-5",
     favorite: props.many
       ? ["anthropic:claude-sonnet-5", "zeta:zz-model-24"]
       : props.favorite
@@ -282,7 +282,7 @@ export const LongList = {
 export const ProviderOnly = {
   render: () => (
     <DialogStoryRuntime>
-      <SelectorStory provider="opencode" />
+      <SelectorStory provider="canarycode" />
     </DialogStoryRuntime>
   ),
 }
@@ -295,7 +295,7 @@ export const NoModels = {
   ),
 }
 
-/** Signed in to a Console workspace with Go, with another OpenCode account to switch to. */
+/** Signed in to a Console workspace with Go, with another CanaryCode account to switch to. */
 export const Workspace = {
   render: () => (
     <DialogStoryRuntime integrations={consoleAccounts("Personal", "Acme")}>

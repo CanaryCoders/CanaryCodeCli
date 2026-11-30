@@ -1,4 +1,4 @@
-/* The OpenCode nav logo menu (index.ts) and shared header lockup: cards with blue hover, as on opencode.ai.
+/* The CanaryCode nav logo menu (index.ts) and shared header lockup: cards with blue hover, as on canarycode.ai.
    No panel; each item is a card on the see-through pop-up surface, its thumbnail, a divider, then its label. The menu
    sits in the page's body (or the top layer), so only these rules style it. A host recolours it by setting these on an
    ancestor of its triggers (the menu copies them when it opens):
@@ -190,19 +190,19 @@
   }
 }
 
-/* The OpenCode bar's metrics, opencode.ai's (site.css: the logo 25px from the top and the start edge, in the box of
+/* The CanaryCode bar's metrics, canarycode.ai's (site.css: the logo 25px from the top and the start edge, in the box of
    "[1]" at 15px; the 56px phone top bar with its 24 × 30 logo box), so a product's bar puts everything where
-   opencode.ai does and moving between them never jumps:
+   canarycode.ai does and moving between them never jumps:
      --nav-bar-height     the bar, its 1px rule included (75 + 1; 56 on phones, the rule drawn inside)
      --nav-edge           the start edge of the logo's box
-     --nav-end            the end edge of the bar's last item (opencode.ai's GitHub mark; the phone menu button)
-     --nav-rule           the bar's rule colour (opencode.ai's --border) */
+     --nav-end            the end edge of the bar's last item (canarycode.ai's GitHub mark; the phone menu button)
+     --nav-rule           the bar's rule colour (canarycode.ai's --border) */
 :root {
   --nav-bar-height: 76px;
   --nav-edge: 24px;
   --nav-end: 17.5px;
   --nav-rule: light-dark(hsl(0 0% 88%), hsl(0 0% 18%));
-  /* The product name's hover fill, opencode.ai's lockup hover: the hover step of the shared grey scale. Fixed, so it
+  /* The product name's hover fill, canarycode.ai's lockup hover: the hover step of the shared grey scale. Fixed, so it
      is the same on every page background. */
   --nav-name-hover: light-dark(#eeeeee, #242424);
   /* The product name after the mark (and the docs' DOCS): its size, and the padding under it that puts OpenMono's
@@ -227,7 +227,7 @@
   }
 }
 
-/* The lockup: the logo (`data-nav-logo`, a 20 × 25 mark at whole pixels in its box, as on opencode.ai), then the
+/* The lockup: the logo (`data-nav-logo`, a 20 × 25 mark at whole pixels in its box, as on canarycode.ai), then the
    product's name (`data-nav-name`) 12px after the box: OpenMono Bold 15px caps whose 6px padding is the
    highlight, --nav-name-hover while hovered or pressed. Placed at --nav-edge, centred in the bar. */
 [data-nav-lockup] {

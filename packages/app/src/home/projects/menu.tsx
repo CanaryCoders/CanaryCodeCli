@@ -1,5 +1,5 @@
 import { Show } from "solid-js"
-import { Menu } from "@opencode/ui/menu"
+import { Menu } from "@canarycode/ui/menu"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ServerConnection } from "@/runtime/server/registry"

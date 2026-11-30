@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/update",
+  "name": "@canarycode/update",
   "version": "2.4.3",
   "private": true,
   "type": "module",

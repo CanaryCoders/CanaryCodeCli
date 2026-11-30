@@ -1,20 +1,20 @@
 import { describe, expect } from "bun:test"
 import { Context, Effect, Layer } from "effect"
 import type { HttpClientError } from "effect/http"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Config } from "@opencode/core/config"
-import { Flag } from "@opencode/core/flag"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Permission } from "@opencode/core/permission"
-import { KV } from "@opencode/core/kv"
-import { Form } from "@opencode/core/form"
-import { WebSearch } from "@opencode/core/websearch"
-import { Session } from "@opencode/core/session"
-import { toSessionError } from "@opencode/core/session/to-session-error"
-import { Tool } from "@opencode/core/tool"
-import { WebSearchTool } from "@opencode/core/tool/plugin/websearch"
-import { WebSearchMcp } from "@opencode/core/plugin/websearch/mcp"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { Config } from "@canarycode/core/config"
+import { Flag } from "@canarycode/core/flag"
+import { LayerNode } from "@canarycode/util/effect/layer-node"
+import { Permission } from "@canarycode/core/permission"
+import { KV } from "@canarycode/core/kv"
+import { Form } from "@canarycode/core/form"
+import { WebSearch } from "@canarycode/core/websearch"
+import { Session } from "@canarycode/core/session"
+import { toSessionError } from "@canarycode/core/session/to-session-error"
+import { Tool } from "@canarycode/core/tool"
+import { WebSearchTool } from "@canarycode/core/tool/plugin/websearch"
+import { WebSearchMcp } from "@canarycode/core/plugin/websearch/mcp"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import { testEffect } from "./lib/effect"
 import { permissionLayer } from "./lib/permission"
 import { toolIdentity, executeTool, registerToolPlugin, toolDefinitions, toolNodeReplacements } from "./lib/tool"
@@ -238,7 +238,7 @@ describe("WebSearchTool registration", () => {
           fields: [
             {
               key: "choice",
-              description: "Allow OpenCode to search the web for up-to-date information?",
+              description: "Allow CanaryCode to search the web for up-to-date information?",
               type: "string",
               required: true,
               custom: false,

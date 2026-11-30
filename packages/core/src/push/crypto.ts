@@ -3,7 +3,7 @@ export * as PushCrypto from "./crypto.js"
 import { createCipheriv, createECDH, hkdfSync, randomBytes, type ECDH } from "node:crypto"
 import { Option } from "effect"
 
-export const context = "OpenCode mobile notifications v2"
+export const context = "CanaryCode mobile notifications v2"
 
 export interface Agreement {
   readonly serverKey: string

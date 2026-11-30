@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test"
-import { Command } from "@opencode/core/command"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Session } from "@opencode/schema/session"
+import { Command } from "@canarycode/core/command"
+import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
+import { Session } from "@canarycode/schema/session"
 import { Effect } from "effect"
 import { testEffect } from "./lib/effect"
 

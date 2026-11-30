@@ -1,7 +1,7 @@
 export * as BrowserTunnelHost from "./tunnel-host.js"
 
-import type { Location } from "@opencode/schema/location"
-import type { Session } from "@opencode/schema/session"
+import type { Location } from "@canarycode/schema/location"
+import type { Session } from "@canarycode/schema/session"
 import { Context, type Effect } from "effect"
 
 export const STREAM_CAPABILITY = "tunnel.ws.v1" as const
@@ -52,7 +52,7 @@ export interface Interface {
 }
 
 /** Optional host service; undefined in standalone unit tests without a WebSocket upgrade server. */
-export const Reference = Context.Reference<Interface | undefined>("@opencode/BrowserTunnelHost", {
+export const Reference = Context.Reference<Interface | undefined>("@canarycode/BrowserTunnelHost", {
   defaultValue: () => undefined,
 })
 

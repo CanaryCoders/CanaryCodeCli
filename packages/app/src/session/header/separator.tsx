@@ -1,4 +1,4 @@
-import { Slash } from "@opencode/ui/slash"
+import { Slash } from "@canarycode/ui/slash"
 
 /**
  * The slash between breadcrumb segments, with `gap` px of visible space on both sides. `before` and `after` are the

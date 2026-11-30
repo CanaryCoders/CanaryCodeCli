@@ -1,14 +1,14 @@
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createData, type CreateDataInput } from "../src/solid"
-import { OpenCode, type OpenCodeEvent } from "../src/promise"
+import { CanaryCode, type OpenCodeEvent } from "../src/promise"
 
 const sessionID = "ses_pending"
 
 function fixture() {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
-    baseUrl: "http://opencode.local",
+  const api = CanaryCode.make({
+    baseUrl: "http://canarycode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
       return request.method === "GET" ? Response.json({ data: [] }) : Response.json({ data: {} })

@@ -1,7 +1,7 @@
 export * as SessionCwdInstructions from "./cwd-instructions.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { containsDirectory } from "@opencode/util/path"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
+import { containsDirectory } from "@canarycode/util/path"
 import { eq } from "drizzle-orm"
 import { Context, Effect, Layer, Option, Schema } from "effect"
 import { Database } from "../database/database.js"
@@ -31,7 +31,7 @@ export interface Interface {
   ) => Effect.Effect<Instructions.List>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionCwdInstructions") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/SessionCwdInstructions") {}
 
 const render = (value: Value) => InstructionDiscovery.render(Array.isArray(value) ? value : [value])
 

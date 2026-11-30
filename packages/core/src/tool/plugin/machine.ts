@@ -1,7 +1,7 @@
 export * as MachineTools from "./machine.js"
 
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { ToolFailure } from "@opencode/ai/effect"
+import type { Context } from "@canarycode/plugin/effect/plugin"
+import { ToolFailure } from "@canarycode/ai/effect"
 import { Effect, Schema } from "effect"
 import { Environment } from "../../environment/index.js"
 import { FileAccess } from "../../file-access.js"
@@ -36,7 +36,7 @@ const UnforwardInput = Schema.Struct({
 const UnforwardOutput = Schema.Struct({ removed: Schema.Boolean })
 
 export const Plugin = {
-  id: "opencode.tool.machine",
+  id: "canarycode.tool.machine",
   effect: Effect.fn("MachineTools.Plugin")(function* (ctx: Context) {
     const environment = yield* Environment.Service
     const machines = yield* Machines.Service

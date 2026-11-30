@@ -1,6 +1,6 @@
 export * as ModelResolver from "./model-resolver.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import {
   DecisionModel,
   DecisionModelCompatibility,
@@ -12,15 +12,15 @@ import {
   type ProviderPackage,
   VideoModel,
   VideoModelSchema,
-} from "@opencode/ai/effect"
-import { Auth, mergeTransport } from "@opencode/ai/route"
+} from "@canarycode/ai/effect"
+import { Auth, mergeTransport } from "@canarycode/ai/route"
 import { Context, Effect, Layer, Schema, Struct } from "effect"
 import { AISDK } from "./aisdk.js"
 import { Credential } from "./credential.js"
 import { Integration } from "./integration.js"
 import { Capabilities, Compatibility, ID, Info, Model, Ref, VariantID } from "./model.js"
 import type { RuntimeInfo } from "./model.js"
-import { Npm } from "@opencode/util/npm"
+import { Npm } from "@canarycode/util/npm"
 import { Provider } from "./provider.js"
 
 export class VariantUnavailableError extends Schema.TaggedError<VariantUnavailableError>()(
@@ -160,7 +160,7 @@ export interface Interface {
   readonly resolveDecision: (ref: Ref) => Effect.Effect<DecisionModel | undefined, MediaError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ModelResolver") {}
+export class Service extends Context.Service<Service, Interface>()("@canarycode/ModelResolver") {}
 
 // Variant resolution adds request-local overlays without changing the committed model snapshot.
 export const withVariant = (
@@ -296,14 +296,14 @@ const capabilities = (base: LanguageModel["capabilities"], compatibility: Compat
   ...("supportsSystemUpdates" in compatibility ? { systemUpdates: compatibility.supportsSystemUpdates } : {}),
 })
 
-const gzipProviders = new Set<string>([Provider.ID.opencode, "opencode-go"])
+const gzipProviders = new Set<string>([Provider.ID.canarycode, "canarycode-go"])
 
 const isOpencodeHost = (value: string | undefined) => {
   if (!value || !URL.canParse(value)) return false
   const url = new URL(value)
   if (url.protocol !== "https:") return false
   const host = url.hostname.toLowerCase()
-  return host === "opencode.ai" || host.endsWith(".opencode.ai")
+  return host === "canarycode.ai" || host.endsWith(".canarycode.ai")
 }
 
 const defaultEncoding = (
@@ -313,7 +313,7 @@ const defaultEncoding = (
 ) => {
   const explicit = Provider.encoding(configured)
   if (explicit !== undefined) return explicit
-  if (["1", "true"].includes(globalThis.process?.env?.OPENCODE_DISABLE_GZIP?.toLowerCase() ?? "")) return undefined
+  if (["1", "true"].includes(globalThis.process?.env?.CANARYCODE_DISABLE_GZIP?.toLowerCase() ?? "")) return undefined
   return gzipProviders.has(resolved.canonical ?? resolved.providerID) && isOpencodeHost(baseURL)
     ? ("gzip" as const)
     : undefined
@@ -454,7 +454,7 @@ const nativeCredentialSettings = (model: RuntimeInfo, specifier: string, credent
   if (credential.type === "key") return { apiKey: credential.key }
   if (credential.type === "oauth") return tokenSettings(specifier, credential.access)
   // The Bedrock plugin projects the saved profile into settings; SigV4 keeps an ambient bearer token from taking over.
-  if (specifier.startsWith("@opencode/ai/providers/amazon-bedrock")) return { auth: "sigv4" }
+  if (specifier.startsWith("@canarycode/ai/providers/amazon-bedrock")) return { auth: "sigv4" }
   // The Azure plugin's request hooks replace this with an Entra ID token from the Azure CLI; it only gets the
   // request past the package's own credential check.
   if (model.providerID === Provider.ID.azure) return tokenSettings(specifier, "azure-cli")
@@ -462,11 +462,11 @@ const nativeCredentialSettings = (model: RuntimeInfo, specifier: string, credent
 }
 
 const tokenSettings = (specifier: string, token: string) => {
-  if (specifier === "@opencode/ai/providers/anthropic" || specifier === "@opencode/ai/providers/anthropic-compatible")
+  if (specifier === "@canarycode/ai/providers/anthropic" || specifier === "@canarycode/ai/providers/anthropic-compatible")
     return { authToken: token }
   if (
-    specifier === "@opencode/ai/providers/google-vertex" ||
-    specifier.startsWith("@opencode/ai/providers/google-vertex/")
+    specifier === "@canarycode/ai/providers/google-vertex" ||
+    specifier.startsWith("@canarycode/ai/providers/google-vertex/")
   )
     return { accessToken: token }
   return { apiKey: token }
@@ -631,27 +631,27 @@ const API_KEY_AUTH_PACKAGES: ReadonlySet<string> = new Set([
   "@ai-sdk/xai",
   "@openrouter/ai-sdk-provider",
   "@ai-sdk/azure",
-  "@opencode/ai/providers/openai",
-  "@opencode/ai/providers/anthropic",
-  "@opencode/ai/providers/anthropic-compatible",
-  "@opencode/ai/providers/baseten",
-  "@opencode/ai/providers/cerebras",
-  "@opencode/ai/providers/cloudflare-ai-gateway",
-  "@opencode/ai/providers/cloudflare-workers-ai",
-  "@opencode/ai/providers/deepinfra",
-  "@opencode/ai/providers/deepseek",
-  "@opencode/ai/providers/fireworks",
-  "@opencode/ai/providers/openai-compatible",
-  "@opencode/ai/providers/openai-compatible/decisions",
-  "@opencode/ai/providers/google",
-  "@opencode/ai/providers/google/interactions",
-  "@opencode/ai/providers/groq",
-  "@opencode/ai/providers/mistral",
-  "@opencode/ai/providers/togetherai",
-  "@opencode/ai/providers/vercel-ai-gateway",
-  "@opencode/ai/providers/xai",
-  "@opencode/ai/providers/openrouter",
-  "@opencode/ai/providers/azure",
+  "@canarycode/ai/providers/openai",
+  "@canarycode/ai/providers/anthropic",
+  "@canarycode/ai/providers/anthropic-compatible",
+  "@canarycode/ai/providers/baseten",
+  "@canarycode/ai/providers/cerebras",
+  "@canarycode/ai/providers/cloudflare-ai-gateway",
+  "@canarycode/ai/providers/cloudflare-workers-ai",
+  "@canarycode/ai/providers/deepinfra",
+  "@canarycode/ai/providers/deepseek",
+  "@canarycode/ai/providers/fireworks",
+  "@canarycode/ai/providers/openai-compatible",
+  "@canarycode/ai/providers/openai-compatible/decisions",
+  "@canarycode/ai/providers/google",
+  "@canarycode/ai/providers/google/interactions",
+  "@canarycode/ai/providers/groq",
+  "@canarycode/ai/providers/mistral",
+  "@canarycode/ai/providers/togetherai",
+  "@canarycode/ai/providers/vercel-ai-gateway",
+  "@canarycode/ai/providers/xai",
+  "@canarycode/ai/providers/openrouter",
+  "@canarycode/ai/providers/azure",
 ])
 
 function usesAPIKeyAuth(packageName: string | undefined) {
@@ -659,8 +659,8 @@ function usesAPIKeyAuth(packageName: string | undefined) {
   if (name === undefined) return false
   return (
     API_KEY_AUTH_PACKAGES.has(name) ||
-    name.startsWith("@opencode/ai/providers/openai/") ||
-    name.startsWith("@opencode/ai/providers/azure/")
+    name.startsWith("@canarycode/ai/providers/openai/") ||
+    name.startsWith("@canarycode/ai/providers/azure/")
   )
 }
 

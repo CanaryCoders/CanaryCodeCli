@@ -9,7 +9,7 @@ test("lists models of a provider declared only in config", async () => {
     models: [
       {
         ...model("free"),
-        providerID: "opencode",
+        providerID: "canarycode",
         name: "Free Model",
         cost: [freeCost],
       },
@@ -33,10 +33,10 @@ test("lists models of a provider declared only in config", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
+              id: "canarycode",
+              name: "CanaryCode",
               activation: "auto",
-              package: "opencode",
+              package: "canarycode",
             },
             {
               id: "ollama",
@@ -61,7 +61,7 @@ test("opens the free models list without a connection or a configured provider",
     models: [
       {
         ...model("free"),
-        providerID: "opencode",
+        providerID: "canarycode",
         name: "Free Model",
         cost: [freeCost],
       },
@@ -72,10 +72,10 @@ test("opens the free models list without a connection or a configured provider",
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
+              id: "canarycode",
+              name: "CanaryCode",
               activation: "auto",
-              package: "opencode",
+              package: "canarycode",
             },
           ],
         })
@@ -97,7 +97,7 @@ test("checks the connection in the session location instead of the launch direct
         return json({
           location,
           data: [
-            { ...model("free"), providerID: "opencode", name: "Free Model", cost: [freeCost] },
+            { ...model("free"), providerID: "canarycode", name: "Free Model", cost: [freeCost] },
             ...(inSession ? [{ ...model("paid"), providerID: "deepseek", name: "Paid Model" }] : []),
           ],
         })
@@ -119,7 +119,7 @@ test("checks the connection in the session location instead of the launch direct
         return json({
           location,
           data: [
-            { id: "opencode", name: "OpenCode", activation: "auto", package: "opencode" },
+            { id: "canarycode", name: "CanaryCode", activation: "auto", package: "canarycode" },
             ...(inSession
               ? [{ id: "deepseek", name: "DeepSeek", integrationID: "deepseek", activation: "enabled", package: "deepseek" }]
               : []),
@@ -140,8 +140,8 @@ test("lists every provider of the integration just connected", async () => {
   await using setup = await renderLocal({
     config: { experimental: { "new-designs": true } },
     models: [
-      { ...model("zen"), providerID: "opencode", name: "Zen Model" },
-      { ...model("go"), providerID: "opencode-go", name: "Go Model" },
+      { ...model("zen"), providerID: "canarycode", name: "Zen Model" },
+      { ...model("go"), providerID: "canarycode-go", name: "Go Model" },
       { ...model("local"), providerID: "ollama", name: "Local Model" },
     ],
     fetch: (url) => {
@@ -150,9 +150,9 @@ test("lists every provider of the integration just connected", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
-              methods: [{ type: "oauth", label: "OpenCode account" }],
+              id: "canarycode",
+              name: "CanaryCode",
+              methods: [{ type: "oauth", label: "CanaryCode account" }],
               connections: [{ type: "credential", id: "cred_1", label: "Personal", active: true }],
             },
           ],
@@ -162,25 +162,25 @@ test("lists every provider of the integration just connected", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "Personal / OpenCode",
-              integrationID: "opencode",
+              id: "canarycode",
+              name: "Personal / CanaryCode",
+              integrationID: "canarycode",
               activation: "enabled",
-              package: "opencode",
+              package: "canarycode",
             },
             {
-              id: "opencode-go",
-              name: "OpenCode Go",
-              integrationID: "opencode",
+              id: "canarycode-go",
+              name: "CanaryCode Go",
+              integrationID: "canarycode",
               activation: "enabled",
-              package: "opencode",
+              package: "canarycode",
             },
             { id: "ollama", name: "Ollama", activation: "enabled", package: "openai-compatible" },
           ],
         })
     },
   })
-  setup.dialog.replace(() => <DialogModel integrationID="opencode" />)
+  setup.dialog.replace(() => <DialogModel integrationID="canarycode" />)
   await setup.renderOnce()
   const frame = setup.captureCharFrame()
   expect(frame).toContain("Zen Model")

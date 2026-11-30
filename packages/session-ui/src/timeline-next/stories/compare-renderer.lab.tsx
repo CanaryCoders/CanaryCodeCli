@@ -1,4 +1,4 @@
-import { TextShimmer } from "@opencode/ui/text-shimmer"
+import { TextShimmer } from "@canarycode/ui/text-shimmer"
 import { Show, createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js"
 import { BackgroundMoveHint } from "../../../../app/src/session/timeline/message-timeline"
 import { createStore, reconcile } from "solid-js/store"
@@ -13,7 +13,7 @@ import { NextSessionTimeline } from "./session-timeline"
 // One side of the compare page: the session as this build draws it, the New timeline when `activity` is set. Other
 // builds, such as timeline-policy, answer the same messages, so the page can compare them.
 export default {
-  title: "OpenCode/Timeline/Compare renderer",
+  title: "CanaryCode/Timeline/Compare renderer",
   id: "timeline-compare-renderer",
   component: SessionTimeline,
   parameters: { layout: "fullscreen" },

@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { authFromToken, authTokenFromCredentials, createApiForServer, fileStreamUrl } from "./api"
 
 test.each([
-  [btoa("opencode:secret"), { password: "secret" }],
+  [btoa("canarycode:secret"), { password: "secret" }],
   [btoa("legacy:secret:with:colons"), { password: "secret:with:colons" }],
   [btoa(":secret"), { password: "secret" }],
   ["not base64", undefined],
@@ -13,7 +13,7 @@ test.each([
 
 test("authTokenFromCredentials ignores usernames in legacy saved credentials", () => {
   const credentials = { username: "legacy", password: "secret" }
-  expect(authTokenFromCredentials(credentials)).toBe(btoa("opencode:secret"))
+  expect(authTokenFromCredentials(credentials)).toBe(btoa("canarycode:secret"))
 })
 
 test("fileStreamUrl never puts a credential in a media URL", () => {
@@ -49,15 +49,15 @@ test("only message and inbox reads ask for media refs, so other cross-origin req
   expect(
     requests.map((request) => [
       request.path,
-      request.headers.get("x-opencode-capabilities"),
+      request.headers.get("x-canarycode-capabilities"),
       request.headers.get("authorization"),
     ]),
   ).toEqual([
-    ["/api/session/ses_1/message", "experimental-media-uri", `Basic ${btoa("opencode:secret")}`],
-    ["/api/session/ses_1/message", null, `Basic ${btoa("opencode:secret")}`],
-    ["/api/session/ses_1/message/msg_1", "experimental-media-uri", `Basic ${btoa("opencode:secret")}`],
-    ["/api/session/ses_1/inbox", "experimental-media-uri", `Basic ${btoa("opencode:secret")}`],
-    ["/api/session", null, `Basic ${btoa("opencode:secret")}`],
+    ["/api/session/ses_1/message", "experimental-media-uri", `Basic ${btoa("canarycode:secret")}`],
+    ["/api/session/ses_1/message", null, `Basic ${btoa("canarycode:secret")}`],
+    ["/api/session/ses_1/message/msg_1", "experimental-media-uri", `Basic ${btoa("canarycode:secret")}`],
+    ["/api/session/ses_1/inbox", "experimental-media-uri", `Basic ${btoa("canarycode:secret")}`],
+    ["/api/session", null, `Basic ${btoa("canarycode:secret")}`],
   ])
   expect(requests[1].headers.get("x-trace")).toBe("1")
   expect(requests[3].headers.get("x-trace")).toBe("1")

@@ -1,11 +1,11 @@
 import { app } from "electron"
 import { resolveIdentity, type Channel } from "./identity"
 
-const raw = import.meta.env.OPENCODE_CHANNEL
+const raw = import.meta.env.CANARYCODE_CHANNEL
 
 export const CHANNEL: Channel = raw === "local" || raw === "dev" || raw === "beta" || raw === "prod" ? raw : "dev"
 
-export const VERSION = app.isPackaged ? app.getVersion() : (process.env.OPENCODE_VERSION ?? app.getVersion())
+export const VERSION = app.isPackaged ? app.getVersion() : (process.env.CANARYCODE_VERSION ?? app.getVersion())
 
 const identity = resolveIdentity(CHANNEL, app.isPackaged)
 

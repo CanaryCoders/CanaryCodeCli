@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { InputRenderable, RGBA, TextareaRenderable, type TextChunk } from "@opentui/core"
-import type { SessionMessageInfo } from "@opencode/client"
+import type { SessionMessageInfo } from "@canarycode/client"
 import {
   displayRanges,
   findMatches,

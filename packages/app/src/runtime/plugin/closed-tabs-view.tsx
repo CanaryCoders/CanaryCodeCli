@@ -1,14 +1,14 @@
 import { For, Show, createMemo, createSignal, createUniqueId, onCleanup, untrack, type JSX } from "solid-js"
 import { createStore } from "solid-js/store"
-import { FileIcon } from "@opencode/ui/file-icon"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
-import { Keybind } from "@opencode/ui/keybind"
-import { Menu } from "@opencode/ui/menu"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { getDirectory, getFilename } from "@opencode/util/path"
-import { isIconName } from "@opencode/ui/icons/catalog"
-import { isRegisteredIconName } from "@opencode/ui/icons/registry"
+import { FileIcon } from "@canarycode/ui/file-icon"
+import { Icon } from "@canarycode/ui/icon"
+import { IconButton } from "@canarycode/ui/icon-button"
+import { Keybind } from "@canarycode/ui/keybind"
+import { Menu } from "@canarycode/ui/menu"
+import { Tooltip } from "@canarycode/ui/tooltip"
+import { getDirectory, getFilename } from "@canarycode/util/path"
+import { isIconName } from "@canarycode/ui/icons/catalog"
+import { isRegisteredIconName } from "@canarycode/ui/icons/registry"
 import { useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
 import {
@@ -225,7 +225,7 @@ const MODIFIER_LABEL = {
 } as const
 
 /**
- * Dev builds only, behind `opencode.dev.closedTabsModifier`: the tab strip's "+". Holding the modifier while pointing at it turns it into a chevron whose click lists the
+ * Dev builds only, behind `canarycode.dev.closedTabsModifier`: the tab strip's "+". Holding the modifier while pointing at it turns it into a chevron whose click lists the
  * recently closed tabs; a plain click still opens a new tab. Right-click and ↓ on the focused button open the list too.
  */
 export function NewTabButton(props: {
