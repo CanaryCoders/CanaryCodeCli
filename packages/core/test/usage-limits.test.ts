@@ -203,8 +203,9 @@ it.effect("includes CanaryLLM usage with and without a Console workspace", () =>
   Effect.gen(function* () {
     const gateway: SchemaUsageLimits.CanaryLLM = {
       usageURL: "https://canaryllm.example",
-      total: { requests: 25, tokens: 5000, cost: Money.USD.make(15) },
       today: { requests: 5, failed: 1, tokens: 2000, cost: Money.USD.make(3.5) },
+      week: { requests: 15, failed: 1, tokens: 4000, cost: Money.USD.make(10) },
+      month: { requests: 25, failed: 2, tokens: 5000, cost: Money.USD.make(15) },
       models: [],
     }
     expect(yield* read(undefined, () => Response.json([budget]), [], gateway)).toEqual({

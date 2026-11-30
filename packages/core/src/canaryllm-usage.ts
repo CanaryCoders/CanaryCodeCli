@@ -17,16 +17,17 @@ export interface Interface {
 
 export class Service extends Context.Service<Service, Interface>()("@canarycode/CanaryLLMUsage") {}
 
-const Total = Schema.Struct({ totalRequests: NonNegativeInt, totalTokens: NonNegativeInt, cost: Schema.Finite })
-const Daily = Schema.Struct({
-  date: Schema.String,
+const Period = { requests: 0, failed: 0, tokens: 0, cost: 0 }
+const Aggregate = {
   provider: Schema.String,
   model: Schema.String,
   totalRequests: NonNegativeInt,
   failedRequests: NonNegativeInt,
   totalTokens: NonNegativeInt,
   cost: Schema.Finite,
-})
+}
+const Daily = Schema.Struct({ date: Schema.String, ...Aggregate })
+const Monthly = Schema.Struct({ year: NonNegativeInt, month: NonNegativeInt, ...Aggregate })
 const Envelope = <A, I, R>(schema: Schema.Codec<A, I, R>) => Schema.Struct({ success: Schema.Literal(true), data: schema })
 
 export const layer = Layer.effect(
@@ -52,31 +53,56 @@ export const layer = Layer.effect(
         : configured ?? process.env.CANARYLLM_API_KEY
       if (!key) return null
       const root = origin.trim().replace(/\/+$/, "").replace(/\/v1$/i, "")
-      const day = new Date().toISOString().slice(0, 10)
-      const [total, daily] = yield* Effect.all([
-        read(http, `${root}/api/llm/usage`, key, Envelope(Total)),
+      const now = new Date()
+      const day = now.toISOString().slice(0, 10)
+      const monday = new Date(now)
+      monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7))
+      const week = monday.toISOString().slice(0, 10)
+      const [daily, monthly] = yield* Effect.all([
         read(http, `${root}/api/llm/usage/daily`, key, Envelope(Schema.Array(Daily))),
+        read(http, `${root}/api/llm/usage/monthly`, key, Envelope(Schema.Array(Monthly))),
       ], { concurrency: 2 })
-      const today = daily.filter((item) => item.date === day)
+      const rows = [
+        ...daily.map((item) => ({
+          ...item,
+          periods: (["today", "week", "month"] as const).filter((period) =>
+            period === "today"
+              ? item.date === day
+              : period === "week"
+                ? item.date >= week
+                // The daily endpoint covers the whole month during its first seven days.
+                : now.getUTCDate() <= 7 && item.date.startsWith(day.slice(0, 8)),
+          ),
+        })),
+        ...monthly
+          .filter((item) => now.getUTCDate() > 7 && item.year === now.getUTCFullYear() && item.month === now.getUTCMonth() + 1)
+          .map((item) => ({ ...item, periods: ["month"] as const })),
+      ]
+      const models = new Map<string, { provider: string; model: string; today: typeof Period; week: typeof Period; month: typeof Period }>()
+      for (const item of rows) {
+        const key = `${item.provider}/${item.model}`
+        const model = models.get(key) ?? { provider: item.provider, model: item.model, today: { ...Period }, week: { ...Period }, month: { ...Period } }
+        for (const period of item.periods) {
+          model[period].requests += item.totalRequests
+          model[period].failed += item.failedRequests
+          model[period].tokens += item.totalTokens
+          model[period].cost += item.cost
+        }
+        models.set(key, model)
+      }
+      const totals = [...models.values()].reduce((total, model) => ({
+        today: sum(total.today, model.today),
+        week: sum(total.week, model.week),
+        month: sum(total.month, model.month),
+      }), { today: { ...Period }, week: { ...Period }, month: { ...Period } })
       return {
         usageURL: root,
-        total: { requests: total.totalRequests, tokens: total.totalTokens, cost: Money.USD.make(total.cost) },
-        today: {
-          requests: today.reduce((sum, item) => sum + item.totalRequests, 0),
-          failed: today.reduce((sum, item) => sum + item.failedRequests, 0),
-          tokens: today.reduce((sum, item) => sum + item.totalTokens, 0),
-          cost: Money.USD.make(today.reduce((sum, item) => sum + item.cost, 0)),
-        },
-        models: today
-          .map((item) => ({
-            provider: item.provider,
-            model: item.model,
-            requests: item.totalRequests,
-            failed: item.failedRequests,
-            tokens: item.totalTokens,
-            cost: Money.USD.make(item.cost),
-          }))
-          .toSorted((a, b) => b.cost - a.cost),
+        today: money(totals.today),
+        week: money(totals.week),
+        month: money(totals.month),
+        models: [...models.values()]
+          .map((model) => ({ ...model, today: money(model.today), week: money(model.week), month: money(model.month) }))
+          .toSorted((a, b) => b.today.cost - a.today.cost || b.week.cost - a.week.cost || b.month.cost - a.month.cost || a.model.localeCompare(b.model)),
       }
     })
     return Service.of({ get: () => get().pipe(Effect.catch(() => Effect.succeed(undefined))) })
@@ -88,6 +114,14 @@ export const node = makeLocationNode({
   layer,
   deps: [Integration.node, Config.node, httpClient],
 })
+
+function sum(a: typeof Period, b: typeof Period) {
+  return { requests: a.requests + b.requests, failed: a.failed + b.failed, tokens: a.tokens + b.tokens, cost: a.cost + b.cost }
+}
+
+function money(period: typeof Period) {
+  return { ...period, cost: Money.USD.make(period.cost) }
+}
 
 function read<A, I, R>(http: HttpClient.HttpClient, url: string, key: string, schema: Schema.Codec<{ success: true; data: A }, I, R>) {
   return http.execute(

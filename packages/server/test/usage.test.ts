@@ -72,9 +72,16 @@ it.live("returns CanaryLLM usage without requiring a Console workspace", () =>
     const limits: UsageLimits.Info = {
       canaryLLM: {
         usageURL: "https://canaryllm.example",
-        total: { requests: 25, tokens: 5000, cost: Money.USD.make(15) },
         today: { requests: 5, failed: 1, tokens: 2000, cost: Money.USD.make(3.5) },
-        models: [{ provider: "moonshot", model: "kimi", requests: 5, failed: 1, tokens: 2000, cost: Money.USD.make(3.5) }],
+        week: { requests: 15, failed: 1, tokens: 4000, cost: Money.USD.make(10) },
+        month: { requests: 25, failed: 2, tokens: 5000, cost: Money.USD.make(15) },
+        models: [{
+          provider: "moonshot",
+          model: "kimi",
+          today: { requests: 5, failed: 1, tokens: 2000, cost: Money.USD.make(3.5) },
+          week: { requests: 15, failed: 1, tokens: 4000, cost: Money.USD.make(10) },
+          month: { requests: 25, failed: 2, tokens: 5000, cost: Money.USD.make(15) },
+        }],
       },
       budgets: [],
     }

@@ -62,23 +62,32 @@ export const Budget = Schema.Struct({
   resetsAt: Instant,
 }).annotate({ identifier: "UsageLimits.Budget" })
 
-/** Requests and spend for one CanaryLLM model on the current UTC day. */
-export interface CanaryLLMModel extends Schema.Schema.Type<typeof CanaryLLMModel> {}
-export const CanaryLLMModel = Schema.Struct({
-  provider: Schema.String,
-  model: Schema.String,
+/** Usage during one UTC calendar period. */
+export interface CanaryLLMPeriod extends Schema.Schema.Type<typeof CanaryLLMPeriod> {}
+export const CanaryLLMPeriod = Schema.Struct({
   requests: NonNegativeInt,
   failed: NonNegativeInt,
   tokens: NonNegativeInt,
   cost: Money.USD,
+}).annotate({ identifier: "UsageLimits.CanaryLLMPeriod" })
+
+/** Requests and spend for one CanaryLLM model in each UTC calendar period. */
+export interface CanaryLLMModel extends Schema.Schema.Type<typeof CanaryLLMModel> {}
+export const CanaryLLMModel = Schema.Struct({
+  provider: Schema.String,
+  model: Schema.String,
+  today: CanaryLLMPeriod,
+  week: CanaryLLMPeriod,
+  month: CanaryLLMPeriod,
 }).annotate({ identifier: "UsageLimits.CanaryLLMModel" })
 
 /** The usage recorded against a CanaryLLM API key, including other clients that use it. */
 export interface CanaryLLM extends Schema.Schema.Type<typeof CanaryLLM> {}
 export const CanaryLLM = Schema.Struct({
   usageURL: Schema.String,
-  total: Schema.Struct({ requests: NonNegativeInt, tokens: NonNegativeInt, cost: Money.USD }),
-  today: Schema.Struct({ requests: NonNegativeInt, failed: NonNegativeInt, tokens: NonNegativeInt, cost: Money.USD }),
+  today: CanaryLLMPeriod,
+  week: CanaryLLMPeriod,
+  month: CanaryLLMPeriod,
   models: Schema.Array(CanaryLLMModel),
 }).annotate({ identifier: "UsageLimits.CanaryLLM" })
 

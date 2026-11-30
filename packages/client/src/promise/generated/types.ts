@@ -502,14 +502,7 @@ export type SessionMessageCompactionRunning = {
   summary: string
 }
 
-export type UsageLimitsCanaryLLMModel = {
-  provider: string
-  model: string
-  requests: number
-  failed: number
-  tokens: number
-  cost: MoneyUSD
-}
+export type UsageLimitsCanaryLLMPeriod = { requests: number; failed: number; tokens: number; cost: MoneyUSD }
 
 export type UsageLimitsBudgetModel = { providerID: ProviderID; modelID: string; name: string; spent?: MoneyUSD }
 
@@ -1210,11 +1203,12 @@ export type PermissionRuleset = Array<PermissionRule>
 
 export type AutomationActionPrompt = { type: "prompt"; prompt: string; to: AutomationTarget }
 
-export type UsageLimitsCanaryLLM = {
-  usageURL: string
-  total: { requests: number; tokens: number; cost: MoneyUSD }
-  today: { requests: number; failed: number; tokens: number; cost: MoneyUSD }
-  models: Array<UsageLimitsCanaryLLMModel>
+export type UsageLimitsCanaryLLMModel = {
+  provider: string
+  model: string
+  today: UsageLimitsCanaryLLMPeriod
+  week: UsageLimitsCanaryLLMPeriod
+  month: UsageLimitsCanaryLLMPeriod
 }
 
 export type UsageLimitsBudget = {
@@ -2830,11 +2824,12 @@ export type ConfigEntry =
 
 export type AutomationAction = AutomationActionPrompt | AutomationActionCode | AutomationActionShell
 
-export type UsageLimitsInfo = {
-  workspace?: { id: string; name?: string; usageURL: string }
-  go?: UsageLimitsGo
-  canaryLLM?: UsageLimitsCanaryLLM
-  budgets: Array<UsageLimitsBudget>
+export type UsageLimitsCanaryLLM = {
+  usageURL: string
+  today: UsageLimitsCanaryLLMPeriod
+  week: UsageLimitsCanaryLLMPeriod
+  month: UsageLimitsCanaryLLMPeriod
+  models: Array<UsageLimitsCanaryLLMModel>
 }
 
 export type GenerateImageResponse = { data: GenerateImageResult }
@@ -2954,6 +2949,13 @@ export type AutomationInfo = {
   lastOutput?: string
   state?: JsonValue
   time: { created: number; updated: number }
+}
+
+export type UsageLimitsInfo = {
+  workspace?: { id: string; name?: string; usageURL: string }
+  go?: UsageLimitsGo
+  canaryLLM?: UsageLimitsCanaryLLM
+  budgets: Array<UsageLimitsBudget>
 }
 
 export type SessionInboxInfo = SessionInboxUser | SessionInboxSynthetic | SessionInboxCompaction | SessionInboxMove

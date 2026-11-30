@@ -8,12 +8,16 @@ import { HttpClient, type HttpClientRequest, HttpClientResponse } from "effect/h
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(Layer.empty)
-const day = new Date().toISOString().slice(0, 10)
+const now = new Date()
+const day = now.toISOString().slice(0, 10)
+const monday = new Date(now)
+monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7))
+const week = monday.toISOString().slice(0, 10)
 process.env.CANARYLLM_BASE_URL = "https://canaryllm.example/v1"
 delete process.env.CANARYLLM_API_KEY
 afterEach(() => delete process.env.CANARYLLM_API_KEY)
 
-it.effect("reads authenticated CanaryLLM usage and aggregates today's models", () =>
+it.effect("aggregates each model by UTC day, week and month", () =>
   Effect.gen(function* () {
     const requests: HttpClientRequest.HttpClientRequest[] = []
     const result = yield* Effect.service(CanaryLLMUsage.Service).pipe(
@@ -32,9 +36,15 @@ it.effect("reads authenticated CanaryLLM usage and aggregates today's models", (
                     ? [
                         row(day, "moonshot", "kimi", 3, 1, 1200, 2.5),
                         row(day, "openai", "gpt", 2, 0, 800, 1),
+                        row(week === day ? "2020-01-01" : week, "moonshot", "kimi", 4, 0, 2000, 4),
                         row("2020-01-01", "moonshot", "old", 1, 0, 100, 10),
                       ]
-                    : { totalRequests: 25, totalTokens: 5000, cost: 15 }
+                    : [
+                        { year: now.getUTCFullYear(), month: now.getUTCMonth() + 1, ...row(day, "moonshot", "kimi", 10, 2, 4000, 8) },
+                        { year: now.getUTCFullYear(), month: now.getUTCMonth() + 1, ...row(day, "openai", "gpt", 2, 0, 800, 1) },
+                        { year: now.getUTCFullYear(), month: now.getUTCMonth() + 1, ...row(day, "moonshot", "old", 1, 0, 100, 10) },
+                        { year: 2020, month: 1, ...row("2020-01-01", "moonshot", "old", 5, 0, 500, 50) },
+                      ]
                   return HttpClientResponse.fromWeb(request, Response.json({ success: true, data }))
                 }),
               ),
@@ -46,16 +56,36 @@ it.effect("reads authenticated CanaryLLM usage and aggregates today's models", (
 
     expect(result).toMatchObject({
       usageURL: "https://canaryllm.example",
-      total: { requests: 25, tokens: 5000, cost: 15 },
       today: { requests: 5, failed: 1, tokens: 2000, cost: 3.5 },
+      week: { requests: week === day ? 5 : 9, failed: 1, tokens: week === day ? 2000 : 4000, cost: week === day ? 3.5 : 7.5 },
+      month: { requests: 13, failed: 2, tokens: 4900, cost: 19 },
       models: [
-        { provider: "moonshot", model: "kimi", requests: 3, failed: 1, tokens: 1200, cost: 2.5 },
-        { provider: "openai", model: "gpt", requests: 2, failed: 0, tokens: 800, cost: 1 },
+        {
+          provider: "moonshot",
+          model: "kimi",
+          today: { requests: 3, failed: 1, tokens: 1200, cost: 2.5 },
+          week: { requests: week === day ? 3 : 7, failed: 1, tokens: week === day ? 1200 : 3200, cost: week === day ? 2.5 : 6.5 },
+          month: { requests: 10, failed: 2, tokens: 4000, cost: 8 },
+        },
+        {
+          provider: "openai",
+          model: "gpt",
+          today: { requests: 2, failed: 0, tokens: 800, cost: 1 },
+          week: { requests: 2, failed: 0, tokens: 800, cost: 1 },
+          month: { requests: 2, failed: 0, tokens: 800, cost: 1 },
+        },
+        {
+          provider: "moonshot",
+          model: "old",
+          today: { requests: 0, failed: 0, tokens: 0, cost: 0 },
+          week: { requests: 0, failed: 0, tokens: 0, cost: 0 },
+          month: { requests: 1, failed: 0, tokens: 100, cost: 10 },
+        },
       ],
     })
     expect(requests.map((request) => request.url).toSorted()).toEqual([
-      "https://canaryllm.example/api/llm/usage",
       "https://canaryllm.example/api/llm/usage/daily",
+      "https://canaryllm.example/api/llm/usage/monthly",
     ])
     expect(requests.every((request) => request.headers.authorization === "Bearer stored-key")).toBe(true)
     expect(JSON.stringify(result)).not.toContain("stored-key")
