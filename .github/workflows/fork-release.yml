@@ -18,8 +18,10 @@ jobs:
       matrix:
         include:
           - target: cli-darwin-arm64
+            asset: canarycode-darwin-arm64
             os: macos-latest
           - target: cli-linux-x64
+            asset: canarycode-linux-x64
             os: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -37,9 +39,8 @@ jobs:
         run: packages/cli/dist/${{ matrix.target }}/bin/canarycode --version
       - name: Package archive
         run: |
-          name=canarycode-${{ matrix.target#cli- }}
           mkdir -p dist/artifacts
-          tar -C packages/cli/dist/${{ matrix.target }} -czf dist/artifacts/${name}.tar.gz .
+          tar -C packages/cli/dist/${{ matrix.target }} -czf dist/artifacts/${{ matrix.asset }}.tar.gz .
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
