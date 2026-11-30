@@ -26,6 +26,7 @@ import { moveSelection, reconcileSelection } from "./select-controller"
 export interface DialogSelectProps<T> {
   title: string
   titleView?: JSX.Element
+  before?: JSX.Element
   /** Muted line below the title, under the "new-designs" experiment. Not shown with `searchInTitle`. */
   description?: string
   /** Blank rows above the footer under the "new-designs" experiment. Defaults to 1. */
@@ -755,6 +756,7 @@ export function DialogSelect<T>(props: DialogSelectProps<T>) {
       }
     >
       <DialogBleed>
+        {props.before}
         <Show
           when={grouped().length > 0}
           fallback={

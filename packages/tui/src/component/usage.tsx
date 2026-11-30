@@ -10,6 +10,7 @@ import { SplitBorder } from "../ui/border"
 import { Link } from "../ui/link"
 import { DIALOG_LIST_INSET, DialogHeader, DialogLayout, useDialog } from "../ui/dialog"
 import { DialogSelect } from "../ui/dialog-select"
+import { CanaryLLMUsage } from "./canaryllm-usage"
 import { useToast } from "../ui/toast"
 import {
   formatDollars,
@@ -93,6 +94,7 @@ export function DialogUsage() {
       <Match when={limits.info()}>
         {(info) => (
           <DialogSelect
+            before={info().canaryLLM ? <CanaryLLMUsage usage={info().canaryLLM!} /> : undefined}
             title="Usage"
             description={[
               info().workspace?.name ? `Workspace: ${info().workspace?.name}` : undefined,
@@ -117,6 +119,18 @@ export function DialogUsage() {
               </box>
             }
           />
+        )}
+      </Match>
+      <Match when={limits.info() && !limits.info()!.workspace ? limits.info() : undefined}>
+        {(info) => (
+          <DialogLayout header={<DialogHeader title="Usage" />}>
+            <Show when={info().canaryLLM}>
+              {(usage) => <CanaryLLMUsage usage={usage()} />}
+            </Show>
+            <text fg={theme.text.muted} wrapMode="word">
+              Sign in to CanaryCode Console with /connect to see your workspace's usage limits.
+            </text>
+          </DialogLayout>
         )}
       </Match>
       <Match when={limits.info() === null}>

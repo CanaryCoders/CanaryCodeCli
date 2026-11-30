@@ -67,7 +67,6 @@ import { DialogModel } from "./component/dialog-model"
 import { useConnected } from "./component/use-connected"
 import { DialogMcp } from "./component/dialog-mcp"
 import { DialogUsage } from "./component/usage"
-import { DialogCanaryLLMUsage } from "./component/canaryllm-usage"
 import { DialogStatus } from "./component/dialog-status"
 import { DialogConfig } from "./component/dialog-config"
 import { DialogDebug } from "./component/dialog-debug"
@@ -160,7 +159,6 @@ const appBindingCommands = [
   "agent.list",
   "mcp.list",
   "usage.show",
-  "canaryllm.usage.show",
   "agent.cycle",
   "agent.cycle.reverse",
   "variant.cycle",
@@ -984,15 +982,6 @@ function App() {
         slash: { name: "usage" },
         run: () => {
           dialog.replace(() => <DialogUsage />)
-        },
-      },
-      {
-        name: "canaryllm.usage.show",
-        title: "View CanaryLLM usage",
-        category: "Agent",
-        slash: { name: "canaryusage" },
-        run: () => {
-          dialog.replace(() => <DialogCanaryLLMUsage />)
         },
       },
       {

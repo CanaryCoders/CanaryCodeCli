@@ -5,7 +5,7 @@ import { directory, json } from "./fixture/tui-client"
 
 const location = { directory, project: { id: "proj_test", directory, canonical: directory } }
 
-test("shows today's CanaryLLM usage from /canaryusage", async () => {
+test("shows today's CanaryLLM usage from /usage", async () => {
   await using state = await tmpdir()
   await using setup = await createAppFixture({
     width: 100,
@@ -35,12 +35,12 @@ test("shows today's CanaryLLM usage from /canaryusage", async () => {
 
   await setup.ready
   await setup.waitForFrame((frame) => frame.includes("Ask anything"))
-  await setup.mockInput.typeText("/canaryusage")
+  await setup.mockInput.typeText("/usage")
   setup.mockInput.pressEnter()
   await setup.waitForFrame(
     (frame) =>
-      frame.includes("CanaryLLM usage") &&
-      frame.includes("$3.50 today") &&
+      frame.includes("Usage") &&
+      frame.includes("CanaryLLM · $3.50 today") &&
       frame.includes("5 requests · 2K tokens · 1 failed") &&
       frame.includes("moonshot/kimi") &&
       frame.includes("3 req · 1.2K tok · $2.50") &&
