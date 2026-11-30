@@ -38,6 +38,7 @@ jobs:
         env:
           CANARYCODE_CHANNEL: canarycode
           CANARYCODE_TARGET: ${{ matrix.platform }}
+          CANARYCODE_VERSION: ${{ inputs.tag }}
         run: bun run --cwd packages/cli build -- --single --skip-web-ui
       - name: Verify release binary
         run: packages/cli/dist/${{ matrix.target }}/bin/canarycode --version
