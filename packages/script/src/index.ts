@@ -34,7 +34,7 @@ const IS_PREVIEW = CHANNEL !== "latest"
 
 // The release workflow's plan job owns release versions; builds only read them.
 const VERSION = (() => {
-  if (env.CANARYCODE_VERSION) return env.CANARYCODE_VERSION
+  if (env.CANARYCODE_VERSION) return env.CANARYCODE_VERSION.replace(/^v/, "")
   if (!IS_PREVIEW) throw new Error("CANARYCODE_VERSION is required for latest-channel builds")
   return `0.0.0-${CHANNEL}-${previewBuildNumber()}`
 })()
