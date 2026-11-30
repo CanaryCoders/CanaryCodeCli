@@ -2,10 +2,10 @@
   "$schema": "https://canarycode.ai/theme.json",
   "base": {
     "categorical": [
+      "orange",
       "blue",
       "purple",
       "green",
-      "orange",
       "red"
     ],
     "text": {
@@ -191,15 +191,15 @@
         "900": "#fbfcff"
       },
       "orange": {
-        "100": "#2e241b",
-        "200": "#7d7670",
-        "300": "#afa49d",
-        "400": "#c4713a",
-        "500": "#e8c7ad",
-        "600": "#f0dcce",
-        "700": "#fcf2ea",
-        "800": "#fdf8f4",
-        "900": "#fefdfb"
+        "100": "#2e1608",
+        "200": "#814a28",
+        "300": "#b65312",
+        "400": "#c44e0a",
+        "500": "#ffb38a",
+        "600": "#ffd0b2",
+        "700": "#ffe8d9",
+        "800": "#fff5ed",
+        "900": "#fffaf6"
       },
       "purple": {
         "100": "#231b2e",
@@ -234,8 +234,8 @@
         "800": "#f6fff6",
         "900": "#fbfffb"
       },
-      "accent": "$hue.blue",
-      "interactive": "$hue.blue",
+      "accent": "$hue.orange",
+      "interactive": "$hue.orange",
       "neutral": "$hue.gray"
     },
     "text": {
@@ -344,15 +344,15 @@
         "900": "#050a12"
       },
       "orange": {
-        "100": "#f6f0eb",
-        "200": "#b09c8d",
-        "300": "#807770",
-        "400": "#ecb081",
-        "500": "#896b50",
-        "600": "#42372c",
-        "700": "#2c241d",
-        "800": "#1b1612",
-        "900": "#0d0907"
+        "100": "#fff1e7",
+        "200": "#ffc19b",
+        "300": "#ff9f66",
+        "400": "#ff7f32",
+        "500": "#c44e0a",
+        "600": "#5f2d10",
+        "700": "#42200d",
+        "800": "#28140a",
+        "900": "#140a05"
       },
       "purple": {
         "100": "#f7f2ff",
@@ -387,8 +387,8 @@
         "800": "#131a13",
         "900": "#090d09"
       },
-      "accent": "$hue.blue",
-      "interactive": "$hue.blue",
+      "accent": "$hue.orange",
+      "interactive": "$hue.orange",
       "neutral": "$hue.gray"
     }
   }

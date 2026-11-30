@@ -8,6 +8,7 @@ import { configDirectories } from "../src/util/config-directories"
 import { terminalMode } from "../src/theme/system"
 import canarycodeSource from "../src/theme/assets/canarycode.json" with { type: "json" }
 import type { ThemeV1Json } from "@canarycode/theme/tui/v1"
+import { resolveThemeDocument } from "@canarycode/theme/tui"
 import { tmpdir } from "./fixture/fixture"
 
 const canarycodeV1 = canarycodeSource as ThemeV1Json
@@ -20,6 +21,19 @@ test("rejects unrecognized theme structures", () => {
 test("registers canarycode as a native V2 theme", () => {
   expect(allThemes().canarycode).toBe(getCanaryCodeTheme())
   expect(parseTheme(getCanaryCodeClassicTheme()).base).toBeDefined()
+})
+
+test("uses the CanaryCoders orange as the default brand color", () => {
+  const dark = resolveThemeDocument(getCanaryCodeTheme(), "dark")
+  const light = resolveThemeDocument(getCanaryCodeTheme(), "light")
+  for (const theme of [dark, light]) {
+    const orange = theme.hue.accent[400]
+    expect(theme.hue.interactive[400].equals(orange)).toBeTrue()
+    expect(theme.source(orange)).toEqual({ hue: "accent", step: 400 })
+    expect(theme.source(theme.categorical[0][400])).toEqual({ hue: "orange", step: 400 })
+  }
+  expect(dark.hue.accent[400].toInts()).toEqual([255, 127, 50, 255])
+  expect(light.hue.accent[400].toInts()).toEqual([196, 78, 10, 255])
 })
 
 test("keeps the experimental canarycode2 theme out of the global theme list", () => {
