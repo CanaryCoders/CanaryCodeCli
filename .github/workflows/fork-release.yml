@@ -18,9 +18,11 @@ jobs:
       matrix:
         include:
           - target: cli-darwin-arm64
+            platform: darwin-arm64
             asset: canarycode-darwin-arm64
             os: macos-latest
           - target: cli-linux-x64
+            platform: linux-x64
             asset: canarycode-linux-x64
             os: ubuntu-latest
     steps:
@@ -35,8 +37,8 @@ jobs:
       - name: Build release binary
         env:
           CANARYCODE_CHANNEL: canarycode
-          BUILD_TARGET: ${{ matrix.target }}
-        run: bun run --cwd packages/cli build -- --single
+          CANARYCODE_TARGET: ${{ matrix.platform }}
+        run: bun run --cwd packages/cli build -- --single --skip-web-ui
       - name: Verify release binary
         run: packages/cli/dist/${{ matrix.target }}/bin/canarycode --version
       - name: Package archive
