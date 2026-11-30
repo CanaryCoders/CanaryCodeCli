@@ -1,0 +1,48 @@
+name: fork-release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (for example v0.5.0)
+        required: true
+        type: string
+
+jobs:
+  cli:
+    name: Build ${{ matrix.target }}
+    if: startsWith(github.repository, 'CanaryCoders/')
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    strategy:
+      matrix:
+        include:
+          - target: cli-darwin-arm64
+            os: macos-latest
+          - target: cli-linux-x64
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install dependencies
+        run: bun install
+      - name: Build release binary
+        env:
+          CANARYCODE_CHANNEL: canarycode
+          BUILD_TARGET: ${{ matrix.target }}
+        run: bun run --cwd packages/cli build -- --single
+      - name: Verify release binary
+        run: packages/cli/dist/${{ matrix.target }}/bin/canarycode --version
+      - name: Package archive
+        run: |
+          name=canarycode-${{ matrix.target#cli- }}
+          mkdir -p dist/artifacts
+          tar -C packages/cli/dist/${{ matrix.target }} -czf dist/artifacts/${name}.tar.gz .
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: CanaryCode ${{ inputs.tag }}
+          generate_release_notes: true
+          files: dist/artifacts/*.tar.gz
