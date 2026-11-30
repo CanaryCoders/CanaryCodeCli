@@ -8,6 +8,7 @@ import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import { httpClient } from "@canarycode/util/effect/app-node-platform"
 import { Context, Duration, Effect, Layer, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
+import { CanaryLLMUsage } from "./canaryllm-usage.js"
 import { ConsoleAccess } from "./console-access.js"
 import type { Credential } from "./credential.js"
 import { Integration } from "./integration.js"
@@ -20,7 +21,7 @@ export class UnavailableError extends Schema.TaggedError<UnavailableError>()("Us
 }) {}
 
 export interface Interface {
-  /** The usage limits of the CanaryCode Console workspace this location is signed in to, if it is. */
+  /** Configured CanaryLLM usage and the Console limits of the workspace this location is signed in to. */
   readonly get: () => Effect.Effect<Info | undefined, UnavailableError>
 }
 
@@ -31,16 +32,18 @@ export const layer = Layer.effect(
   Effect.gen(function* () {
     const integrations = yield* Integration.Service
     const http = yield* HttpClient.HttpClient
+    const canaryLLM = yield* CanaryLLMUsage.Service
 
     const get = Effect.fn("UsageLimits.get")(function* () {
+      const gateway = yield* canaryLLM.get()
       const connection = yield* integrations.connection.active(Integration.ID.make("canarycode"))
-      if (!connection) return undefined
+      if (!connection) return gateway ? { canaryLLM: gateway, budgets: [] } : undefined
       const credential = yield* integrations.connection
         .resolve(connection)
         .pipe(Effect.mapError((error) => new UnavailableError({ message: error.message })))
-      if (!credential || credential.type === "external") return undefined
+      if (!credential || credential.type === "external") return gateway ? { canaryLLM: gateway, budgets: [] } : undefined
       const workspaceID = credential.metadata?.orgID
-      if (typeof workspaceID !== "string") return undefined
+      if (typeof workspaceID !== "string") return gateway ? { canaryLLM: gateway, budgets: [] } : undefined
       const server = ConsoleAccess.server(credential)
       const [budgets, go] = yield* Effect.all(
         [readBudgets(http, server, credential), readGo(http, server, credential, workspaceID)],
@@ -58,6 +61,7 @@ export const layer = Layer.effect(
           usageURL: `${server}/${workspaceID}/activity/overview`,
         },
         ...(go === undefined ? {} : { go }),
+        ...(gateway ? { canaryLLM: gateway } : {}),
         budgets,
       }
     })
@@ -69,7 +73,7 @@ export const layer = Layer.effect(
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [Integration.node, httpClient],
+  deps: [Integration.node, httpClient, CanaryLLMUsage.node],
 })
 
 // One budget as `GET /api/policies/current-budgets` describes it.

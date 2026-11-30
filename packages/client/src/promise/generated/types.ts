@@ -502,6 +502,15 @@ export type SessionMessageCompactionRunning = {
   summary: string
 }
 
+export type UsageLimitsCanaryLLMModel = {
+  provider: string
+  model: string
+  requests: number
+  failed: number
+  tokens: number
+  cost: MoneyUSD
+}
+
 export type UsageLimitsBudgetModel = { providerID: ProviderID; modelID: string; name: string; spent?: MoneyUSD }
 
 export type SessionGenerateResponse = { data: { text: string; tokens: TokenUsageInfo; cost: MoneyUSD } }
@@ -1200,6 +1209,13 @@ export type ModelVariant = {
 export type PermissionRuleset = Array<PermissionRule>
 
 export type AutomationActionPrompt = { type: "prompt"; prompt: string; to: AutomationTarget }
+
+export type UsageLimitsCanaryLLM = {
+  usageURL: string
+  total: { requests: number; tokens: number; cost: MoneyUSD }
+  today: { requests: number; failed: number; tokens: number; cost: MoneyUSD }
+  models: Array<UsageLimitsCanaryLLMModel>
+}
 
 export type UsageLimitsBudget = {
   id: string
@@ -2815,8 +2831,9 @@ export type ConfigEntry =
 export type AutomationAction = AutomationActionPrompt | AutomationActionCode | AutomationActionShell
 
 export type UsageLimitsInfo = {
-  workspace: { id: string; name?: string; usageURL: string }
+  workspace?: { id: string; name?: string; usageURL: string }
   go?: UsageLimitsGo
+  canaryLLM?: UsageLimitsCanaryLLM
   budgets: Array<UsageLimitsBudget>
 }
 

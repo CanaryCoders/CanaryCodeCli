@@ -4,7 +4,7 @@ import { Schema } from "effect"
 import { Model } from "./model.js"
 import { Money } from "./money.js"
 import { Provider } from "./provider.js"
-import { optional } from "./schema.js"
+import { NonNegativeInt, optional } from "./schema.js"
 
 const Percent = Schema.Finite.check(Schema.isBetween({ minimum: 0, maximum: 100 }))
 const Instant = Schema.Finite.annotate({ description: "Milliseconds since the Unix epoch" })
@@ -62,6 +62,26 @@ export const Budget = Schema.Struct({
   resetsAt: Instant,
 }).annotate({ identifier: "UsageLimits.Budget" })
 
+/** Requests and spend for one CanaryLLM model on the current UTC day. */
+export interface CanaryLLMModel extends Schema.Schema.Type<typeof CanaryLLMModel> {}
+export const CanaryLLMModel = Schema.Struct({
+  provider: Schema.String,
+  model: Schema.String,
+  requests: NonNegativeInt,
+  failed: NonNegativeInt,
+  tokens: NonNegativeInt,
+  cost: Money.USD,
+}).annotate({ identifier: "UsageLimits.CanaryLLMModel" })
+
+/** The usage recorded against a CanaryLLM API key, including other clients that use it. */
+export interface CanaryLLM extends Schema.Schema.Type<typeof CanaryLLM> {}
+export const CanaryLLM = Schema.Struct({
+  usageURL: Schema.String,
+  total: Schema.Struct({ requests: NonNegativeInt, tokens: NonNegativeInt, cost: Money.USD }),
+  today: Schema.Struct({ requests: NonNegativeInt, failed: NonNegativeInt, tokens: NonNegativeInt, cost: Money.USD }),
+  models: Schema.Array(CanaryLLMModel),
+}).annotate({ identifier: "UsageLimits.CanaryLLM" })
+
 /** The usage limits of the CanaryCode Console workspace a location is signed in to. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
 export const Info = Schema.Struct({
@@ -70,7 +90,8 @@ export const Info = Schema.Struct({
     name: Schema.String.pipe(optional),
     /** The member's usage page in CanaryCode Console. */
     usageURL: Schema.String,
-  }),
+  }).pipe(optional),
   go: Go.pipe(optional),
+  canaryLLM: CanaryLLM.pipe(optional),
   budgets: Schema.Array(Budget),
 }).annotate({ identifier: "UsageLimits.Info" })

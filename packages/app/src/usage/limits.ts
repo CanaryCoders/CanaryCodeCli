@@ -92,7 +92,7 @@ export function usageView(
   const resetsAt = Math.min(...info.budgets.map((budget) => budget.resetsAt))
 
   return {
-    workspace: info.workspace.name,
+    workspace: info.workspace?.name,
     callout,
     go: info.go && goRows(info.go),
     budgets: budgets.map((entry, index) => ({

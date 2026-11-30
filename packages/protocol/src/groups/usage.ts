@@ -18,7 +18,7 @@ export const UsageGroup = HttpApiGroup.make("server.usage")
           identifier: "experimental.usage.limits",
           summary: "Get usage limits",
           description:
-            "Return the CanaryCode Go allowance and Console budgets of the CanaryCode Console workspace the location is signed in to, or null when it isn't signed in.",
+            "Return CanaryLLM usage when configured, plus the CanaryCode Go allowance and Console budgets when signed in. Usage is null when neither is available.",
         }),
       ),
   )

@@ -1,5 +1,8 @@
 import { expect } from "bun:test"
 import { Credential } from "@canarycode/core/credential"
+import { UsageLimits as SchemaUsageLimits } from "@canarycode/schema/usage-limits"
+import { CanaryLLMUsage } from "@canarycode/core/canaryllm-usage"
+import { Config } from "@canarycode/core/config"
 import { Integration } from "@canarycode/core/integration"
 import { UsageLimits } from "@canarycode/core/usage-limits"
 import { Model } from "@canarycode/schema/model"
@@ -54,10 +57,13 @@ const read = (
   credential: Credential.Value | undefined,
   respond: (url: string) => Response,
   requests: HttpClientRequest.HttpClientRequest[] = [],
+  gateway?: SchemaUsageLimits.CanaryLLM,
 ) =>
   Effect.flatMap(UsageLimits.Service, (limits) => limits.get()).pipe(
     Effect.provide(
       UsageLimits.layer.pipe(
+        Layer.provide(Layer.succeed(CanaryLLMUsage.Service, { get: () => Effect.succeed(gateway) })),
+        Layer.provide(Config.testLayer()),
         Layer.provide(
           Layer.merge(
             Layer.mock(Integration.Service, {
@@ -190,6 +196,34 @@ it.effect("has no Go allowance or budgets to show where Console refuses them", (
 it.effect("has nothing to show for a location that isn't signed in to CanaryCode Console", () =>
   Effect.gen(function* () {
     expect(yield* read(undefined, () => Response.json([budget]))).toBeUndefined()
+  }),
+)
+
+it.effect("includes CanaryLLM usage with and without a Console workspace", () =>
+  Effect.gen(function* () {
+    const gateway: SchemaUsageLimits.CanaryLLM = {
+      usageURL: "https://canaryllm.example",
+      total: { requests: 25, tokens: 5000, cost: Money.USD.make(15) },
+      today: { requests: 5, failed: 1, tokens: 2000, cost: Money.USD.make(3.5) },
+      models: [],
+    }
+    expect(yield* read(undefined, () => Response.json([budget]), [], gateway)).toEqual({
+      canaryLLM: gateway,
+      budgets: [],
+    })
+    expect(
+      yield* read(
+        signedIn,
+        (url) =>
+          url.endsWith("/zen/go/v1/usage")
+            ? Response.json({
+                usage: { rolling: meter("ok", 42), weekly: meter("ok", 18), monthly: meter("ok", 12) },
+              })
+            : Response.json([budget]),
+        [],
+        gateway,
+      ),
+    ).toMatchObject({ workspace: { id: "wrk_anomaly" }, canaryLLM: gateway })
   }),
 )
 

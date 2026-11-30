@@ -67,6 +67,24 @@ it.live("returns the usage limits of the CanaryCode Console workspace a location
   }),
 )
 
+it.live("returns CanaryLLM usage without requiring a Console workspace", () =>
+  Effect.gen(function* () {
+    const limits: UsageLimits.Info = {
+      canaryLLM: {
+        usageURL: "https://canaryllm.example",
+        total: { requests: 25, tokens: 5000, cost: Money.USD.make(15) },
+        today: { requests: 5, failed: 1, tokens: 2000, cost: Money.USD.make(3.5) },
+        models: [{ provider: "moonshot", model: "kimi", requests: 5, failed: 1, tokens: 2000, cost: Money.USD.make(3.5) }],
+      },
+      budgets: [],
+    }
+    const result = yield* request(() => Effect.succeed(limits))
+
+    expect(result.status).toBe(200)
+    expect(result.body).toMatchObject({ data: limits })
+  }),
+)
+
 it.live("returns null for a location that isn't signed in to CanaryCode Console", () =>
   Effect.gen(function* () {
     const result = yield* request(() => Effect.succeed(undefined))
