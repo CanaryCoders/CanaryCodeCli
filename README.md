@@ -1,114 +1,116 @@
-<p align="center">
-  <a href="https://opencode.ai">
-    <picture>
-      <source srcset=".github/assets/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset=".github/assets/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src=".github/assets/logo-ornate-light.svg" alt="OpenCode logo">
-    </picture>
-  </a>
-</p>
-<p align="center">The open source AI coding agent.</p>
-<p align="center">
-  <a href="https://opencode.ai/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
-  <a href="https://www.npmjs.com/package/@canarycode/cli"><img alt="npm" src="https://img.shields.io/npm/v/@canarycode/cli?style=flat-square" /></a>
-  <a href="https://github.com/anomalyco/opencode/actions/workflows/release.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/anomalyco/opencode/release.yml?style=flat-square&branch=dev" /></a>
-</p>
+# CanaryCode
 
-<p align="center">
-  <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a> |
-  <a href="README.zht.md">繁體中文</a> |
-  <a href="README.ko.md">한국어</a> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.es.md">Español</a> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.it.md">Italiano</a> |
-  <a href="README.da.md">Dansk</a> |
-  <a href="README.ja.md">日本語</a> |
-  <a href="README.pl.md">Polski</a> |
-  <a href="README.ru.md">Русский</a> |
-  <a href="README.bs.md">Bosanski</a> |
-  <a href="README.ar.md">العربية</a> |
-  <a href="README.no.md">Norsk</a> |
-  <a href="README.br.md">Português (Brasil)</a> |
-  <a href="README.th.md">ไทย</a> |
-  <a href="README.tr.md">Türkçe</a> |
-  <a href="README.uk.md">Українська</a> |
-  <a href="README.bn.md">বাংলা</a> |
-  <a href="README.gr.md">Ελληνικά</a> |
-  <a href="README.vi.md">Tiếng Việt</a>
-</p>
+CanaryCode is a terminal coding agent built on [OpenCode](https://opencode.ai). It includes the OpenCode terminal interface, local background server, and support for multiple model providers, with built-in [CanaryLLM](https://canaryllm.canarycoders.es) integration.
 
-[![OpenCode Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
+Use CanaryCode to explore a codebase, edit files, run commands, and work through development tasks from your terminal. It supports custom agents and commands, skills, MCP servers, LSP, plugins, session history, and noninteractive prompts.
 
----
+This is an independent fork maintained by CanaryCoders. It is not affiliated with the OpenCode team.
 
-### Installation
+## Install
+
+### macOS and Linux
+
+Download and extract a prebuilt archive from the [latest GitHub release](https://github.com/CanaryCoders/CanaryCodeCli/releases/latest):
 
 ```bash
-# YOLO
-curl -fsSL https://opencode.ai/v2/install | bash
+# macOS on Apple Silicon
+curl -fsSLO https://github.com/CanaryCoders/CanaryCodeCli/releases/latest/download/canarycode-darwin-arm64.tar.gz
+tar -xzf canarycode-darwin-arm64.tar.gz
 
-# Package managers
-npm i -g @canarycode/cli@latest      # or bun/pnpm/yarn
-brew install anomalyco/tap/opencode-v2 # macOS and Linux (recommended, always up to date)
-brew install opencode              # macOS and Linux (official brew formula, updated less)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-beta              # Arch Linux (Latest from AUR)
-mise use -g opencode               # Any OS
-nix run github:anomalyco/opencode  # Nix
+# Linux on x64
+curl -fsSLO https://github.com/CanaryCoders/CanaryCodeCli/releases/latest/download/canarycode-linux-x64.tar.gz
+tar -xzf canarycode-linux-x64.tar.gz
+
+install -m 755 bin/canarycode ~/.local/bin/canarycode
 ```
 
-> [!TIP]
-> Remove versions older than 0.1.x before installing.
+The release archive contains a self-contained `bin/canarycode` executable. Bun and Node.js are not required to run it. Make sure `~/.local/bin` is on your `PATH`.
 
-### Desktop App (BETA)
+### From source
 
-OpenCode is also available as a desktop application. Download it from [opencode.ai/download](https://opencode.ai/download).
-
-| Platform              | Download                           |
-| --------------------- | ---------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-mac-arm64.dmg`   |
-| macOS (Intel)         | `opencode-desktop-mac-x64.dmg`     |
-| Windows               | `opencode-desktop-win-x64.exe`     |
-| Linux                 | `.deb`, `.rpm`, or `.AppImage`     |
+Install [Bun](https://bun.sh), then run:
 
 ```bash
-# macOS (Homebrew)
-brew install --cask opencode-desktop
+git clone https://github.com/CanaryCoders/CanaryCodeCli.git
+cd CanaryCodeCli
+bun install
+bun run dev
 ```
 
-#### Installation Directory
+The default branch is `main`.
 
-The install script installs OpenCode to `$HOME/.opencode/bin`.
+## CanaryLLM
 
-### Agents
+CanaryLLM provides access to models from multiple providers through one API. Request an API key at [canaryllm.canarycoders.es](https://canaryllm.canarycoders.es).
 
-OpenCode includes two built-in agents you can switch between with the `Tab` key.
+Set the key before starting CanaryCode:
 
-- **build** - Default, full-access agent for development work
-- **plan** - Read-only agent for analysis and code exploration
-  - Denies file edits by default
-  - Asks permission before running bash commands
-  - Ideal for exploring unfamiliar codebases or planning changes
+```bash
+export CANARYLLM_API_KEY=clk...
+canarycode
+```
 
-Also included is a **general** subagent for complex searches and multistep tasks.
-This is used internally and can be invoked using `@general` in messages.
+You can also configure the `canaryllm` integration from within CanaryCode. `CANARYLLM_BASE_URL` overrides the default gateway URL.
 
-Learn more about [agents](https://opencode.ai/docs/agents).
+The `/usage` command shows request and spend totals for the configured CanaryLLM key, including daily, weekly, and monthly model usage. Other OpenCode-compatible providers remain available alongside CanaryLLM.
 
-### Documentation
+## Use
 
-For more info on how to configure OpenCode, [**head over to our docs**](https://opencode.ai/docs).
+Start the interactive terminal interface in a project directory:
 
-### Contributing
+```bash
+canarycode
+```
 
-If you're interested in contributing to OpenCode, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
+Run one prompt without opening the interface:
 
-### Building on OpenCode
+```bash
+canarycode run "Explain the authentication flow"
+```
 
-If you are working on a project that's related to OpenCode and is using "opencode" as part of its name, for example "opencode-dashboard" or "opencode-mobile", please add a note to your README to clarify that it is not built by the OpenCode team and is not affiliated with us in any way.
+Pass output from another command as context:
 
----
+```bash
+git diff | canarycode run "Review these changes"
+```
 
-**Join our community** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+Inside the terminal interface:
+
+- Use `/model` to choose a provider and model.
+- Use `/agents` to choose an agent, or press `Tab` to switch between the primary agents.
+- Use `/usage` to inspect CanaryLLM usage.
+- Use `/help` to see the available commands and keybindings.
+
+The `build` agent can edit files and run commands. The read-only `plan` agent is intended for investigation and planning. Use `/init` to create project instructions for the agent.
+
+## Configuration
+
+CanaryCode uses OpenCode-compatible configuration. Project configuration lives in `canarycode.json` or `opencode.json`; global configuration lives under `~/.config/canarycode/`.
+
+Project instructions can be provided in `AGENTS.md`. Configuration can define providers, agents, commands, permissions, formatters, MCP servers, and plugins. Environment variables can be referenced in configuration with `{env:VARIABLE_NAME}`.
+
+See the [OpenCode documentation](https://opencode.ai/docs) for the shared configuration and provider options. CanaryCode-specific behavior is documented here.
+
+## Development
+
+The repository is a Bun workspace. The CLI and terminal interface live in `packages/cli` and `packages/tui`.
+
+```bash
+bun install
+bun run dev             # run the CLI from this checkout
+bun run dev:live        # connect to the running CanaryCode service
+bun run check           # lint and type-check
+```
+
+Run tests from the relevant package directory, not the repository root:
+
+```bash
+cd packages/cli
+bun test
+```
+
+Releases are built from the `main` branch with the `fork-release` GitHub Actions workflow. The workflow currently publishes macOS ARM64 and Linux x64 archives.
+
+## License
+
+CanaryCode is available under the [MIT License](LICENSE), like the OpenCode project it is based on.
