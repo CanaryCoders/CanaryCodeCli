@@ -166,8 +166,6 @@ const layer = Layer.effect(
       yield* mcpTools.flush
       const agent = yield* agents.select(session.agent)
       if (!agent.info) return yield* new AgentNotFoundError({ sessionID: session.id, agent: session.agent ?? agent.id })
-      // Session permissions narrow discovery the same way they narrow the tool snapshot.
-      const policy = Permission.Policy.fromRules(agent.info.permissions, session.permissions ?? [])
       const [selected, hasWebSearch, fullCodeMode, canarycodeApi, codeModeAgents] = yield* Effect.all(
         [
           models.select(session, model.available).pipe(Effect.orElseSucceed(() => undefined)),
@@ -177,6 +175,15 @@ const layer = Layer.effect(
           flags.enabled("codemode_agents"),
         ],
         { concurrency: "unbounded" },
+      )
+      // The default prompt is over 20k tokens with Code Mode, the skill catalog and instruction files. A model
+      // with a small context window, such as a local one, gets the tools and the agent's prompt and nothing else.
+      const lean = agent.info.bare || (selected !== undefined && selected.info.limit.context <= LEAN_CONTEXT)
+      // Session permissions narrow discovery the same way they narrow the tool snapshot.
+      const policy = Permission.Policy.fromRules(
+        agent.info.permissions,
+        lean ? LEAN_DENIED.map((action) => ({ action, resource: "*", effect: "deny" as const })) : [],
+        session.permissions ?? [],
       )
       const fallbackRef = session.model ?? agent.info.model
       const policyModel = selected?.info ?? (fallbackRef && Model.Info.default(fallbackRef.providerID, fallbackRef.id))
@@ -222,9 +229,9 @@ const layer = Layer.effect(
           loaded.references,
           loaded.skills,
           loaded.machines,
-          ...(agent.info.bare ? [] : [loaded.discovery]),
+          ...(lean ? [] : [loaded.discovery]),
           loaded.builtins,
-          ...(agent.info.bare ? [] : [loaded.cwd]),
+          ...(lean ? [] : [loaded.cwd]),
           loaded.entries,
           // Last: it changes whenever the user switches agents, so the sources above stay cached.
           AgentInstructions.make(agent.info),
@@ -254,6 +261,9 @@ const layer = Layer.effect(
     return Service.of({ select, load, resolveModel, selectTitle, request })
   }),
 )
+
+const LEAN_CONTEXT = 32_768
+const LEAN_DENIED = ["execute", "skill", "subagent", "question", "webfetch", "websearch"]
 
 /** Variant IDs that minimize reasoning output, in preference order. */
 const MINIMAL_REASONING_VARIANTS = ["none", "minimal", "low"].map((id) => Model.VariantID.make(id))
