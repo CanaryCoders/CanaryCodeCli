@@ -38,6 +38,11 @@ export const Info = Schema.Struct({
   description: Schema.String.pipe(optional),
   mode: Schema.Literals(["subagent", "primary", "all"]),
   hidden: Schema.Boolean,
+  /**
+   * Leaves the instruction files discovered on disk (AGENTS.md, CLAUDE.md) out of the prompt. For a small local
+   * model they can be larger than its whole context window.
+   */
+  bare: Schema.Boolean.pipe(optional),
   color: Color.pipe(optional),
   steps: PositiveInt.pipe(optional),
   permissions: Permission.Ruleset,

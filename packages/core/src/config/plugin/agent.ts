@@ -31,7 +31,7 @@ const formatIssue = SchemaIssue.makeFormatterDefault()
 type PathAction = FileAccess.ExternalDirectoryAuthorization["action"] | typeof ReadTool.name | typeof EditTool.name
 const agentKeys = new Set(["name", "variant", ...Object.keys(ConfigAgent.Info.fields)])
 // Fields only V2 understands. A file that uses any of them is read as V2, whatever else it contains.
-const nativeKeys = ["permissions", "request", "system", "disabled"]
+const nativeKeys = ["permissions", "request", "system", "disabled", "bare"]
 
 export const Plugin = define({
   id: "canarycode.config.agent",
@@ -96,6 +96,7 @@ export const Plugin = define({
             if (item.description !== undefined) agent.description = item.description
             if (item.mode !== undefined) agent.mode = item.mode
             if (item.hidden !== undefined) agent.hidden = item.hidden
+            if (item.bare !== undefined) agent.bare = item.bare
             if (item.color !== undefined) agent.color = item.color
             if (item.steps !== undefined) agent.steps = item.steps
             if (item.permissions !== undefined) {

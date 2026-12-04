@@ -222,9 +222,9 @@ const layer = Layer.effect(
           loaded.references,
           loaded.skills,
           loaded.machines,
-          loaded.discovery,
+          ...(agent.info.bare ? [] : [loaded.discovery]),
           loaded.builtins,
-          loaded.cwd,
+          ...(agent.info.bare ? [] : [loaded.cwd]),
           loaded.entries,
           // Last: it changes whenever the user switches agents, so the sources above stay cached.
           AgentInstructions.make(agent.info),

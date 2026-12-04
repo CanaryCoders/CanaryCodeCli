@@ -30,6 +30,7 @@ const ShowResponse = Schema.Struct({
   details: Details.pipe(Schema.optional),
   template: Schema.String.pipe(Schema.optional),
   capabilities: Schema.Array(Schema.String).pipe(Schema.optional),
+  thinking: Schema.Struct({ values: Schema.Array(Schema.Union([Schema.Boolean, Schema.String])) }).pipe(Schema.optional),
   model_info: Schema.Record(Schema.String, Schema.Unknown).pipe(Schema.optional),
 })
 
@@ -83,10 +84,21 @@ export const make = createLocalProviderPlugin({
     family: item.show.details?.family || item.details.family,
     tools: item.show.capabilities?.includes("tools"),
     vision: item.show.capabilities?.includes("vision"),
-    context: Object.entries(item.show.model_info ?? {}).flatMap(([key, value]) =>
-      key.endsWith(".context_length") && typeof value === "number" && value > 0 ? [value] : [],
-    )[0],
+    // Ollama reports the levels a thinking model takes: false and true, or named efforts.
+    reasoning: item.show.thinking?.values.map((value) => (value === false ? "none" : value === true ? "high" : value)),
+    // Ollama truncates the prompt to the Modelfile's num_ctx, which is usually far below what the model was
+    // trained for. Without one, the server picks a default from VRAM that its API does not report.
+    context:
+      numCtx(item.show.parameters) ??
+      Object.entries(item.show.model_info ?? {}).flatMap(([key, value]) =>
+        key.endsWith(".context_length") && typeof value === "number" && value > 0 ? [value] : [],
+      )[0],
   }),
 })
+
+function numCtx(parameters: string | undefined) {
+  const value = Number(parameters?.match(/^num_ctx\s+(\d+)\s*$/m)?.[1])
+  return value > 0 ? value : undefined
+}
 
 export const OllamaPlugin = make()

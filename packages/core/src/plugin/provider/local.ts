@@ -19,6 +19,8 @@ export type LocalModel = {
   readonly vision?: boolean
   readonly context?: number | null
   readonly output?: number | null
+  /** Reasoning efforts the server accepts as `reasoning_effort`, such as "none" to answer without thinking. */
+  readonly reasoning?: readonly string[]
   /** Decision models answer typed questions through the host's System One endpoint (`/v1/systemone`). */
   readonly type?: "chat" | "decision"
 }
@@ -90,6 +92,10 @@ export function createLocalProviderPlugin<Discovered>(input: {
               }
               if (typeof spec.context === "number" && spec.context > 0) model.limit.context = spec.context
               if (typeof spec.output === "number" && spec.output > 0) model.limit.output = spec.output
+              model.variants = (spec.reasoning ?? []).map((effort) => ({
+                id: Model.VariantID.make(effort),
+                settings: { reasoningEffort: effort },
+              }))
               if (spec.type !== "decision") return
               model.type = "decision"
               model.package = "@canarycode/ai/providers/openai-compatible/decisions"

@@ -52,6 +52,7 @@ describe("OllamaPlugin", () => {
                   models: [
                     summary("gemma3:4b", "gemma-digest", "gemma3"),
                     summary("unknown-context", "unknown-digest"),
+                    summary("quickfix", "quickfix-digest"),
                     summary("nomic-embed", "embed-digest"),
                     summary("removed-model", "removed-digest"),
                   ],
@@ -68,6 +69,12 @@ describe("OllamaPlugin", () => {
                     }
                   : body.model === "unknown-context"
                     ? show({ family: "unknown", capabilities: ["completion"], context: 0 })
+                    : body.model === "quickfix"
+                      ? {
+                          ...show({ capabilities: ["completion", "tools"], context: 262_144 }),
+                          parameters: "num_ctx                        16384\ntemperature                    0.7",
+                          thinking: { values: [false, true], default: true },
+                        }
                     : show({ family: "nomic-bert", capabilities: ["embedding"], context: 8192 }),
               )
             },
@@ -103,6 +110,13 @@ describe("OllamaPlugin", () => {
           })
           expect(yield* modelState.get(providerID, Model.ID.make("unknown-context"))).toMatchObject({
             limit: { context: 200_000, output: 32_000 },
+          })
+          expect(yield* modelState.get(providerID, Model.ID.make("quickfix"))).toMatchObject({
+            limit: { context: 16_384 },
+            variants: [
+              { id: "none", settings: { reasoningEffort: "none" } },
+              { id: "high", settings: { reasoningEffort: "high" } },
+            ],
           })
           expect(yield* modelState.get(providerID, Model.ID.make("nomic-embed"))).toBeUndefined()
           expect(requests).toContainEqual({ method: "GET", path: "/api/tags" })
