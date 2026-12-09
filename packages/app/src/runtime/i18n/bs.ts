@@ -793,8 +793,8 @@ export const dict = {
   "server.connect.address.invalid": "Unesite ispravnu HTTP ili HTTPS adresu servera.",
   "server.connect.failed": "Povezivanje nije uspjelo. Provjerite adresu servera i lozinku, pa pokušajte ponovo.",
   "server.connect.scan": "Skeniraj QR kod",
-  "server.connect.scan.description": "Usmjerite kameru prema QR kodu koji prikazuje canarycode pair.",
-  "server.connect.scan.invalid": "Ovo nije CanaryCode kod za uparivanje. Skenirajte kod koji prikazuje canarycode pair.",
+  "server.connect.scan.description": "Usmjerite kameru prema QR kodu koji prikazuje canarycode-cli pair.",
+  "server.connect.scan.invalid": "Ovo nije CanaryCode kod za uparivanje. Skenirajte kod koji prikazuje canarycode-cli pair.",
   "server.connect.camera": "Kamera za uparivanje",
   "server.connect.camera.starting": "Otvaranje kamere…",
   "server.connect.mixedContent":
@@ -1137,20 +1137,20 @@ export const dict = {
   "server.connect.link": "Link za uparivanje",
   "server.connect.link.placeholder": "http://192.168.1.2:4096/auth/connect/…",
   "server.connect.link.invalid":
-    "Zalijepite cijeli link za uparivanje iz canarycode pair ili iz Postavke → Uparivanje na računaru servera.",
+    "Zalijepite cijeli link za uparivanje iz canarycode-cli pair ili iz Postavke → Uparivanje na računaru servera.",
   "server.connect.password.prompt": "Nemate link za uparivanje?",
   "server.connect.password.use": "Koristi lozinku",
-  "server.connect.password.hint": "Da je vidite, pokrenite canarycode service get password na računaru servera.",
+  "server.connect.password.hint": "Da je vidite, pokrenite canarycode-cli service get password na računaru servera.",
   "server.connect.link.prompt": "Imate link za uparivanje?",
   "server.connect.link.use": "Koristi link za uparivanje",
   "server.connect.pair.link": "Pokrenite ovu komandu na računaru servera da dobijete link za uparivanje i QR kod.",
   "server.connect.scan.failed": "Ovaj preglednik nije mogao pročitati QR kod. Ručno unesite podatke za povezivanje.",
   "server.connect.link.expired":
-    "Ovaj link za uparivanje je istekao ili je već iskorišten. Pokrenite canarycode pair da dobijete novi.",
+    "Ovaj link za uparivanje je istekao ili je već iskorišten. Pokrenite canarycode-cli pair da dobijete novi.",
   "server.connect.link.unreachable":
     "Nije moguće pristupiti {{url}}. Provjerite može li ovaj uređaj pristupiti serveru, zatim pokušajte ponovo.",
   "server.connect.link.legacy":
-    "Ovaj kod za uparivanje je iz starije verzije CanaryCode-a. Ažurirajte CanaryCode na serveru, zatim ponovo pokrenite canarycode pair.",
+    "Ovaj kod za uparivanje je iz starije verzije CanaryCode-a. Ažurirajte CanaryCode na serveru, zatim ponovo pokrenite canarycode-cli pair.",
   "server.connect.camera.native":
     "Ova stranica ne može koristiti kameru preko HTTP-a. Zalijepite link za uparivanje iznad.",
   "dialog.server.signedOut":

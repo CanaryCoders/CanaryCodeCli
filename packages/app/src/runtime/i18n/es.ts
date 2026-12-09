@@ -24,9 +24,9 @@ export const dict = {
   "server.connect.failed":
     "No se pudo conectar. Verifique la dirección y la contraseña del servidor y vuelva a intentarlo.",
   "server.connect.scan": "Escanea el código QR",
-  "server.connect.scan.description": "Apunte su cámara al código QR mostrado por canarycode pair.",
+  "server.connect.scan.description": "Apunte su cámara al código QR mostrado por canarycode-cli pair.",
   "server.connect.scan.invalid":
-    "Este no es un código de emparejamiento CanaryCode. Escanea el código mostrado por canarycode pair.",
+    "Este no es un código de emparejamiento CanaryCode. Escanea el código mostrado por canarycode-cli pair.",
   "server.connect.camera": "Emparejamiento de cámara",
   "server.connect.camera.starting": "Abriendo cámara...",
   "server.connect.mixedContent":
@@ -1150,10 +1150,10 @@ export const dict = {
   "server.connect.link": "Enlace de emparejamiento",
   "server.connect.link.placeholder": "http://192.168.1.2:4096/auth/connect/…",
   "server.connect.link.invalid":
-    "Pega el enlace de emparejamiento completo de canarycode pair o de Ajustes → Emparejamiento en el equipo del servidor.",
+    "Pega el enlace de emparejamiento completo de canarycode-cli pair o de Ajustes → Emparejamiento en el equipo del servidor.",
   "server.connect.password.prompt": "¿No tienes enlace de emparejamiento?",
   "server.connect.password.use": "Usar contraseña",
-  "server.connect.password.hint": "Para verla, ejecuta canarycode service get password en el equipo del servidor.",
+  "server.connect.password.hint": "Para verla, ejecuta canarycode-cli service get password en el equipo del servidor.",
   "server.connect.link.prompt": "¿Tienes un enlace de emparejamiento?",
   "server.connect.link.use": "Usar enlace de emparejamiento",
   "server.connect.pair.link":
@@ -1161,11 +1161,11 @@ export const dict = {
   "server.connect.scan.failed":
     "Este navegador no pudo leer el código QR. Introduce los datos de conexión manualmente.",
   "server.connect.link.expired":
-    "Este enlace de emparejamiento caducó o ya se usó. Ejecuta canarycode pair para obtener uno nuevo.",
+    "Este enlace de emparejamiento caducó o ya se usó. Ejecuta canarycode-cli pair para obtener uno nuevo.",
   "server.connect.link.unreachable":
     "No se pudo acceder a {{url}}. Comprueba que este dispositivo puede acceder al servidor e inténtalo de nuevo.",
   "server.connect.link.legacy":
-    "Este código de emparejamiento es de una versión anterior de CanaryCode. Actualiza CanaryCode en el servidor y vuelve a ejecutar canarycode pair.",
+    "Este código de emparejamiento es de una versión anterior de CanaryCode. Actualiza CanaryCode en el servidor y vuelve a ejecutar canarycode-cli pair.",
   "server.connect.camera.native":
     "Esta página no puede usar la cámara a través de HTTP. Pega el enlace de emparejamiento arriba.",
   "dialog.server.signedOut":

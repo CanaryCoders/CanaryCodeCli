@@ -130,14 +130,14 @@ export function make(input: {
     initialize: Effect.fnUntraced(function* (params) {
       yield* Ref.set(input.capabilities, ACPCapabilities.parse(params.clientCapabilities))
       const authMethod: AuthMethod = {
-        description: "Run `canarycode auth login` in the terminal",
+        description: "Run `canarycode-cli auth login` in the terminal",
         name: "Login with canarycode",
         id: AuthMethodID,
         ...(params.clientCapabilities?.auth?.terminal ? { type: "terminal" as const, args: ["--login"] } : {}),
       }
       if (params.clientCapabilities?._meta?.["terminal-auth"] === true) {
         authMethod._meta = {
-          "terminal-auth": { command: "canarycode", args: ["auth", "login"], label: "CanaryCode Login" },
+          "terminal-auth": { command: "canarycode-cli", args: ["auth", "login"], label: "CanaryCode Login" },
         }
       }
       return {

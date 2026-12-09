@@ -75,7 +75,7 @@ describe("session target resolver", () => {
 
     const target = await resolveSessionTarget({ client, location: { directory: "/project" }, continue: true, prepare })
     expect(list).toHaveBeenCalledTimes(2)
-    // Archived sessions, such as `canarycode run --archived` runs, are never continued implicitly.
+    // Archived sessions, such as `canarycode-cli run --archived` runs, are never continued implicitly.
     expect(list).toHaveBeenCalledWith(expect.objectContaining({ archived: false }))
     expect(target.session.id).toBe("ses_implicit")
   })

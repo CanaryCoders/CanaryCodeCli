@@ -728,8 +728,8 @@ export const dict = {
   "server.connect.failed":
     "Не можеше да се поврзе. Проверете ја адресата на серверот и лозинката, потоа обидете се повторно.",
   "server.connect.scan": "Скенирај QR код",
-  "server.connect.scan.description": "Насочете ја вашата камера кон QR кодот прикажан од canarycode pair.",
-  "server.connect.scan.invalid": "Ова не е CanaryCode паринг код. Скенирајте го кодот прикажан од canarycode pair.",
+  "server.connect.scan.description": "Насочете ја вашата камера кон QR кодот прикажан од canarycode-cli pair.",
+  "server.connect.scan.invalid": "Ова не е CanaryCode паринг код. Скенирајте го кодот прикажан од canarycode-cli pair.",
   "server.connect.camera": "Парирање со камера",
   "server.connect.camera.starting": "Отворање на камерата…",
   "server.connect.mixedContent":
@@ -1068,10 +1068,10 @@ export const dict = {
   "server.connect.link": "Врска за спарување",
   "server.connect.link.placeholder": "http://192.168.1.2:4096/auth/connect/…",
   "server.connect.link.invalid":
-    "Залепете ја целата врска за спарување од canarycode pair или од Поставки → Спарување на компјутерот на серверот.",
+    "Залепете ја целата врска за спарување од canarycode-cli pair или од Поставки → Спарување на компјутерот на серверот.",
   "server.connect.password.prompt": "Немате врска за спарување?",
   "server.connect.password.use": "Користи лозинка",
-  "server.connect.password.hint": "За да ја видите, извршете canarycode service get password на компјутерот на серверот.",
+  "server.connect.password.hint": "За да ја видите, извршете canarycode-cli service get password на компјутерот на серверот.",
   "server.connect.link.prompt": "Имате врска за спарување?",
   "server.connect.link.use": "Користи врска за спарување",
   "server.connect.pair.link":
@@ -1079,11 +1079,11 @@ export const dict = {
   "server.connect.scan.failed":
     "Овој прелистувач не можеше да го прочита QR кодот. Внесете ги деталите за поврзување рачно.",
   "server.connect.link.expired":
-    "Оваа врска за спарување истече или е веќе искористена. Извршете canarycode pair за да добиете нова.",
+    "Оваа врска за спарување истече или е веќе искористена. Извршете canarycode-cli pair за да добиете нова.",
   "server.connect.link.unreachable":
     "{{url}} не е достапен. Проверете дали овој уред може да го достигне серверот, а потоа обидете се повторно.",
   "server.connect.link.legacy":
-    "Овој код за спарување е од постара верзија на CanaryCode. Ажурирајте го CanaryCode на серверот, а потоа повторно извршете canarycode pair.",
+    "Овој код за спарување е од постара верзија на CanaryCode. Ажурирајте го CanaryCode на серверот, а потоа повторно извршете canarycode-cli pair.",
   "server.connect.camera.native":
     "Оваа страница не може да ја користи камерата преку HTTP. Залепете ја врската за спарување погоре.",
   "dialog.server.signedOut":

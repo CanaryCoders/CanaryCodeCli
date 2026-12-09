@@ -39,9 +39,9 @@ that the user says differ, for example when the bug is in another install.
 
 Collect these values when possible:
 
-- canarycode version: run `canarycode --version`.
-- Client: the TUI, the desktop app, `canarycode run`, the web app, or a server
-  started with `canarycode serve`.
+- canarycode version: run `canarycode-cli --version`.
+- Client: the TUI, the desktop app, `canarycode-cli run`, the web app, or a server
+  started with `canarycode-cli serve`.
 - Model and provider: the provider and model ID in use when the problem
   happened, if the problem involves a model.
 - Operating system: run `uname -a` on Unix-like systems, or `ver` on Windows.

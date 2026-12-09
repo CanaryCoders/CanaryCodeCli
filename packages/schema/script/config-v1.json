@@ -801,7 +801,7 @@
         },
         "server": {
           "$ref": "#/$defs/ServerConfig",
-          "description": "Server configuration for canarycode serve and web commands"
+          "description": "Server configuration for canarycode-cli serve and web commands"
         },
         "command": {
           "type": "object",
@@ -954,7 +954,7 @@
               ]
             }
           ],
-          "description": "Check for new versions and show an update notice. Updates are never installed automatically; run /update or `canarycode upgrade`. Set to false to disable update checks. true and 'notify' behave the same"
+          "description": "Check for new versions and show an update notice. Updates are never installed automatically; run /update or `canarycode-cli upgrade`. Set to false to disable update checks. true and 'notify' behave the same"
         },
         "disabled_providers": {
           "type": "array",

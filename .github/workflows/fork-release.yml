@@ -19,11 +19,11 @@ jobs:
         include:
           - target: cli-darwin-arm64
             platform: darwin-arm64
-            asset: canarycode-darwin-arm64
+            asset: canarycode-cli-darwin-arm64
             os: macos-latest
           - target: cli-linux-x64
             platform: linux-x64
-            asset: canarycode-linux-x64
+            asset: canarycode-cli-linux-x64
             os: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -41,7 +41,7 @@ jobs:
           CANARYCODE_VERSION: ${{ inputs.tag }}
         run: bun run --cwd packages/cli build -- --single --skip-web-ui
       - name: Verify release binary
-        run: packages/cli/dist/${{ matrix.target }}/bin/canarycode --version
+        run: packages/cli/dist/${{ matrix.target }}/bin/canarycode-cli --version
       - name: Package archive
         run: |
           mkdir -p dist/artifacts

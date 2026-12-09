@@ -749,8 +749,8 @@ export const dict = {
   "server.connect.failed":
     "Povezave ni bilo mogoče vzpostaviti. Preverite naslov strežnika in geslo ter poskusite znova.",
   "server.connect.scan": "Skeniraj QR kodo",
-  "server.connect.scan.description": "Usmerite kamero na QR kodo, ki jo prikaže canarycode pair.",
-  "server.connect.scan.invalid": "To ni CanaryCode paritna koda. Skenirajte kodo, ki jo prikaže canarycode pair.",
+  "server.connect.scan.description": "Usmerite kamero na QR kodo, ki jo prikaže canarycode-cli pair.",
+  "server.connect.scan.invalid": "To ni CanaryCode paritna koda. Skenirajte kodo, ki jo prikaže canarycode-cli pair.",
   "server.connect.camera": "Paritvena kamera",
   "server.connect.camera.starting": "Odpiranje kamere…",
   "server.connect.mixedContent":
@@ -1090,21 +1090,21 @@ export const dict = {
   "server.connect.link": "Povezava za seznanjanje",
   "server.connect.link.placeholder": "http://192.168.1.2:4096/auth/connect/…",
   "server.connect.link.invalid":
-    "Prilepite celotno povezavo za seznanjanje iz canarycode pair ali iz Nastavitve → Seznanjanje na računalniku strežnika.",
+    "Prilepite celotno povezavo za seznanjanje iz canarycode-cli pair ali iz Nastavitve → Seznanjanje na računalniku strežnika.",
   "server.connect.password.prompt": "Nimate povezave za seznanjanje?",
   "server.connect.password.use": "Uporabi geslo",
-  "server.connect.password.hint": "Za prikaz gesla na računalniku strežnika zaženite canarycode service get password.",
+  "server.connect.password.hint": "Za prikaz gesla na računalniku strežnika zaženite canarycode-cli service get password.",
   "server.connect.link.prompt": "Imate povezavo za seznanjanje?",
   "server.connect.link.use": "Uporabi povezavo za seznanjanje",
   "server.connect.pair.link":
     "Zaženite ta ukaz na računalniku strežnika, da dobite povezavo za seznanjanje in kodo QR.",
   "server.connect.scan.failed": "Ta brskalnik ne more prebrati kode QR. Podatke o povezavi vnesite ročno.",
   "server.connect.link.expired":
-    "Ta povezava za seznanjanje je potekla ali je bila že uporabljena. Za novo zaženite canarycode pair.",
+    "Ta povezava za seznanjanje je potekla ali je bila že uporabljena. Za novo zaženite canarycode-cli pair.",
   "server.connect.link.unreachable":
     "{{url}} ni dosegljiv. Preverite, ali ta naprava lahko doseže strežnik, in poskusite znova.",
   "server.connect.link.legacy":
-    "Ta koda za seznanjanje je iz starejše različice CanaryCode. Posodobite CanaryCode na strežniku in znova zaženite canarycode pair.",
+    "Ta koda za seznanjanje je iz starejše različice CanaryCode. Posodobite CanaryCode na strežniku in znova zaženite canarycode-cli pair.",
   "server.connect.camera.native":
     "Ta stran prek HTTP ne more uporabljati kamere. Zgoraj prilepite povezavo za seznanjanje.",
   "dialog.server.signedOut":

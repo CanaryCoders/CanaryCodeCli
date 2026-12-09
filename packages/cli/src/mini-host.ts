@@ -6,7 +6,7 @@ import path from "node:path"
 import { ReadStream } from "node:tty"
 import { CANARYCODE_VERSION } from "./version"
 
-export const INTERACTIVE_INPUT_ERROR = "canarycode mini requires a controlling terminal for input"
+export const INTERACTIVE_INPUT_ERROR = "canarycode-cli mini requires a controlling terminal for input"
 
 export type InteractiveStdin = {
   stdin: NodeJS.ReadStream

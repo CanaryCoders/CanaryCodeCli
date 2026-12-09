@@ -24,7 +24,7 @@ export const registry = {
   project_overlay:
     "Load a personal config dir for each project from ~/.config/canarycode/project/<project-id>/, read like an extra .canarycode dir that ranks above the repo's own.",
   canarycode_api:
-    'Let Code Mode scripts call the CanaryCode HTTP API with fetch("canarycode:///api/..."), in-process and already signed in, with calls checked as the equivalent canarycode api shell command. On by default in local and dev builds and unavailable in releases.',
+    'Let Code Mode scripts call the CanaryCode HTTP API with fetch("canarycode:///api/..."), in-process and already signed in, with calls checked as the equivalent canarycode-cli api shell command. On by default in local and dev builds and unavailable in releases.',
   mcp_skills:
     "Load skills from MCP servers that offer them (the io.modelcontextprotocol/skills extension), named <server>:<skill>. A server that offers skills no longer has its instructions included.",
   compaction_jobs:

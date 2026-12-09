@@ -727,9 +727,9 @@ export const dict = {
   "server.connect.failed":
     "Δεν ήταν δυνατή η σύνδεση. Ελέγξτε τη διεύθυνση του διακομιστή και τον κωδικό πρόσβασης και, στη συνέχεια, δοκιμάστε ξανά.",
   "server.connect.scan": "Σάρωση κωδικού QR",
-  "server.connect.scan.description": "Στρέψτε την κάμερά σας στον κωδικό QR που εμφανίζεται από το canarycode pair.",
+  "server.connect.scan.description": "Στρέψτε την κάμερά σας στον κωδικό QR που εμφανίζεται από το canarycode-cli pair.",
   "server.connect.scan.invalid":
-    "Αυτός δεν είναι κωδικός σύζευξης CanaryCode. Σαρώστε τον κωδικό που εμφανίζεται από το canarycode pair.",
+    "Αυτός δεν είναι κωδικός σύζευξης CanaryCode. Σαρώστε τον κωδικό που εμφανίζεται από το canarycode-cli pair.",
   "server.connect.camera": "Κάμερα ζευγοποίησης",
   "server.connect.camera.starting": "Άνοιγμα κάμερας…",
   "server.connect.mixedContent":
@@ -1087,11 +1087,11 @@ export const dict = {
   "server.connect.link": "Σύνδεσμος ζευγοποίησης",
   "server.connect.link.placeholder": "http://192.168.1.2:4096/auth/connect/…",
   "server.connect.link.invalid":
-    "Επικολλήστε ολόκληρο τον σύνδεσμο ζευγοποίησης από το canarycode pair ή από Ρυθμίσεις → Ζευγοποίηση στον υπολογιστή του διακομιστή.",
+    "Επικολλήστε ολόκληρο τον σύνδεσμο ζευγοποίησης από το canarycode-cli pair ή από Ρυθμίσεις → Ζευγοποίηση στον υπολογιστή του διακομιστή.",
   "server.connect.password.prompt": "Δεν έχετε σύνδεσμο ζευγοποίησης;",
   "server.connect.password.use": "Χρήση κωδικού πρόσβασης",
   "server.connect.password.hint":
-    "Για να τον δείτε, εκτελέστε canarycode service get password στον υπολογιστή του διακομιστή.",
+    "Για να τον δείτε, εκτελέστε canarycode-cli service get password στον υπολογιστή του διακομιστή.",
   "server.connect.link.prompt": "Έχετε σύνδεσμο ζευγοποίησης;",
   "server.connect.link.use": "Χρήση συνδέσμου ζευγοποίησης",
   "server.connect.pair.link":
@@ -1099,11 +1099,11 @@ export const dict = {
   "server.connect.scan.failed":
     "Αυτό το πρόγραμμα περιήγησης δεν μπόρεσε να διαβάσει τον κωδικό QR. Εισαγάγετε τα στοιχεία σύνδεσης χειροκίνητα.",
   "server.connect.link.expired":
-    "Αυτός ο σύνδεσμος ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Εκτελέστε canarycode pair για να λάβετε νέο.",
+    "Αυτός ο σύνδεσμος ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Εκτελέστε canarycode-cli pair για να λάβετε νέο.",
   "server.connect.link.unreachable":
     "Δεν ήταν δυνατή η πρόσβαση στο {{url}}. Βεβαιωθείτε ότι αυτή η συσκευή μπορεί να φτάσει στον διακομιστή και δοκιμάστε ξανά.",
   "server.connect.link.legacy":
-    "Αυτός ο κωδικός ζευγοποίησης είναι από παλαιότερη έκδοση του CanaryCode. Ενημερώστε το CanaryCode στον διακομιστή και εκτελέστε ξανά canarycode pair.",
+    "Αυτός ο κωδικός ζευγοποίησης είναι από παλαιότερη έκδοση του CanaryCode. Ενημερώστε το CanaryCode στον διακομιστή και εκτελέστε ξανά canarycode-cli pair.",
   "server.connect.camera.native":
     "Αυτή η σελίδα δεν μπορεί να χρησιμοποιήσει την κάμερα μέσω HTTP. Επικολλήστε τον σύνδεσμο ζευγοποίησης παραπάνω.",
   "dialog.server.signedOut":

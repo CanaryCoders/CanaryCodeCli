@@ -27,7 +27,7 @@ export default Runtime.handler(Commands, (input) =>
         Effect.map((info) => info.type === "Directory"),
         Effect.orElseSucceed(() => false),
       )
-      // `canarycode login` reads as a mistyped command more often than a directory, so answer with help, not ENOENT.
+      // `canarycode-cli login` reads as a mistyped command more often than a directory, so answer with help, not ENOENT.
       if (!isDirectory)
         return yield* new CliError.ShowHelp({
           commandPath: [Commands.name],

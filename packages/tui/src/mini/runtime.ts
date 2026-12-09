@@ -1,4 +1,4 @@
-// Top-level orchestrator for `canarycode mini`.
+// Top-level orchestrator for `canarycode-cli mini`.
 //
 // Wires the boot sequence, lifecycle (renderer + footer), stream transport,
 // and prompt queue together into a single session loop. The frontend paints

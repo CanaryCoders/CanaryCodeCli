@@ -522,7 +522,7 @@ export const expandedShellDocument = document([
         offset: 52_300,
         args: {
           command:
-            "canarycode api get /openapi.json > /private/var/folders/j/gd69b2|16y91666jzf3p9g22asdasc0000gn/T/canarycode/temp/tes",
+            "canarycode-cli api get /openapi.json > /private/var/folders/j/gd69b2|16y91666jzf3p9g22asdasc0000gn/T/canarycode/temp/tes",
         },
         output:
           '{"location":{"directory":"/Users/usrnk1","project":{"id":"global","directory":"/","canonical":"/"}},"data":[{"id":"canarycode","name":"CanaryCode","description":"Use this skill for any question about CanaryCode itself, including how CanaryCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the CanaryCode SDK, clients, server, or API, and contributing to the CanaryCode codebase."}]}',

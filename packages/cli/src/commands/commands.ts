@@ -69,7 +69,7 @@ const LoginParams = {
   ),
 }
 
-const Root = Spec.make(typeof CANARYCODE_CLI_NAME === "string" ? CANARYCODE_CLI_NAME : "canarycode", {
+const Root = Spec.make(typeof CANARYCODE_CLI_NAME === "string" ? CANARYCODE_CLI_NAME : "canarycode-cli", {
   description: "CanaryCode command line interface",
   params: {
     ...ServerParams,

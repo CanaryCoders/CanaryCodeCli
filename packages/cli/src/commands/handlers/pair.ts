@@ -16,7 +16,7 @@ export default Runtime.handler(
     const config = yield* ServiceConfig.read()
     if (config.disabled === true)
       return yield* Effect.fail(
-        new Error("Pairing requires the background service; run `canarycode service unset disabled` first"),
+        new Error("Pairing requires the background service; run `canarycode-cli service unset disabled` first"),
       )
     if (input.remote && Option.isSome(input.url))
       return yield* Effect.fail(new Error("--remote cannot be combined with --url"))
@@ -63,7 +63,7 @@ export default Runtime.handler(
         `  ssh -L ${url.port}:${url.hostname}:${url.port} <host>`,
         `  If port ${url.port} is busy locally, forward another port and use it in the link.`,
         "",
-        "  To connect from other devices, run `canarycode service set hostname 0.0.0.0`.",
+        "  To connect from other devices, run `canarycode-cli service set hostname 0.0.0.0`.",
         "",
       ].join(EOL) + EOL,
     )
@@ -73,7 +73,7 @@ export default Runtime.handler(
 export const remoteWarning = [
   "This will expose your CanaryCode server to the internet.",
   "Traffic is end-to-end encrypted, and access requires your server password.",
-  "To pair locally instead, run `canarycode pair` without the --remote flag.",
+  "To pair locally instead, run `canarycode-cli pair` without the --remote flag.",
 ].join(EOL)
 
 export interface RemoteConsentPrompt {
@@ -103,12 +103,12 @@ export const remoteConsent = Effect.fn("cli.pair.remote-consent")(function* (
   if (!input.yes) {
     const accepted = yield* Effect.promise(terminal.confirm)
     if (isCancel(accepted)) {
-      cancel("Remote access was not enabled. To pair locally, run `canarycode pair`.")
+      cancel("Remote access was not enabled. To pair locally, run `canarycode-cli pair`.")
       process.exitCode = 130
       return false
     }
     if (accepted !== true) {
-      log.info("Remote access was not enabled. To pair locally, run `canarycode pair`.")
+      log.info("Remote access was not enabled. To pair locally, run `canarycode-cli pair`.")
       return false
     }
   }
@@ -142,9 +142,9 @@ const remoteURL = Effect.fnUntraced(function* (client: ReturnType<typeof CanaryC
         Effect.fail(
           new Error(
             [
-              "Timed out waiting for the remote tunnel; run `canarycode pair --remote` again to retry.",
+              "Timed out waiting for the remote tunnel; run `canarycode-cli pair --remote` again to retry.",
               // The service may not inherit the shell's environment, and Bun ignores the Windows system (WinINET) proxy.
-              "Behind an HTTP proxy, give the background service its address with `canarycode service set env HTTPS_PROXY <url>` (and `NO_PROXY` for hosts to reach directly).",
+              "Behind an HTTP proxy, give the background service its address with `canarycode-cli service set env HTTPS_PROXY <url>` (and `NO_PROXY` for hosts to reach directly).",
             ].join(EOL),
           ),
         ),

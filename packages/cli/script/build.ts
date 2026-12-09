@@ -17,7 +17,7 @@ import { NativeArch } from "../../../script/native-arch"
 import { bundledModelsSnapshot, modelsSnapshotPlugin } from "../../core/script/models-snapshot"
 
 const dir = path.resolve(import.meta.dirname, "..")
-const binary = "canarycode"
+const binary = "canarycode-cli"
 const outdir = path.resolve(
   dir,
   process.argv.find((arg) => arg.startsWith("--outdir="))?.slice("--outdir=".length) ?? "dist",
@@ -223,7 +223,7 @@ export default { path: file, version: ${JSON.stringify(canarycodePty.version)}, 
     },
     define: {
       CANARYCODE_VERSION: `'${Script.version}'`,
-      CANARYCODE_CLI_NAME: "'canarycode'",
+      CANARYCODE_CLI_NAME: "'canarycode-cli'",
       CANARYCODE_CHANNEL: `'${Script.channel}'`,
       CANARYCODE_ARTIFACT: `'cli'`,
       ...(highlights ? { CANARYCODE_RELEASE_HIGHLIGHTS: JSON.stringify(highlights) } : {}),

@@ -14,17 +14,19 @@ Download and extract a prebuilt archive from the [latest GitHub release](https:/
 
 ```bash
 # macOS on Apple Silicon
-curl -fsSLO https://github.com/CanaryCoders/CanaryCodeCli/releases/latest/download/canarycode-darwin-arm64.tar.gz
-tar -xzf canarycode-darwin-arm64.tar.gz
+curl -fsSLO https://github.com/CanaryCoders/CanaryCodeCli/releases/latest/download/canarycode-cli-darwin-arm64.tar.gz
+tar -xzf canarycode-cli-darwin-arm64.tar.gz
 
 # Linux on x64
-curl -fsSLO https://github.com/CanaryCoders/CanaryCodeCli/releases/latest/download/canarycode-linux-x64.tar.gz
-tar -xzf canarycode-linux-x64.tar.gz
+curl -fsSLO https://github.com/CanaryCoders/CanaryCodeCli/releases/latest/download/canarycode-cli-linux-x64.tar.gz
+tar -xzf canarycode-cli-linux-x64.tar.gz
 
-install -m 755 bin/canarycode ~/.local/bin/canarycode
+install -m 755 bin/canarycode-cli ~/.local/bin/canarycode-cli
 ```
 
-The release archive contains a self-contained `bin/canarycode` executable. Bun and Node.js are not required to run it. Make sure `~/.local/bin` is on your `PATH`.
+The release archive contains a self-contained `bin/canarycode-cli` executable. Bun and Node.js are not required to run it. Make sure `~/.local/bin` is on your `PATH`.
+
+The command was called `canarycode` before v0.7.0. If you installed an older release this way, remove the old copy with `rm ~/.local/bin/canarycode`.
 
 ### From source
 
@@ -47,7 +49,7 @@ Set the key before starting CanaryCode:
 
 ```bash
 export CANARYLLM_API_KEY=clk...
-canarycode
+canarycode-cli
 ```
 
 You can also configure the `canaryllm` integration from within CanaryCode. `CANARYLLM_BASE_URL` overrides the default gateway URL.
@@ -59,19 +61,19 @@ The `/usage` command shows request and spend totals for the configured CanaryLLM
 Start the interactive terminal interface in a project directory:
 
 ```bash
-canarycode
+canarycode-cli
 ```
 
 Run one prompt without opening the interface:
 
 ```bash
-canarycode run "Explain the authentication flow"
+canarycode-cli run "Explain the authentication flow"
 ```
 
 Pass output from another command as context:
 
 ```bash
-git diff | canarycode run "Review these changes"
+git diff | canarycode-cli run "Review these changes"
 ```
 
 Inside the terminal interface:

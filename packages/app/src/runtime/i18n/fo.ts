@@ -713,8 +713,8 @@ export const dict = {
   "server.connect.address.invalid": "Skriva eina gylduga HTTP ella HTTPS ambætaraadressu.",
   "server.connect.failed": "Fekk ikki samband. Kanna ambætaraadressuna og loyniorðið, og royn síðani aftur.",
   "server.connect.scan": "Skanna QR-kotu",
-  "server.connect.scan.description": "Peika myndatólið á QR-kotuna, sum canarycode pair vísir.",
-  "server.connect.scan.invalid": "Hetta er ikki ein CanaryCode paringarkoda. Skanna kotuna, sum canarycode pair vísir.",
+  "server.connect.scan.description": "Peika myndatólið á QR-kotuna, sum canarycode-cli pair vísir.",
+  "server.connect.scan.invalid": "Hetta er ikki ein CanaryCode paringarkoda. Skanna kotuna, sum canarycode-cli pair vísir.",
   "server.connect.camera": "Para myndatól",
   "server.connect.camera.starting": "Opna myndatól...",
   "server.connect.mixedContent":
@@ -1057,20 +1057,20 @@ export const dict = {
   "server.connect.link": "Paringarleinki",
   "server.connect.link.placeholder": "http://192.168.1.2:4096/auth/connect/…",
   "server.connect.link.invalid":
-    "Set alt paringarleinkið inn frá canarycode pair, ella frá Innstillingar → Paring á teldu ambætarans.",
+    "Set alt paringarleinkið inn frá canarycode-cli pair, ella frá Innstillingar → Paring á teldu ambætarans.",
   "server.connect.password.prompt": "Einki paringarleinki?",
   "server.connect.password.use": "Brúka loyniorð",
-  "server.connect.password.hint": "Fyri at síggja tað, koyr canarycode service get password á teldu ambætarans.",
+  "server.connect.password.hint": "Fyri at síggja tað, koyr canarycode-cli service get password á teldu ambætarans.",
   "server.connect.link.prompt": "Hevur tú eitt paringarleinki?",
   "server.connect.link.use": "Brúka paringarleinki",
   "server.connect.pair.link": "Koyr hesa skipanina á teldu ambætarans fyri at fáa eitt paringarleinki og eina QR-kotu.",
   "server.connect.scan.failed": "Hesin kagin kundi ikki lesa QR-kotuna. Skriva sambandsupplýsingarnar manuelt.",
   "server.connect.link.expired":
-    "Hetta paringarleinkið er útgingið ella longu brúkt. Koyr canarycode pair fyri at fáa eitt nýtt.",
+    "Hetta paringarleinkið er útgingið ella longu brúkt. Koyr canarycode-cli pair fyri at fáa eitt nýtt.",
   "server.connect.link.unreachable":
     "Kundi ikki røkka {{url}}. Kanna at henda eindin røkkur ambætaran, og royn síðani aftur.",
   "server.connect.link.legacy":
-    "Henda paringarkotan er frá eini eldri útgávu av CanaryCode. Dagfør CanaryCode á ambætaranum, og koyr síðani canarycode pair aftur.",
+    "Henda paringarkotan er frá eini eldri útgávu av CanaryCode. Dagfør CanaryCode á ambætaranum, og koyr síðani canarycode-cli pair aftur.",
   "server.connect.camera.native": "Henda síðan kann ikki brúka myndatólið yvir HTTP. Set paringarleinkið inn omanfyri.",
   "dialog.server.signedOut":
     "Innritanin á hesum ambætaranum er ikki gyldug longur. Set eitt nýtt paringarleinki inn, ella skriva loyniorðið hjá ambætaranum.",

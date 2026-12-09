@@ -129,28 +129,28 @@ test("global --server and --standalone flags parse in any position for server-co
 
   const url = "http://127.0.0.1:43210"
   const serverCases: ReadonlyArray<readonly [ReadonlyArray<string>, string]> = [
-    [["--server", url, "session", "list"], "canarycode session list"],
-    [["session", "--server", url, "list"], "canarycode session list"],
-    [["session", "list", "--server", url], "canarycode session list"],
-    [["session", "--server", url, "delete", "ses_123"], "canarycode session delete"],
-    [["--server", url, "plugin", "list"], "canarycode plugin list"],
-    [["plugin", "--server", url, "list"], "canarycode plugin list"],
-    [["plugin", "list", "--server", url], "canarycode plugin list"],
-    [["plugin", "--server", url, "check"], "canarycode plugin check"],
-    [["plugin", "--server", url, "update"], "canarycode plugin update"],
-    [["--server", url, "mcp", "list"], "canarycode mcp list"],
-    [["mcp", "--server", url, "list"], "canarycode mcp list"],
-    [["mcp", "list", "--server", url], "canarycode mcp list"],
-    [["mcp", "--server", url, "auth", "linear"], "canarycode mcp auth"],
-    [["mcp", "--server", url, "logout", "linear"], "canarycode mcp logout"],
-    [["auth", "--server", url, "list"], "canarycode auth list"],
-    [["debug", "--server", url, "config"], "canarycode debug config"],
-    [["debug", "--server", url, "agents"], "canarycode debug agents"],
-    [["debug", "--server", url, "heap-dump"], "canarycode debug heap-dump"],
-    [["--server", url, "models"], "canarycode models"],
-    [["models", "--server", url], "canarycode models"],
-    [["--server", url, "run", "hello"], "canarycode run"],
-    [["run", "hello", "--server", url], "canarycode run"],
+    [["--server", url, "session", "list"], "canarycode-cli session list"],
+    [["session", "--server", url, "list"], "canarycode-cli session list"],
+    [["session", "list", "--server", url], "canarycode-cli session list"],
+    [["session", "--server", url, "delete", "ses_123"], "canarycode-cli session delete"],
+    [["--server", url, "plugin", "list"], "canarycode-cli plugin list"],
+    [["plugin", "--server", url, "list"], "canarycode-cli plugin list"],
+    [["plugin", "list", "--server", url], "canarycode-cli plugin list"],
+    [["plugin", "--server", url, "check"], "canarycode-cli plugin check"],
+    [["plugin", "--server", url, "update"], "canarycode-cli plugin update"],
+    [["--server", url, "mcp", "list"], "canarycode-cli mcp list"],
+    [["mcp", "--server", url, "list"], "canarycode-cli mcp list"],
+    [["mcp", "list", "--server", url], "canarycode-cli mcp list"],
+    [["mcp", "--server", url, "auth", "linear"], "canarycode-cli mcp auth"],
+    [["mcp", "--server", url, "logout", "linear"], "canarycode-cli mcp logout"],
+    [["auth", "--server", url, "list"], "canarycode-cli auth list"],
+    [["debug", "--server", url, "config"], "canarycode-cli debug config"],
+    [["debug", "--server", url, "agents"], "canarycode-cli debug agents"],
+    [["debug", "--server", url, "heap-dump"], "canarycode-cli debug heap-dump"],
+    [["--server", url, "models"], "canarycode-cli models"],
+    [["models", "--server", url], "canarycode-cli models"],
+    [["--server", url, "run", "hello"], "canarycode-cli run"],
+    [["run", "hello", "--server", url], "canarycode-cli run"],
   ]
 
   for (const [args, expectedPath] of serverCases) {
@@ -161,7 +161,7 @@ test("global --server and --standalone flags parse in any position for server-co
 
   captured.length = 0
   await runArgs(["session", "--standalone", "list"])
-  expect(captured).toEqual([{ path: "canarycode session list", server: undefined, standalone: true }])
+  expect(captured).toEqual([{ path: "canarycode-cli session list", server: undefined, standalone: true }])
 
   await expect(runArgs(["plugin", "add", "some-plugin", "--server", url])).rejects.toThrow()
   await expect(runArgs(["plugin", "remove", "some-plugin", "--server", url])).rejects.toThrow()

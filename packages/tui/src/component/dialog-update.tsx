@@ -120,7 +120,7 @@ export function DialogUpdate(props: {
             </Match>
             <Match when={current.type === "installed"}>
               <text fg={theme.text.muted} wrapMode="word">
-                Update successful! Restart closes CanaryCode, then run canarycode to use the new version.
+                Update successful! Restart closes CanaryCode, then run canarycode-cli to use the new version.
               </text>
             </Match>
             <Match when={current.type === "current"}>

@@ -154,7 +154,7 @@ export function ConnectServerForm(props: {
           <Show when={view().draft.method === "link"}>
             <footer>
               <p>{language.t("server.connect.pair.link")}</p>
-              <code dir="ltr">canarycode pair</code>
+              <code dir="ltr">canarycode-cli pair</code>
             </footer>
           </Show>
         </Show>

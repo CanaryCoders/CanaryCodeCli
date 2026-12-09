@@ -42,13 +42,13 @@ function fixture(
       ? yield* executableOverride(root, path.join(root, "home"))
       : formula
         ? path.join(root, "Cellar", formula, "2.0.20", "bin", "canarycode")
-        : path.join(modules, ...name.split("/"), "bin", "canarycode")
+        : path.join(modules, ...name.split("/"), "bin", "canarycode-cli")
     yield* fs.makeDirectory(path.dirname(executable), { recursive: true })
     yield* fs.writeFileString(executable, "binary")
     if (!formula && !executableOverride)
       yield* fs.writeFileString(
         path.join(modules, ...name.split("/"), "package.json"),
-        JSON.stringify({ name, bin: { canarycode: "bin/canarycode" } }),
+        JSON.stringify({ name, bin: { "canarycode-cli": "bin/canarycode-cli" } }),
       )
     const requests: string[] = []
     // The updater uses global fetch; scope this replacement to each install test.
@@ -130,7 +130,7 @@ function fixture(
               // Successful installs replace the running copy, which the updater verifies afterwards.
               const installed = args.find((arg) => arg.startsWith(`${name}@`))?.slice(name.length + 1)
               if (!formula && !executableOverride && installed && (result.exitCode ?? 0) === 0)
-                writeFileSync(manifest, JSON.stringify({ name, version: installed, bin: { canarycode: "bin/canarycode" } }))
+                writeFileSync(manifest, JSON.stringify({ name, version: installed, bin: { "canarycode-cli": "bin/canarycode-cli" } }))
               return Effect.succeed({
                 command: command.command,
                 exitCode: 0,
@@ -201,13 +201,13 @@ const installed = (directory: string[], npm = false) =>
         yield* fs.makeDirectory(pkg, { recursive: true })
         yield* fs.writeFileString(
           path.join(pkg, "package.json"),
-          JSON.stringify({ name: "@canarycode/cli", version: "2.2.7", bin: { canarycode: "bin/canarycode" } }),
+          JSON.stringify({ name: "@canarycode/cli", version: "2.2.7", bin: { "canarycode-cli": "bin/canarycode-cli" } }),
         )
         if (npm) {
           yield* fs.makeDirectory(path.join(root, "bin"), { recursive: true })
           yield* fs.writeFileString(path.join(root, "bin", "npm"), "npm")
         }
-        return path.join(pkg, "bin", "canarycode")
+        return path.join(pkg, "bin", "canarycode-cli")
       }),
   )
 const npmGlobal = ["lib", "node_modules", "@canarycode", "cli"]
@@ -643,7 +643,7 @@ windows("windows links the curl binary before the installer replaces it", () =>
       false,
       "@canarycode/cli",
       undefined,
-      (_root, home) => Effect.succeed(path.join(home, ".canarycode", "bin", "canarycode.exe")),
+      (_root, home) => Effect.succeed(path.join(home, ".canarycode", "bin", "canarycode-cli.exe")),
     )
     layout.executable = test.executable
     layout.cache = test.global.cache
@@ -670,7 +670,7 @@ unix("curl method detection resolves symlinked home directories", () =>
         Effect.gen(function* () {
           const fs = yield* FileSystem.FileSystem
           const realHome = path.join(root, "real-home")
-          const bin = path.join(realHome, ".canarycode", "bin", "canarycode")
+          const bin = path.join(realHome, ".canarycode", "bin", "canarycode-cli")
           yield* fs.makeDirectory(path.dirname(bin), { recursive: true })
           yield* fs.symlink(realHome, home)
           return bin

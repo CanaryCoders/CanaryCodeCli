@@ -34,7 +34,7 @@ const envPath = process.env.CANARYCODE_BIN_PATH
 const scriptDir = path.dirname(fs.realpathSync(__filename))
 const command = path.basename(__filename).replace(/\.cjs$/, "")
 const nodeBuild = command === "canarycode-node"
-const sourceCommand = nodeBuild ? "canarycode2-node" : "canarycode"
+const sourceCommand = nodeBuild ? "canarycode2-node" : "canarycode-cli"
 const cached = path.join(scriptDir, `.${command}`)
 const platform = { darwin: "darwin", linux: "linux", win32: "windows" }[os.platform()] || os.platform()
 const arch = { x64: "x64", arm64: "arm64", arm: "arm" }[os.arch()] || os.arch()

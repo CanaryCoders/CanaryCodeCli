@@ -1061,21 +1061,21 @@ export const dict = {
   "server.connect.link": "Pautan pasangan",
   "server.connect.link.placeholder": "http://192.168.1.2:4096/auth/connect/…",
   "server.connect.link.invalid":
-    "Tampal pautan pasangan penuh daripada canarycode pair, atau daripada Tetapan → Pasangan pada komputer pelayan.",
+    "Tampal pautan pasangan penuh daripada canarycode-cli pair, atau daripada Tetapan → Pasangan pada komputer pelayan.",
   "server.connect.password.prompt": "Tiada pautan pasangan?",
   "server.connect.password.use": "Gunakan kata laluan",
-  "server.connect.password.hint": "Untuk melihatnya, jalankan canarycode service get password pada komputer pelayan.",
+  "server.connect.password.hint": "Untuk melihatnya, jalankan canarycode-cli service get password pada komputer pelayan.",
   "server.connect.link.prompt": "Ada pautan pasangan?",
   "server.connect.link.use": "Gunakan pautan pasangan",
   "server.connect.pair.link": "Jalankan arahan ini pada komputer pelayan untuk mendapatkan pautan pasangan dan kod QR.",
   "server.connect.scan.failed":
     "Pelayar ini tidak dapat membaca kod QR. Masukkan butiran sambungan anda secara manual.",
   "server.connect.link.expired":
-    "Pautan pasangan ini telah tamat tempoh atau sudah digunakan. Jalankan canarycode pair untuk mendapatkan yang baharu.",
+    "Pautan pasangan ini telah tamat tempoh atau sudah digunakan. Jalankan canarycode-cli pair untuk mendapatkan yang baharu.",
   "server.connect.link.unreachable":
     "Tidak dapat mencapai {{url}}. Pastikan peranti ini boleh mencapai pelayan, kemudian cuba lagi.",
   "server.connect.link.legacy":
-    "Kod pasangan ini daripada versi CanaryCode yang lebih lama. Kemas kini CanaryCode pada pelayan, kemudian jalankan canarycode pair semula.",
+    "Kod pasangan ini daripada versi CanaryCode yang lebih lama. Kemas kini CanaryCode pada pelayan, kemudian jalankan canarycode-cli pair semula.",
   "server.connect.camera.native":
     "Halaman ini tidak boleh menggunakan kamera melalui HTTP. Tampal pautan pasangan di atas.",
   "dialog.server.signedOut":

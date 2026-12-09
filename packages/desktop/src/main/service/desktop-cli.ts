@@ -48,7 +48,7 @@ export const layer = Layer.effect(
       const home = app.getPath("home")
       yield* runInstaller(cli.binary, home)
 
-      return path.join(home, ".canarycode", "bin", "canarycode")
+      return path.join(home, ".canarycode", "bin", "canarycode-cli")
     })
 
     return Service.of({ resolve, install })
@@ -193,7 +193,7 @@ const run = Effect.fn("DesktopCli.run")(function* (binary: string, args: string[
   return stdout
 })
 
-// The installer runs `canarycode --version`, which can take several seconds on first run while Gatekeeper scans it.
+// The installer runs `canarycode-cli --version`, which can take several seconds on first run while Gatekeeper scans it.
 const INSTALL_TIMEOUT_MS = 60_000
 
 const runInstaller = Effect.fn("DesktopCli.installForUser")(function* (binary: string, home: string) {

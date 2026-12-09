@@ -705,8 +705,8 @@ export const dict = {
   "server.connect.address.invalid": "Sláðu inn gilt HTTP eða HTTPS netfang netþjóns.",
   "server.connect.failed": "Ekki tókst að tengjast. Athugaðu netfang netþjóns og lykilorð, reyndu svo aftur.",
   "server.connect.scan": "Skanna QR kóða",
-  "server.connect.scan.description": "Beindu myndavélinni þinni að QR kóðanum sem canarycode pair sýnir.",
-  "server.connect.scan.invalid": "Þetta er ekki CanaryCode pörunarkóði. Skannaðu kóðann sem canarycode pair sýnir.",
+  "server.connect.scan.description": "Beindu myndavélinni þinni að QR kóðanum sem canarycode-cli pair sýnir.",
+  "server.connect.scan.invalid": "Þetta er ekki CanaryCode pörunarkóði. Skannaðu kóðann sem canarycode-cli pair sýnir.",
   "server.connect.camera": "Pörun myndavél",
   "server.connect.camera.starting": "Opnar myndavél...",
   "server.connect.mixedContent":
@@ -1044,20 +1044,20 @@ export const dict = {
   "server.connect.link": "Pörunartengill",
   "server.connect.link.placeholder": "http://192.168.1.2:4096/auth/connect/…",
   "server.connect.link.invalid":
-    "Límdu allan pörunartengilinn úr canarycode pair, eða úr Stillingar → Pörun á tölvu netþjónsins.",
+    "Límdu allan pörunartengilinn úr canarycode-cli pair, eða úr Stillingar → Pörun á tölvu netþjónsins.",
   "server.connect.password.prompt": "Enginn pörunartengill?",
   "server.connect.password.use": "Nota lykilorð",
-  "server.connect.password.hint": "Keyrðu canarycode service get password á tölvu netþjónsins til að sjá það.",
+  "server.connect.password.hint": "Keyrðu canarycode-cli service get password á tölvu netþjónsins til að sjá það.",
   "server.connect.link.prompt": "Ertu með pörunartengil?",
   "server.connect.link.use": "Nota pörunartengil",
   "server.connect.pair.link": "Keyrðu þessa skipun á tölvu netþjónsins til að fá pörunartengil og QR-kóða.",
   "server.connect.scan.failed": "Þessi vafri gat ekki lesið QR-kóðann. Sláðu inn tengiupplýsingarnar handvirkt.",
   "server.connect.link.expired":
-    "Þessi pörunartengill er útrunninn eða hefur þegar verið notaður. Keyrðu canarycode pair til að fá nýjan.",
+    "Þessi pörunartengill er útrunninn eða hefur þegar verið notaður. Keyrðu canarycode-cli pair til að fá nýjan.",
   "server.connect.link.unreachable":
     "Ekki náðist samband við {{url}}. Athugaðu að þetta tæki nái sambandi við netþjóninn og reyndu svo aftur.",
   "server.connect.link.legacy":
-    "Þessi pörunarkóði er úr eldri útgáfu af CanaryCode. Uppfærðu CanaryCode á netþjóninum og keyrðu svo canarycode pair aftur.",
+    "Þessi pörunarkóði er úr eldri útgáfu af CanaryCode. Uppfærðu CanaryCode á netþjóninum og keyrðu svo canarycode-cli pair aftur.",
   "server.connect.camera.native":
     "Þessi síða getur ekki notað myndavélina yfir HTTP. Límdu pörunartengilinn hér fyrir ofan.",
   "dialog.server.signedOut":

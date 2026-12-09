@@ -27,15 +27,15 @@ describe("auth command", () => {
     expect(auth.stdout).toContain("switch the active account for an integration")
     expect(auth.stdout).not.toMatch(/^  connect\s/m)
     expect(list.exitCode).toBe(0)
-    expect(list.stdout).toContain("canarycode auth list [flags]")
+    expect(list.stdout).toContain("canarycode-cli auth list [flags]")
     expect(list.stdout).toContain("--format")
     expect(login.exitCode).toBe(0)
-    expect(login.stdout).toContain("canarycode auth login [flags] [<target>]")
+    expect(login.stdout).toContain("canarycode-cli auth login [flags] [<target>]")
     expect(login.stdout).toContain("Integration ID, name, or well-known provider URL")
     expect(login.stdout).toContain("--method")
     expect(login.stdout).toContain("--answer")
     expect(logout.exitCode).toBe(0)
-    expect(logout.stdout).toContain("canarycode auth logout [flags] [<target>] [<credential>]")
+    expect(logout.stdout).toContain("canarycode-cli auth logout [flags] [<target>] [<credential>]")
   })
 
   test("lists stored and environment connections", async () => {

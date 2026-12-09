@@ -25,7 +25,7 @@ const decodePayload = Schema.decodeUnknownOption(
   ),
 )
 
-// `canarycode pair` prints links carrying a single-use code that the server exchanges for a session token.
+// `canarycode-cli pair` prints links carrying a single-use code that the server exchanges for a session token.
 // Its QR code carries the same code with every reachable server address as {"code","urls","name"?} JSON.
 export function pairingLink(value: string) {
   const trimmed = value.trim()

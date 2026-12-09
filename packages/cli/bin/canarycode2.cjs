@@ -1,3 +1,3 @@
 #!/usr/bin/env node
 
-require("./canarycode.cjs")
+require("./canarycode-cli.cjs")

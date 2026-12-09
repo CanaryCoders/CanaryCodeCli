@@ -41,7 +41,7 @@ it.live("sends Code Mode canarycode:// requests to the server's own router with 
         new Request("http://canarycode.local/api/session", {
           method: "POST",
           headers: { "content-type": "application/json", authorization: `Basic ${btoa("canarycode:secret")}` },
-          // canarycode:// asks as the canarycode api command, so the session allows it without a prompt.
+          // canarycode:// asks as the canarycode-cli api command, so the session allows it without a prompt.
           body: JSON.stringify({
             location: { directory },
             permissions: [{ action: "*", resource: "*", effect: "allow" }],

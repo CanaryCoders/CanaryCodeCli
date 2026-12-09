@@ -112,7 +112,7 @@ test("pair --remote without a terminal fails before enabling anything, and help 
     [
       "This will expose your CanaryCode server to the internet.",
       "Traffic is end-to-end encrypted, and access requires your server password.",
-      "To pair locally instead, run `canarycode pair` without the --remote flag.",
+      "To pair locally instead, run `canarycode-cli pair` without the --remote flag.",
       "Run interactively or pass --yes to continue.",
       "",
     ].join(os.EOL),

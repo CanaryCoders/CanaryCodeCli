@@ -13,7 +13,7 @@ const items = [
   },
   {
     title: "Safer Remote Pairing",
-    body: "The first `canarycode pair --remote` now warns that it will expose your server and asks for confirmation. For non-interactive use, pass `canarycode pair --remote --yes`.",
+    body: "The first `canarycode-cli pair --remote` now warns that it will expose your server and asks for confirmation. For non-interactive use, pass `canarycode-cli pair --remote --yes`.",
   },
   {
     title: "Installable Web App",

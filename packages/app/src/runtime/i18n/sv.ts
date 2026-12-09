@@ -23,8 +23,8 @@ export const dict = {
   "server.connect.address.invalid": "Ange en giltig HTTP- eller HTTPS-serveradress.",
   "server.connect.failed": "Kunde inte ansluta. Kontrollera serveradressen och lösenordet och försök sedan igen.",
   "server.connect.scan": "Skanna QR-koden",
-  "server.connect.scan.description": "Rikta kameran mot QR-koden som visas av canarycode pair.",
-  "server.connect.scan.invalid": "Detta är inte en CanaryCode parningskod. Skanna koden som visas av canarycode pair.",
+  "server.connect.scan.description": "Rikta kameran mot QR-koden som visas av canarycode-cli pair.",
+  "server.connect.scan.invalid": "Detta är inte en CanaryCode parningskod. Skanna koden som visas av canarycode-cli pair.",
   "server.connect.camera": "Para ihop kamera",
   "server.connect.camera.starting": "Öppnar kameran...",
   "server.connect.mixedContent":
@@ -1064,21 +1064,21 @@ export const dict = {
   "server.connect.link": "Parningslänk",
   "server.connect.link.placeholder": "http://192.168.1.2:4096/auth/connect/…",
   "server.connect.link.invalid":
-    "Klistra in hela parningslänken från canarycode pair, eller från Inställningar → Parning på serverns dator.",
+    "Klistra in hela parningslänken från canarycode-cli pair, eller från Inställningar → Parning på serverns dator.",
   "server.connect.password.prompt": "Ingen parningslänk?",
   "server.connect.password.use": "Använd lösenord",
-  "server.connect.password.hint": "Kör canarycode service get password på serverns dator för att se det.",
+  "server.connect.password.hint": "Kör canarycode-cli service get password på serverns dator för att se det.",
   "server.connect.link.prompt": "Har du en parningslänk?",
   "server.connect.link.use": "Använd parningslänk",
   "server.connect.pair.link": "Kör det här kommandot på serverns dator för att få en parningslänk och QR-kod.",
   "server.connect.scan.failed":
     "Den här webbläsaren kunde inte läsa QR-koden. Ange dina anslutningsuppgifter manuellt.",
   "server.connect.link.expired":
-    "Den här parningslänken har gått ut eller har redan använts. Kör canarycode pair för att få en ny.",
+    "Den här parningslänken har gått ut eller har redan använts. Kör canarycode-cli pair för att få en ny.",
   "server.connect.link.unreachable":
     "Det gick inte att nå {{url}}. Kontrollera att den här enheten når servern och försök sedan igen.",
   "server.connect.link.legacy":
-    "Den här parningskoden kommer från en äldre version av CanaryCode. Uppdatera CanaryCode på servern och kör sedan canarycode pair igen.",
+    "Den här parningskoden kommer från en äldre version av CanaryCode. Uppdatera CanaryCode på servern och kör sedan canarycode-cli pair igen.",
   "server.connect.camera.native": "Den här sidan kan inte använda kameran över HTTP. Klistra in parningslänken ovan.",
   "dialog.server.signedOut":
     "Din inloggning för den här servern är inte längre giltig. Klistra in en ny parningslänk eller ange serverns lösenord.",

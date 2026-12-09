@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "bin": {
-    "canarycode": "./bin/canarycode.cjs",
+    "canarycode-cli": "./bin/canarycode-cli.cjs",
     "canarycode2": "./bin/canarycode2.cjs"
   },
   "files": [
@@ -19,7 +19,7 @@
     "build": "bun run script/build.ts",
     "build:node": "bun run script/build-node.ts",
     "pack": "bun run script/pack.ts",
-    "pack:docker": "chmod +x dist/cli-linux-*-musl/bin/canarycode && mkdir -p ../../dist/docker && docker buildx build --platform linux/amd64,linux/arm64 --output type=oci,dest=../../dist/docker/canarycode-image.tar .",
+    "pack:docker": "chmod +x dist/cli-linux-*-musl/bin/canarycode-cli && mkdir -p ../../dist/docker && docker buildx build --platform linux/amd64,linux/arm64 --output type=oci,dest=../../dist/docker/canarycode-image.tar .",
     "dev": "bun run src/index.ts",
     "test": "bun test --timeout 30000 --only-failures",
     "typecheck": "bun check --no-script -b",

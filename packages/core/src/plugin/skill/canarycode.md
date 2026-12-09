@@ -66,13 +66,13 @@ Configured under `mcp.servers`. Prefer the CLI so unrelated config is
 preserved; pass `--global` unless the user wants project-local config:
 
 ```sh
-canarycode mcp add <name> --global --url <remote-url>
-canarycode mcp list
+canarycode-cli mcp add <name> --global --url <remote-url>
+canarycode-cli mcp list
 ```
 
 Remote servers use OAuth by default. If `mcp list` shows a server needs auth,
 tell the user to run `/mcps`, select it, and sign in. Do not run
-`canarycode mcp auth` through the shell tool (its interactive auth link can be
+`canarycode-cli mcp auth` through the shell tool (its interactive auth link can be
 hidden). Report the server as awaiting sign-in until status confirms connected.
 
 Do not ask for or store an API key when OAuth is supported. For header-based
@@ -101,8 +101,8 @@ sessions, config, plugins, permissions, and tool execution. It starts
 automatically; only restart it if stuck or unhealthy, not for config changes:
 
 ```sh
-canarycode service restart
-canarycode service status
+canarycode-cli service restart
+canarycode-cli service status
 ```
 
 ## [API](https://canarycode.ai/docs/api)
@@ -111,14 +111,14 @@ The server exposes an HTTP API described at `/openapi.json` (and published at
 <https://canarycode.ai/docs/openapi.json>).
 
 Use your built-in tools first (including `tools.canarycode.*` and other Code Mode
-namespaces in `search(...)`). Only fall back to `canarycode api` for things they
+namespaces in `search(...)`). Only fall back to `canarycode-cli api` for things they
 do not cover; it handles service discovery and auth and accepts either
 `<method> <path>` or an OpenAPI operation ID:
 
 ```sh
-canarycode api get /api/info
-canarycode api post /api/example --data '{"key":"value"}'
-canarycode api get /api/example --header 'X-Example:value'
+canarycode-cli api get /api/info
+canarycode-cli api post /api/example --data '{"key":"value"}'
+canarycode-cli api get /api/example --header 'X-Example:value'
 ```
 
 Request bodies default to `Content-Type: application/json`. When connected to
@@ -144,8 +144,8 @@ guides.
 First determine whether the problem is in the client, shared server, or one
 project:
 
-- Check `canarycode service status` and `canarycode api get /api/info`.
-- Run `canarycode --standalone` (private server) to isolate shared-service issues.
+- Check `canarycode-cli service status` and `canarycode-cli api get /api/info`.
+- Run `canarycode-cli --standalone` (private server) to isolate shared-service issues.
 - Inspect `~/.local/share/canarycode/log/canarycode.log` (`role=cli` for client
   startup, `role=server` for sessions, providers, plugins, permissions, tools).
 - Reproduce once with `CANARYCODE_LOG_LEVEL=DEBUG` when normal logs aren't enough.

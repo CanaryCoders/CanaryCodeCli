@@ -18,9 +18,9 @@ await mkdir(archiveDir, { recursive: true })
 await packDistribution({
   root,
   name: pkg.name,
-  command: "canarycode",
+  command: "canarycode-cli",
   legacyCommand: "canarycode2",
-  binary: "canarycode",
+  binary: "canarycode-cli",
   packagePrefix: "@canarycode/cli-",
   archive: (target) => target.startsWith("linux-"),
 })

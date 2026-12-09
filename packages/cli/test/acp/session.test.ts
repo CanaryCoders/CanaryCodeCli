@@ -37,16 +37,16 @@ describe("acp session lifecycle over the wire", () => {
       _meta: { steering: { supported: true } },
     })
     expect(plain.authMethods).toEqual([
-      { id: "canarycode-login", name: "Login with canarycode", description: "Run `canarycode auth login` in the terminal" },
+      { id: "canarycode-login", name: "Login with canarycode", description: "Run `canarycode-cli auth login` in the terminal" },
     ])
     expect(terminal.authMethods?.[0]?._meta).toEqual({
-      "terminal-auth": { command: "canarycode", args: ["auth", "login"], label: "CanaryCode Login" },
+      "terminal-auth": { command: "canarycode-cli", args: ["auth", "login"], label: "CanaryCode Login" },
     })
     expect(standard.authMethods).toEqual([
       {
         id: "canarycode-login",
         name: "Login with canarycode",
-        description: "Run `canarycode auth login` in the terminal",
+        description: "Run `canarycode-cli auth login` in the terminal",
         type: "terminal",
         args: ["--login"],
       },

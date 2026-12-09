@@ -185,7 +185,7 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
             return yield* Effect.fail(
               new Error(
                 `Managed service port ${port} on ${hostname} is already in use by ${owner ?? "another process"}. ` +
-                  "Configure another port with `canarycode service set port <port>` and start the service again.",
+                  "Configure another port with `canarycode-cli service set port <port>` and start the service again.",
                 { cause: error },
               ),
             )

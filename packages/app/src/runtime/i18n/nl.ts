@@ -24,8 +24,8 @@ export const dict = {
   "server.connect.failed":
     "Kan geen verbinding maken. Controleer het serveradres en het wachtwoord en probeer het opnieuw.",
   "server.connect.scan": "Scan de QR-code",
-  "server.connect.scan.description": "Richt uw camera op de QR-code weergegeven door canarycode pair.",
-  "server.connect.scan.invalid": "Dit is geen CanaryCode-koppelingscode. Scan de code weergegeven door canarycode pair.",
+  "server.connect.scan.description": "Richt uw camera op de QR-code weergegeven door canarycode-cli pair.",
+  "server.connect.scan.invalid": "Dit is geen CanaryCode-koppelingscode. Scan de code weergegeven door canarycode-cli pair.",
   "server.connect.camera": "Camera koppelen",
   "server.connect.camera.starting": "Camera openen…",
   "server.connect.mixedContent":
@@ -1075,21 +1075,21 @@ export const dict = {
   "server.connect.link": "Koppelingslink",
   "server.connect.link.placeholder": "http://192.168.1.2:4096/auth/connect/…",
   "server.connect.link.invalid":
-    "Plak de volledige koppelingslink van canarycode pair, of uit Instellingen → Koppelen op de computer van de server.",
+    "Plak de volledige koppelingslink van canarycode-cli pair, of uit Instellingen → Koppelen op de computer van de server.",
   "server.connect.password.prompt": "Geen koppelingslink?",
   "server.connect.password.use": "Wachtwoord gebruiken",
-  "server.connect.password.hint": "Voer canarycode service get password uit op de computer van de server om het te zien.",
+  "server.connect.password.hint": "Voer canarycode-cli service get password uit op de computer van de server om het te zien.",
   "server.connect.link.prompt": "Heb je een koppelingslink?",
   "server.connect.link.use": "Koppelingslink gebruiken",
   "server.connect.pair.link":
     "Voer deze opdracht uit op de computer van de server om een koppelingslink en QR-code te krijgen.",
   "server.connect.scan.failed": "Deze browser kan de QR-code niet lezen. Voer je verbindingsgegevens handmatig in.",
   "server.connect.link.expired":
-    "Deze koppelingslink is verlopen of al gebruikt. Voer canarycode pair uit om een nieuwe te krijgen.",
+    "Deze koppelingslink is verlopen of al gebruikt. Voer canarycode-cli pair uit om een nieuwe te krijgen.",
   "server.connect.link.unreachable":
     "Kan {{url}} niet bereiken. Controleer of dit apparaat de server kan bereiken en probeer het opnieuw.",
   "server.connect.link.legacy":
-    "Deze koppelingscode komt van een oudere versie van CanaryCode. Werk CanaryCode op de server bij en voer canarycode pair opnieuw uit.",
+    "Deze koppelingscode komt van een oudere versie van CanaryCode. Werk CanaryCode op de server bij en voer canarycode-cli pair opnieuw uit.",
   "server.connect.camera.native":
     "Deze pagina kan de camera niet gebruiken via HTTP. Plak de koppelingslink hierboven.",
   "dialog.server.signedOut":

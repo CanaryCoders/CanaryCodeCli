@@ -108,7 +108,7 @@
       "name": "@canarycode/cli",
       "version": "2.4.3",
       "bin": {
-        "canarycode": "./bin/canarycode.cjs",
+        "canarycode-cli": "./bin/canarycode-cli.cjs",
         "canarycode2": "./bin/canarycode2.cjs",
       },
       "dependencies": {

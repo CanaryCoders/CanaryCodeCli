@@ -41,7 +41,7 @@ export const Plugin = define({
           name: Skill.Name.make("CanaryCode"),
           description: OpencodeDescription,
           path: AbsolutePath.make("skill://canarycode/SKILL.md"),
-          // With canarycode:// fetch, its API section points there instead of the `canarycode api` command.
+          // With canarycode:// fetch, its API section points there instead of the `canarycode-cli api` command.
           content: api
             ? OpencodeContent.replace(/## \[API\][^]*?(?=## \[Client\])/, `${apiContent}\n`)
             : OpencodeContent,

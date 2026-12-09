@@ -231,7 +231,7 @@ const make = Effect.gen(function* () {
     global.home,
     ".canarycode",
     "bin",
-    process.platform === "win32" ? "canarycode.exe" : "canarycode",
+    process.platform === "win32" ? "canarycode-cli.exe" : "canarycode-cli",
   )
   const curlBinary = yield* fs.realPath(curlPath).pipe(Effect.orElseSucceed(() => curlPath))
 
@@ -246,7 +246,7 @@ const make = Effect.gen(function* () {
       new UpgradeError({
         title: "Git Bash is required to update CanaryCode",
         detail: "The CanaryCode installer runs with Git Bash on Windows, and it was not found.",
-        retry: "Install Git for Windows or set CANARYCODE_GIT_BASH_PATH, then run canarycode upgrade again.",
+        retry: "Install Git for Windows or set CANARYCODE_GIT_BASH_PATH, then run canarycode-cli upgrade again.",
       }),
     )
   })
@@ -341,7 +341,7 @@ const make = Effect.gen(function* () {
           {
             title: "Could not check for CanaryCode updates",
             detail: errorDetail(cause),
-            retry: "Check your network, then run canarycode upgrade again.",
+            retry: "Check your network, then run canarycode-cli upgrade again.",
           },
           { cause },
         ),
@@ -388,7 +388,7 @@ const make = Effect.gen(function* () {
           title: "Could not check for CanaryCode updates",
           detail,
           command: ["winget", "search", ...wingetArgs].join(" "),
-          retry: "Fix the issue above, then run canarycode upgrade again.",
+          retry: "Fix the issue above, then run canarycode-cli upgrade again.",
         },
         cause === undefined ? undefined : { cause },
       )
@@ -469,7 +469,7 @@ const make = Effect.gen(function* () {
           title: input.title ?? `${installNames[input.method]} could not install CanaryCode`,
           detail,
           command: (input.displayCommand ?? input.command).join(" "),
-          retry: input.retry ?? "Fix the issue above, then run canarycode upgrade again.",
+          retry: input.retry ?? "Fix the issue above, then run canarycode-cli upgrade again.",
         },
         cause === undefined ? undefined : { cause },
       )
@@ -563,14 +563,14 @@ const make = Effect.gen(function* () {
         command: ["curl", "-fsSL", "-o", installer, installerURL],
         displayCommand: ["curl", "-fsSL", installerURL],
         title: "Could not download the CanaryCode installer",
-        retry: "Check your network, then run canarycode upgrade again.",
+        retry: "Check your network, then run canarycode-cli upgrade again.",
       })
       return yield* retaining(
         method,
         runUpgrade({
           method,
           command: [bash, installer, "--version", version, "--no-modify-path"],
-          displayCommand: ["canarycode", "upgrade", version, "--method", "curl"],
+          displayCommand: ["canarycode-cli", "upgrade", version, "--method", "curl"],
           title: "The CanaryCode installer failed",
         }),
       )
@@ -602,7 +602,7 @@ const make = Effect.gen(function* () {
               {
                 title: "Could not prepare the CanaryCode upgrade",
                 detail: errorDetail(cause),
-                retry: "Fix the issue above, then run canarycode upgrade again.",
+                retry: "Fix the issue above, then run canarycode-cli upgrade again.",
               },
               { cause },
             ),
@@ -620,7 +620,7 @@ const make = Effect.gen(function* () {
         new UpgradeError({
           title: `${installNames[method]} did not update this copy of CanaryCode`,
           detail: `${installNames[method]} reported success, but ${executable} is still version ${installed ?? "unknown"}.`,
-          retry: `Update the copy at ${executable} with the package manager that installed it, then run canarycode upgrade again.`,
+          retry: `Update the copy at ${executable} with the package manager that installed it, then run canarycode-cli upgrade again.`,
         }),
       )
   })

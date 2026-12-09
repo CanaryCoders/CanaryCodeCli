@@ -8,9 +8,9 @@
   "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "bun run --cwd packages/cli src/index.ts",
-    "dev:live": "sh -c 'CANARYCODE_TUI_CHANNEL=dev CANARYCODE_PASSWORD=\"$(canarycode service get password)\" exec bun run dev \"$@\" --server \"$(canarycode service status)\"' --",
+    "dev:live": "sh -c 'CANARYCODE_TUI_CHANNEL=dev CANARYCODE_PASSWORD=\"$(canarycode-cli service get password)\" exec bun run dev \"$@\" --server \"$(canarycode-cli service status)\"' --",
     "dev:vite": "bun run --cwd packages/cli --conditions=browser dev/vite.ts",
-    "dev:vite:live": "sh -c 'CANARYCODE_TUI_CHANNEL=dev CANARYCODE_PASSWORD=\"$(canarycode service get password)\" exec bun run dev:vite \"$@\" --server \"$(canarycode service status)\"' --",
+    "dev:vite:live": "sh -c 'CANARYCODE_TUI_CHANNEL=dev CANARYCODE_PASSWORD=\"$(canarycode-cli service get password)\" exec bun run dev:vite \"$@\" --server \"$(canarycode-cli service status)\"' --",
     "dev:desktop": "bun --cwd packages/desktop dev",
     "dev:web": "bun --cwd packages/app dev",
     "dev:site": "bun run --cwd services/site dev",

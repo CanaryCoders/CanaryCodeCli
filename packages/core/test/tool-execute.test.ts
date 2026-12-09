@@ -868,7 +868,7 @@ describe("Code Mode canarycode:// fetch", () => {
     ])
   })
 
-  test("asks as the canarycode api command that would make the same call", async () => {
+  test("asks as the canarycode-cli api command that would make the same call", async () => {
     const asked: Array<{ action: string; resources: ReadonlyArray<string>; save?: ReadonlyArray<string> }> = []
     const sent: Array<string> = []
     const handle = api((request) => Effect.sync(() => (sent.push(request.url), Response.json({ ok: true }))))
@@ -886,8 +886,8 @@ describe("Code Mode canarycode:// fetch", () => {
     expect(asked).toEqual([
       expect.objectContaining({
         action: "shell",
-        resources: [`canarycode api post /api/session/${context.sessionID}/prompt`],
-        save: ["canarycode *"],
+        resources: [`canarycode-cli api post /api/session/${context.sessionID}/prompt`],
+        save: ["canarycode-cli *"],
       }),
     ])
     const denied = permissionService({
