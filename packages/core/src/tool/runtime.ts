@@ -179,7 +179,7 @@ const cached = (cache: WeakMap<object, JsonSchema.JsonSchema>, schema: object, m
 }
 
 const inputJsonSchema = (schema: Tool.ValueSchema<any>): JsonSchema.JsonSchema => {
-  if (schema === undefined || schema === null) return {}
+  if (schema === undefined || schema === null) return { type: "object", properties: {} }
   if (isStandardSchema(schema)) return cached(inputJsonSchemas, schema, () => standardJsonSchema(schema, "input"))
   if (!Schema.isSchema(schema)) return schema
   return cached(inputJsonSchemas, schema, () => emptyInputJsonSchema(schema) ?? toJsonSchema(schema))
