@@ -523,7 +523,7 @@ test("raw JSON schema validation does not keep the caller alive", async () => {
   expect(services.deref()).toBeUndefined()
 })
 
-test("missing external input schemas fall back to an empty schema", () => {
+test("missing external input schemas fall back to an empty object schema", () => {
   const tool = {
     name: "external",
     description: "External tool",
@@ -535,6 +535,6 @@ test("missing external input schemas fall back to an empty schema", () => {
     type: "tool",
     name: "external",
     description: "External tool",
-    inputSchema: {},
+    inputSchema: { type: "object", properties: {} },
   })
 })
