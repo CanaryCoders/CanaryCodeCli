@@ -1,4 +1,4 @@
-import { Browser } from "@opencode/plugin-browser/rpc"
+import { Browser } from "@canarycode/plugin-browser/rpc"
 import { Option, Schema } from "effect"
 
 /** Do not echo schema diagnostics: they can contain page text and file contents. A command may already have run. */

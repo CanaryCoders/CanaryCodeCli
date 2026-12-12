@@ -11,14 +11,14 @@ import {
   Switch,
   untrack,
 } from "solid-js"
-import { Button } from "@opencode/ui/button"
-import { Loader } from "@opencode/ui/loader"
-import { Command, createKeyed, LinkHandler, SettingsPage, Style, type Plugin, type SessionRef } from "@opencode/plugin/gui"
-import { BuiltinAppLink, builtinContext, BuiltinCommand, BuiltinPanel, BuiltinPromptGate, BuiltinSlot, onIdle, type BuiltinPanelTab } from "@opencode/plugin/gui/builtin"
-import { Browser, type ExperimentalBrowserTab } from "@opencode/plugin/gui/browser"
+import { Button } from "@canarycode/ui/button"
+import { Loader } from "@canarycode/ui/loader"
+import { Command, createKeyed, LinkHandler, SettingsPage, Style, type Plugin, type SessionRef } from "@canarycode/plugin/gui"
+import { BuiltinAppLink, builtinContext, BuiltinCommand, BuiltinPanel, BuiltinPromptGate, BuiltinSlot, onIdle, type BuiltinPanelTab } from "@canarycode/plugin/gui/builtin"
+import { Browser, type ExperimentalBrowserTab } from "@canarycode/plugin/gui/browser"
 import type definition from "./index"
 import type { Model } from "./model"
-import { uuid } from "@opencode/util/uuid"
+import { uuid } from "@canarycode/util/uuid"
 import {
   BROWSER_MODEL_LOAD_TIMEOUT_MS,
   createBrowserModelState,

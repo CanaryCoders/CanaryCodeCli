@@ -1,5 +1,5 @@
-import { getStatsHomeData, getStatsModelUpdates } from "@opencode/data-core/domain/home"
-import { runtime } from "@opencode/data-core/runtime"
+import { getStatsHomeData, getStatsModelUpdates } from "@canarycode/data-core/domain/home"
+import { runtime } from "@canarycode/data-core/runtime"
 import {
   canonicalFamilyComparisonPath,
   canonicalModelComparisonPath,

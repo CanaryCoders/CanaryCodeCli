@@ -1,6 +1,6 @@
 import "./product-lockup.css"
-import "@opencode/nav-menus/nav-menus.css"
-import { installNavMenus } from "@opencode/nav-menus"
+import "@canarycode/nav-menus/nav-menus.css"
+import { installNavMenus } from "@canarycode/nav-menus"
 import { onCleanup, onMount } from "solid-js"
 
 /**

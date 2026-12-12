@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { Ipc } from "@opencode/plugin/gui"
+import { Ipc } from "@canarycode/plugin/gui"
 
 /** Desktop updater preferences stored in the main process so they apply before any window opens. */
 export const UpdaterPreferences = Ipc.define({

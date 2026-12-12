@@ -1,14 +1,14 @@
 import { Popover } from "@kobalte/core/popover"
-import { Button } from "@opencode/ui/button"
-import { Icon } from "@opencode/ui/icon"
-import type { IconName } from "@opencode/ui/icons/catalog"
-import { IconButton } from "@opencode/ui/icon-button"
-import { LineCommentEditor } from "@opencode/ui/line-comment"
-import { Keybind } from "@opencode/ui/keybind"
-import { Menu } from "@opencode/ui/menu"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
-import { showToast } from "@opencode/ui/toast"
-import { Tooltip } from "@opencode/ui/tooltip"
+import { Button } from "@canarycode/ui/button"
+import { Icon } from "@canarycode/ui/icon"
+import type { IconName } from "@canarycode/ui/icons/catalog"
+import { IconButton } from "@canarycode/ui/icon-button"
+import { LineCommentEditor } from "@canarycode/ui/line-comment"
+import { Keybind } from "@canarycode/ui/keybind"
+import { Menu } from "@canarycode/ui/menu"
+import { MenuScroll } from "@canarycode/ui/menu-scroll"
+import { showToast } from "@canarycode/ui/toast"
+import { Tooltip } from "@canarycode/ui/tooltip"
 import { createEventListener } from "@solid-primitives/event-listener"
 import { createResizeObserver } from "@solid-primitives/resize-observer"
 import { debounce } from "@solid-primitives/scheduled"
@@ -27,7 +27,7 @@ import {
   type JSX,
   type ParentProps,
 } from "solid-js"
-import type { Browser } from "@opencode/plugin-browser/rpc"
+import type { Browser } from "@canarycode/plugin-browser/rpc"
 import {
   createKeyed,
   usePlugin,
@@ -36,7 +36,7 @@ import {
   type PanelTab,
   type MountedSession,
   type SessionScreen,
-} from "@opencode/plugin/gui"
+} from "@canarycode/plugin/gui"
 import { addressParts, connection, externalAction, externalPage, loopback } from "./address"
 import { FileSource } from "../file/contract"
 import { remotePath, workspacePrefix } from "./remote-address"

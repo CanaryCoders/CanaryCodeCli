@@ -1,5 +1,5 @@
 import { Link, Meta, Title } from "@solidjs/meta"
-import { ProviderIcon } from "@opencode/ui/provider-icon"
+import { ProviderIcon } from "@canarycode/ui/provider-icon"
 import { scaleSqrt } from "d3-scale"
 import {
   type CacheRatioEntry,
@@ -8,7 +8,7 @@ import {
   type SessionCostEntry,
   type TokenCostEntry,
   type UsagePoint,
-} from "@opencode/data-core/domain/home"
+} from "@canarycode/data-core/domain/home"
 import { createAsync, query } from "@solidjs/router"
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show, type JSX } from "solid-js"
 import { getRequestEvent } from "solid-js/web"

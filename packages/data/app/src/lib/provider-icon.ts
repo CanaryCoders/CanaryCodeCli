@@ -1,4 +1,4 @@
-import { iconNames, type IconName } from "@opencode/ui/icons/provider"
+import { iconNames, type IconName } from "@canarycode/ui/icons/provider"
 
 // Lab ids and display names map to @opencode/ui provider icon ids. ProviderIcon falls back to the generic
 // "synthetic" icon for ids without one.

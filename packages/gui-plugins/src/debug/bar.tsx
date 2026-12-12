@@ -1,13 +1,13 @@
 import { createMemo, createSignal, onCleanup, Show, untrack } from "solid-js"
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
-import { showToast } from "@opencode/ui/toast"
-import { Tooltip } from "@opencode/ui/tooltip"
-import { usePlugin } from "@opencode/plugin/gui"
-import { motionGlobals, motionTuning } from "@opencode/ui/motion-tuning"
-import { duration } from "@opencode/util/duration"
-import { SessionTurn } from "@opencode/util/session-turn"
-import { builtinContext } from "@opencode/plugin/gui/builtin"
+import { Icon } from "@canarycode/ui/icon"
+import { IconButton } from "@canarycode/ui/icon-button"
+import { showToast } from "@canarycode/ui/toast"
+import { Tooltip } from "@canarycode/ui/tooltip"
+import { usePlugin } from "@canarycode/plugin/gui"
+import { motionGlobals, motionTuning } from "@canarycode/ui/motion-tuning"
+import { duration } from "@canarycode/util/duration"
+import { SessionTurn } from "@canarycode/util/session-turn"
+import { builtinContext } from "@canarycode/plugin/gui/builtin"
 import {
   initialFocusToggleState,
   isFocusToggleActive,

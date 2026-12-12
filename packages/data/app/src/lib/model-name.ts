@@ -1,4 +1,4 @@
-import { statModel } from "@opencode/data-core/domain/model-normalization"
+import { statModel } from "@canarycode/data-core/domain/model-normalization"
 
 const glmFlashModel = "glm-5.3-flash"
 

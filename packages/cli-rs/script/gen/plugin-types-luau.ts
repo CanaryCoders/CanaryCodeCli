@@ -463,7 +463,7 @@ export type BoxProps = ${props(schema.$defs.Node, ["type", "row", "children"], "
 --- and the error. Only a task can call one.
 export type Client = ${client("")}
 
---- \`require("@opencode/plugin")\`.
+--- \`require("@canarycode/plugin")\`.
 export type Plugin = {
     contract: string,
     client: Client,

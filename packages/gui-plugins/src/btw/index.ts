@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { Plugin, Store } from "@opencode/plugin/gui"
+import { Plugin, Store } from "@canarycode/plugin/gui"
 import en from "./i18n/en"
 
 const ChatModel = Schema.Struct({

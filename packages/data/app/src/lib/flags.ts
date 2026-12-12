@@ -1,4 +1,4 @@
-import { Resource } from "@opencode/data-core/resource"
+import { Resource } from "@canarycode/data-core/resource"
 
 // The data site's feature flags, decided when it's built: on in local builds (`vite dev`, STAGE unset) and on every
 // stage but production, off in production. DATA_FLAGS names flags to force either way, as in `share` or `-share`.

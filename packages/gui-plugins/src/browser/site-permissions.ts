@@ -1,8 +1,8 @@
 // Which device and browser features a web page gets, and the decisions the user kept. Electron-free: the session
 // guard and each page's prompt driver call these, and the settings page lists the decisions through `BrowserSites`.
 import { Schema } from "effect"
-import { Ipc } from "@opencode/plugin/gui"
-import type { Storage } from "@opencode/plugin/gui/main"
+import { Ipc } from "@canarycode/plugin/gui"
+import type { Storage } from "@canarycode/plugin/gui/main"
 import { previewScheme } from "./scheme"
 
 /** The features a page may ask the user for. Every other permission stays denied without asking. */

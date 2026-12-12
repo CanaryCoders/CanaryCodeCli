@@ -8,7 +8,7 @@ import type {
   SessionCostEntry,
   TokenCostEntry,
   UsagePoint,
-} from "@opencode/data-core/domain/home"
+} from "@canarycode/data-core/domain/home"
 import type { Period } from "../component/period-toggle"
 import { translate } from "../i18n"
 import { tag, type Locale } from "../lib/language"

@@ -1,4 +1,4 @@
-import { fix, fromPathname, LOCALE_HEADER, parseLocale, strip, type Locale } from "@opencode/locale"
+import { fix, fromPathname, LOCALE_HEADER, parseLocale, strip, type Locale } from "@canarycode/locale"
 
 export {
   LOCALES,
@@ -12,9 +12,9 @@ export {
   parseLocale,
   strip,
   tag,
-} from "@opencode/locale"
+} from "@canarycode/locale"
 
-export type { Locale } from "@opencode/locale"
+export type { Locale } from "@canarycode/locale"
 
 const DOCS = {
   en: "root",

@@ -1,4 +1,4 @@
-import { usePlugin } from "@opencode/plugin/gui"
+import { usePlugin } from "@canarycode/plugin/gui"
 import { For, onCleanup } from "solid-js"
 
 type Grip = "width" | "height" | "corner"

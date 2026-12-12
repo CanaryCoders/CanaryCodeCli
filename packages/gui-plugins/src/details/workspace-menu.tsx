@@ -1,11 +1,11 @@
-import { Button } from "@opencode/ui/button"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
-import { ErrorDetails } from "@opencode/ui/error-details"
-import { Icon } from "@opencode/ui/icon"
-import { Loader } from "@opencode/ui/loader"
-import { Menu } from "@opencode/ui/menu"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
-import { getFilename } from "@opencode/util/path"
+import { Button } from "@canarycode/ui/button"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@canarycode/ui/dialog"
+import { ErrorDetails } from "@canarycode/ui/error-details"
+import { Icon } from "@canarycode/ui/icon"
+import { Loader } from "@canarycode/ui/loader"
+import { Menu } from "@canarycode/ui/menu"
+import { MenuScroll } from "@canarycode/ui/menu-scroll"
+import { getFilename } from "@canarycode/util/path"
 import {
   createMemo,
   createRoot,
@@ -24,7 +24,7 @@ import {
   type MountedSession,
   type Project,
   type ServerRef,
-} from "@opencode/plugin/gui"
+} from "@canarycode/plugin/gui"
 import {
   createWorkspaceMoveState,
   transitionWorkspaceMove,

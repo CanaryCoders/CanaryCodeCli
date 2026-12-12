@@ -1,4 +1,4 @@
-import type { Browser } from "@opencode/plugin-browser/rpc"
+import type { Browser } from "@canarycode/plugin-browser/rpc"
 
 /**
  * Electron rejects `loadURL` with `ERR_ABORTED` (-3) when a client redirect or second main-frame

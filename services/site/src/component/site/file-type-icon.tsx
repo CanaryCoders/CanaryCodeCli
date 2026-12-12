@@ -1,4 +1,4 @@
-import { chooseIconName } from "@opencode/ui/icons/file-type-name"
+import { chooseIconName } from "@canarycode/ui/icons/file-type-name"
 import { For, Show } from "solid-js"
 import { docsFileIcons } from "./docs-file-icons"
 

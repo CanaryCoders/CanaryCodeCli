@@ -1,4 +1,4 @@
-import { Badge } from "@opencode/ui/badge"
+import { Badge } from "@canarycode/ui/badge"
 import {
   children,
   createMemo,
@@ -12,7 +12,7 @@ import {
   type JSX,
 } from "solid-js"
 import { createStore } from "solid-js/store"
-import { createLatest, usePlugin, type IconName } from "@opencode/plugin/gui"
+import { createLatest, usePlugin, type IconName } from "@canarycode/plugin/gui"
 import { choiceLabel, choiceValue, Glyph, profileChoices, type Choice } from "./choices"
 import { advancedOpen, unvettedSource, verdict } from "./settings-view"
 import { SiteChooser } from "./site-chooser"
@@ -21,11 +21,11 @@ import { createProfileJobs, type JobMessage } from "./jobs"
 import type { ExtensionCompatibility, InstallResult, ProfileExtension, ProfileSource } from "./profile/ipc"
 import { displayHost } from "./host-display"
 import { BrowserSites } from "./site-permissions"
-import { Button } from "@opencode/ui/button"
-import { Spinner } from "@opencode/ui/spinner"
-import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
-import { MenuScroll } from "@opencode/ui/menu-scroll"
-import { showToast } from "@opencode/ui/toast"
+import { Button } from "@canarycode/ui/button"
+import { Spinner } from "@canarycode/ui/spinner"
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitleGroup } from "@canarycode/ui/dialog"
+import { MenuScroll } from "@canarycode/ui/menu-scroll"
+import { showToast } from "@canarycode/ui/toast"
 import type { Job } from "./jobs-machine"
 
 /**

@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test"
 import { once } from "node:events"
 import { createServer } from "node:http"
 import { WebSocketServer } from "@effect/platform-node/NodeWS"
-import { BrowserTunnelHost } from "@opencode/plugin-browser/experimental/stream"
-import { SessionID } from "@opencode/schema/session-id"
+import { BrowserTunnelHost } from "@canarycode/plugin-browser/experimental/stream"
+import { SessionID } from "@canarycode/schema/session-id"
 import { Predicate } from "effect"
 import {
   openAuthenticatedWebSocket,

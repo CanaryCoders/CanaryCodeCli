@@ -1,4 +1,4 @@
-import { ProviderIcon } from "@opencode/ui/provider-icon"
+import { ProviderIcon } from "@canarycode/ui/provider-icon"
 import { createMemo, createSignal, For, Show, type JSX } from "solid-js"
 import { useLanguage } from "../context/language"
 import type { BenchmarkId, BenchmarkSeries } from "../lib/benchmarks"

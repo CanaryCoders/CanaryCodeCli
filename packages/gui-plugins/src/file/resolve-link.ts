@@ -1,5 +1,5 @@
-import { parsePathLineSuffix } from "@opencode/util/path"
-import type { Files, LineRange } from "@opencode/plugin/gui"
+import { parsePathLineSuffix } from "@canarycode/util/path"
+import type { Files, LineRange } from "@canarycode/plugin/gui"
 
 export type ParsedFileLink = {
   /** The normalized path: absolute, or relative with any leading `../` kept. */

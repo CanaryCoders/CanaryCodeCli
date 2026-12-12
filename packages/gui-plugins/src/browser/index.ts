@@ -1,5 +1,5 @@
-import { builtinCatalog } from "@opencode/plugin/gui/builtin"
-import { Plugin, Store } from "@opencode/plugin/gui"
+import { builtinCatalog } from "@canarycode/plugin/gui/builtin"
+import { Plugin, Store } from "@canarycode/plugin/gui"
 import { Schema } from "effect"
 import { History } from "./history/visits"
 import en from "./i18n/en"
