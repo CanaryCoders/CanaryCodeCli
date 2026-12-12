@@ -50,7 +50,7 @@ export const layer = Layer.effect(
         ? credential?.type === "key"
           ? credential.key
           : undefined
-        : configured ?? process.env.CANARYLLM_API_KEY
+        : configured ?? process.env.CANARYCODE_CANARYLLM_API_KEY ?? process.env.CANARYLLM_API_KEY
       if (!key) return null
       const root = origin.trim().replace(/\/+$/, "").replace(/\/v1$/i, "")
       const now = new Date()
