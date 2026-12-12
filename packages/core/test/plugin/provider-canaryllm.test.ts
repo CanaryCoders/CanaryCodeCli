@@ -1,4 +1,5 @@
 import { Config } from "@canarycode/core/config"
+import { Integration } from "@canarycode/core/integration"
 import { Model } from "@canarycode/core/model"
 import { Plugin } from "@canarycode/core/plugin"
 import { PluginHost } from "@canarycode/core/plugin/host"
@@ -17,6 +18,7 @@ import { PluginTestLayer } from "./fixture"
 
 // Never let ambient credentials or endpoints affect these tests. All HTTP targets below are ephemeral loopback servers.
 delete process.env.CANARYLLM_API_KEY
+delete process.env.CANARYCODE_CANARYLLM_API_KEY
 delete process.env.CANARYLLM_BASE_URL
 
 const it = testEffect(Layer.merge(PluginTestLayer, Config.testLayer()))
@@ -187,6 +189,34 @@ describe("CanaryLLMPlugin", () => {
           expect(requests.every((request) => request.path === "/api/public/models")).toBe(true)
         }),
       ({ server }) => Effect.promise(() => server.stop(true)),
+    ),
+  )
+
+  it.live("signs in with CanaryCode's own key over the shared one", () =>
+    Effect.acquireUseRelease(
+      Effect.sync(() => {
+        process.env.CANARYLLM_API_KEY = "unit-test-shared"
+        process.env.CANARYCODE_CANARYLLM_API_KEY = "unit-test-canarycode"
+        return Bun.serve({ port: 0, fetch: () => Response.json({ success: true, data: {} }) })
+      }),
+      (server) =>
+        Effect.gen(function* () {
+          yield* addPlugin(server.url.origin)
+          const integrations = yield* Integration.Service
+          const connection = yield* integrations.connection.active(Integration.ID.make("canaryllm"))
+          expect(connection).toEqual({ type: "env", name: "CANARYCODE_CANARYLLM_API_KEY" })
+          if (!connection) return
+          expect(yield* integrations.connection.resolve(connection)).toMatchObject({ key: "unit-test-canarycode" })
+        }),
+      (server) =>
+        Effect.promise(() => server.stop(true)).pipe(
+          Effect.ensuring(
+            Effect.sync(() => {
+              delete process.env.CANARYLLM_API_KEY
+              delete process.env.CANARYCODE_CANARYLLM_API_KEY
+            }),
+          ),
+        ),
     ),
   )
 

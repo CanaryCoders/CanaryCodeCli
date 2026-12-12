@@ -60,7 +60,8 @@ export function make(origin?: string, interval: Duration.Input = "30 seconds") {
         editor.method.update({ integrationID: providerID, method: { type: "key" } })
         editor.method.update({
           integrationID: providerID,
-          method: { type: "env", names: ["CANARYLLM_API_KEY"] },
+          // CanaryCode's own key comes first: it is limited at the gateway, and the shared one is not.
+          method: { type: "env", names: ["CANARYCODE_CANARYLLM_API_KEY", "CANARYLLM_API_KEY"] },
         })
       })
       const endpoint = normalizeOrigin(origin ?? process.env.CANARYLLM_BASE_URL ?? defaultOrigin)
