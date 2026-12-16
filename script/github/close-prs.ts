@@ -2,7 +2,8 @@
 
 import { parseArgs } from "util"
 
-const defaultRepo = "anomalyco/canarycode"
+const defaultRepo = process.env.GITHUB_REPOSITORY
+const teamAssociations = new Set(["OWNER", "MEMBER", "COLLABORATOR"])
 const defaultAgeMonths = 1
 const defaultThreshold = 2
 const defaultSleepMs = 20_000
@@ -39,7 +40,7 @@ Criteria:
 Options:
   --execute              Comment and close matching PRs
   --dry-run              Explicitly run without changing anything
-  --repo <owner/repo>    Repository to clean up (default: ${defaultRepo})
+  --repo <owner/repo>    Repository to clean up (default: $GITHUB_REPOSITORY)
   --threshold <n>        Positive reaction threshold (default: ${defaultThreshold})
   --age-months <n>       Age cutoff in months (default: ${defaultAgeMonths})
   --max-close <n>        Maximum matching PRs to process
@@ -82,6 +83,7 @@ type PullRequest = {
   title: string
   url: string
   createdAt: string
+  authorAssociation: string
   reactionGroups: Array<{
     content: string
     users: {
@@ -144,7 +146,8 @@ async function main() {
   console.log(`Cutoff: ${cutoff.toISOString()}`)
   console.log(`Threshold: fewer than ${threshold} positive reactions`)
 
-  const prs = await fetchOpenPullRequests()
+  const open = await fetchOpenPullRequests()
+  const prs = open.filter((pr) => !teamAssociations.has(pr.authorAssociation))
   const recentCount = prs.filter((pr) => new Date(pr.createdAt) >= cutoff).length
   const matching = prs
     .map((pr) => ({ ...pr, positiveReactions: positiveReactionCount(pr) }))
@@ -152,7 +155,8 @@ async function main() {
   const candidates = matching.filter((pr) => !hasPriorCleanup(pr))
   const selected = maxClose === undefined ? candidates : candidates.slice(0, maxClose)
 
-  console.log(`Fetched ${prs.length} open PRs`)
+  console.log(`Fetched ${open.length} open PRs`)
+  console.log(`Team PRs untouched: ${open.length - prs.length}`)
   console.log(`Matching cleanup criteria: ${matching.length}`)
   console.log(`Skipped previously cleaned PRs: ${matching.length - candidates.length}`)
   console.log(`Recent PRs untouched: ${recentCount}`)
@@ -205,6 +209,7 @@ async function fetchOpenPullRequests() {
               title
               url
               createdAt
+              authorAssociation
               reactionGroups {
                 content
                 users {

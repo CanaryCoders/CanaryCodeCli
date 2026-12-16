@@ -2,7 +2,6 @@
 
 import { parseArgs } from "util"
 
-const repo = "anomalyco/canarycode"
 const days = 60
 const eligibleLabels = new Set(["triaging", "needs info"])
 const msg = `Closing this issue because it has been waiting for more information with no activity for ${days} days. If this still happens and you can share the requested details, please open a new issue.`
@@ -95,6 +94,12 @@ async function main() {
   const token = process.env.GITHUB_TOKEN
   if (!token) {
     console.error("GITHUB_TOKEN environment variable is required")
+    process.exit(1)
+  }
+
+  const repo = process.env.GITHUB_REPOSITORY
+  if (!repo) {
+    console.error("GITHUB_REPOSITORY environment variable is required (owner/name)")
     process.exit(1)
   }
 

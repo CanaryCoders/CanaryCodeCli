@@ -41,7 +41,6 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               path: '.github/TEAM_MEMBERS',
-              ref: 'dev',
             });
             const teamMembers = new Set(
               Buffer.from(file.content, 'base64')
