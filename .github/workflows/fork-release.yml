@@ -6,25 +6,22 @@ on:
         description: Release tag (for example v0.5.0)
         required: true
         type: string
+      platform:
+        description: Platform to build; one alone adds its archive to an existing release
+        default: all
+        type: choice
+        options: [all, darwin-arm64, linux-x64, linux-arm64]
 
 jobs:
   cli:
-    name: Build ${{ matrix.target }}
+    name: Build cli-${{ matrix.platform }}
     if: startsWith(github.repository, 'CanaryCoders/')
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ fromJSON('{"darwin-arm64":"macos-latest","linux-x64":"ubuntu-latest","linux-arm64":"ubuntu-24.04-arm"}')[matrix.platform] }}
     permissions:
       contents: write
     strategy:
       matrix:
-        include:
-          - target: cli-darwin-arm64
-            platform: darwin-arm64
-            asset: canarycode-cli-darwin-arm64
-            os: macos-latest
-          - target: cli-linux-x64
-            platform: linux-x64
-            asset: canarycode-cli-linux-x64
-            os: ubuntu-latest
+        platform: ${{ fromJSON(inputs.platform == 'all' && '["darwin-arm64","linux-x64","linux-arm64"]' || format('["{0}"]', inputs.platform)) }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -41,14 +38,14 @@ jobs:
           CANARYCODE_VERSION: ${{ inputs.tag }}
         run: bun run --cwd packages/cli build -- --single --skip-web-ui
       - name: Verify release binary
-        run: packages/cli/dist/${{ matrix.target }}/bin/canarycode-cli --version
+        run: packages/cli/dist/cli-${{ matrix.platform }}/bin/canarycode-cli --version
       - name: Package archive
         run: |
           mkdir -p dist/artifacts
-          tar -C packages/cli/dist/${{ matrix.target }} -czf dist/artifacts/${{ matrix.asset }}.tar.gz .
+          tar -C packages/cli/dist/cli-${{ matrix.platform }} -czf dist/artifacts/canarycode-cli-${{ matrix.platform }}.tar.gz .
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
           name: CanaryCode ${{ inputs.tag }}
-          generate_release_notes: true
+          generate_release_notes: ${{ inputs.platform == 'all' }}
           files: dist/artifacts/*.tar.gz

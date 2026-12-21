@@ -21,6 +21,10 @@ tar -xzf canarycode-cli-darwin-arm64.tar.gz
 curl -fsSLO https://github.com/CanaryCoders/CanaryCodeCli/releases/latest/download/canarycode-cli-linux-x64.tar.gz
 tar -xzf canarycode-cli-linux-x64.tar.gz
 
+# Linux on ARM64
+curl -fsSLO https://github.com/CanaryCoders/CanaryCodeCli/releases/latest/download/canarycode-cli-linux-arm64.tar.gz
+tar -xzf canarycode-cli-linux-arm64.tar.gz
+
 install -m 755 bin/canarycode-cli ~/.local/bin/canarycode-cli
 ```
 
