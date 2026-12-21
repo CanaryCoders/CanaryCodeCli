@@ -30,6 +30,7 @@ export interface Interface {
    * finish, then bring the registry up to date without waiting for the debounced reload.
    */
   readonly flush: Effect.Effect<void>
+  readonly catalog: Effect.Effect<ReadonlyMap<string, "direct" | "proxy">>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@canarycode/McpTool") {}
@@ -81,14 +82,20 @@ export const layer = Layer.effect(
                           "MCP.ToolCallError": (error) => new ToolFailure({ message: error.message }),
                         }),
                       )
-                    if (result.isError)
-                      return yield* new ToolFailure({
-                        message:
-                          result.content
-                            .flatMap((part) => (part.type === "text" ? [part.text] : []))
-                            .join("\n")
-                            .trim() || "MCP tool returned an error",
+                    if (result.isError) {
+                      const message = result.content
+                        .flatMap((part) => (part.type === "text" ? [part.text] : []))
+                        .join("\n")
+                        .trim()
+                      const bounded = yield* toolOutput.truncate({
+                        content: [{ type: "text", text: message || "MCP tool returned an error" }],
                       })
+                      return yield* new ToolFailure({
+                        message: bounded.content
+                          .flatMap((part) => (part.type === "text" ? [part.text] : []))
+                          .join("\n"),
+                      })
+                    }
                     const content = yield* Effect.forEach(result.content, (part) => toContent(part, toolOutput))
                     const text = content.flatMap((part) => (part.type === "text" ? [part.text] : [])).join("\n")
                     const output = () => {
@@ -140,6 +147,17 @@ export const layer = Layer.effect(
       Effect.forkScoped({ startImmediately: true }),
     )
     return Service.of({
+      catalog: Effect.sync(() => {
+        const searches = new Set(discovered.filter((tool) => tool.name === "tool_search").map((tool) => tool.server))
+        const proxies = new Set(
+          discovered
+            .filter((tool) => tool.name === "tool_call" && searches.has(tool.server))
+            .map((tool) => tool.server),
+        )
+        return new Map(
+          discovered.map((tool) => [name(tool.server, tool.name), proxies.has(tool.server) ? "proxy" : "direct"]),
+        )
+      }),
       flush: Effect.gen(function* () {
         yield* Fiber.await(initial)
         yield* mcp.awaitStartup()

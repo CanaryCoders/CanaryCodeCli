@@ -22,6 +22,7 @@ import { Shell } from "../../shell.js"
 import { ShellPermissions } from "../../shell/permissions.js"
 import { ShellSelect } from "../../shell/select.js"
 import { ShellResult } from "../../shell/result.js"
+import { ToolOutput } from "../../tool-output.js"
 import { toolFailure } from "../runtime.js"
 
 export const name = "shell"
@@ -130,6 +131,7 @@ const toolResult = (output: Output, timeout?: number) => {
     metadata: {
       status: output.status,
       ...ShellResult.metadata(output),
+      ...(output.truncated && output.outputPath ? { outputPath: output.outputPath } : {}),
       ...(output.shellID !== undefined ? { shellID: output.shellID } : {}),
       ...(output.pid !== undefined ? { pid: output.pid } : {}),
     },
@@ -238,6 +240,7 @@ const startJob = Effect.fnUntraced(function* (
     ...(input.notificationID ? { notificationID: input.notificationID } : {}),
     background: input.background,
     run: finished(shell, info).pipe(
+      Effect.provideService(ToolOutput.Budget, yield* ToolOutput.Budget),
       Effect.tap((output) => Deferred.succeed(settled, output)),
       Effect.map((output) => resultMessages(output, input.timeout?.()).join("\n\n")),
       // Interrupting the job (its registry closing) stops the command too, unless the server is handing its daemon

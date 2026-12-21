@@ -4,6 +4,7 @@ import { define, type Context } from "@canarycode/plugin/effect/plugin"
 import type { SessionHooks } from "@canarycode/plugin/effect/session"
 import { Model } from "@canarycode/schema/model"
 import { Effect } from "effect"
+import { Token } from "../util/token.js"
 import { SessionSystemPrompt } from "../session/system-prompt.js"
 
 import PROMPT_GPT from "./system-prompt/gpt.txt"
@@ -82,7 +83,8 @@ function make(
           if ((yield* ctx.agent.get({ agentID: event.agent })).data.system) return
           const system = event.system[0]
           if (!system) return
-          const rendered = SessionSystemPrompt.render(template, Object.keys(event.tools))
+          const tools = Token.smallWindow(Token.inputWindow(model.limit)) ? [] : Object.keys(event.tools)
+          const rendered = SessionSystemPrompt.render(template, tools)
           const text = mode === "append" ? `${system.text}\n\n${rendered}` : rendered
           event.system[0] = { ...system, text }
         }).pipe(Effect.catch(() => Effect.void))

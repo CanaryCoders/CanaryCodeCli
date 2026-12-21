@@ -917,6 +917,22 @@ describe("ShellTool ordinary shell syntax", () => {
 })
 
 describe("ShellTool", () => {
+  it.live("keeps the active shell and platform in the lean description", () =>
+    withTempDir((tmp) =>
+      withSession(tmp.path, (registry) =>
+        Effect.gen(function* () {
+          const full = (yield* toolDefinitions(registry)).find((tool) => tool.name === "shell")
+          const snapshot = yield* registry.snapshot(undefined, { budget: { window: 8192, mcp: new Map() } })
+          const lean = snapshot.definitions.find((tool) => tool.name === "shell")
+          const platform = full?.description.split(". ").find((line) => line.startsWith("Commands run on "))
+          expect(platform).toBeDefined()
+          expect(lean?.description).toContain(platform!)
+          expect(lean?.description.length).toBeLessThan(full!.description.length)
+        }),
+      ),
+    ),
+  )
+
   it.live(
     "keeps a CodeMode shell result's exit code and output path when the execute output is truncated",
     () =>
@@ -1754,6 +1770,23 @@ describe("ShellTool", () => {
       if (!content || content.type !== "text") throw new Error("Expected text content")
       return content.text
     })
+
+  it.live("keeps both ends and the saved path on a small window", () =>
+    withTempDir((tmp) => {
+      reset()
+      return truncatedText(tmp.path, "first" + "x".repeat(8_192) + "last", "call-small").pipe(
+        Effect.provideService(ToolOutput.Budget, ToolOutput.budget(8_192)),
+        Effect.tap((text) =>
+          Effect.sync(() => {
+            expect(text).toStartWith("first")
+            expect(text).toContain("full output saved to ")
+            expect(text).toEndWith("last")
+            expect(text.length).toBeLessThan(5_000)
+          }),
+        ),
+      )
+    }),
+  )
 
   it.live("keeps whole lines at both ends so the truncation note counts only whole lines", () =>
     withTempDir((tmp) => {

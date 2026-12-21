@@ -10,8 +10,9 @@ import { FileAccess } from "../../file-access.js"
 import { InstructionDiscovery } from "../../instruction-discovery.js"
 import { Permission } from "../../permission.js"
 import { SessionInstructions } from "../../session/instructions.js"
-import { AbsolutePath } from "../../schema.js"
+import { AbsolutePath, PositiveInt } from "../../schema.js"
 import { Skill } from "../../skill.js"
+import { ToolOutput } from "../../tool-output.js"
 import { ReadToolFileSystem } from "../read-filesystem.js"
 import { Environment } from "../../environment/index.js"
 
@@ -20,6 +21,9 @@ const LocationInput = Schema.Struct({
   path: Schema.String.annotate({ description: "File or directory to read" }),
   offset: ReadToolFileSystem.PageInput.fields.offset.annotate({
     description: "The line or directory entry to start reading from (1-based)",
+  }),
+  column: Schema.optionalKey(PositiveInt).annotate({
+    description: "Resume within a long line at the column returned by the previous read",
   }),
   limit: ReadToolFileSystem.PageInput.fields.limit.annotate({
     description: "The maximum number of lines or directory entries to read (defaults to and capped at 2000)",
@@ -67,6 +71,12 @@ export const Plugin = {
           execute: (input, context) => {
             return Effect.gen(function* () {
               const workingDirectory = yield* currentWorkingDirectory
+              const budget = yield* ToolOutput.Budget
+              const page = {
+                offset: input.offset,
+                limit: input.limit,
+                ...(context.codemode ? {} : { column: input.column, budget }),
+              }
               if (input.limit === 0) return yield* new ToolFailure({ message: "Limit must be a positive integer" })
               if (Skill.isUri(input.path)) {
                 const parsed = Skill.parseAddress(input.path)
@@ -110,10 +120,7 @@ export const Plugin = {
                   virtualFs,
                   AbsolutePath.make(`/${parsed.file ?? ""}`),
                   input.path,
-                  {
-                    offset: input.offset,
-                    limit: input.limit,
-                  },
+                  page,
                 ).pipe(
                   Effect.catchIf(
                     (error) => error instanceof Environment.NotFound,
@@ -124,10 +131,7 @@ export const Plugin = {
               }
 
               const read = (target: FileAccess.Target) =>
-                ReadToolFileSystem.read(target.environment.files, target.absolute, target.resource, {
-                  offset: input.offset,
-                  limit: input.limit,
-                })
+                ReadToolFileSystem.read(target.environment.files, target.absolute, target.resource, page)
 
               const requested = yield* access.authorizeRead(input.path, context)
               const result = yield* read(requested).pipe(
@@ -426,6 +430,9 @@ export const toModelContent = (
       (pastEnd ? ` (offset ${offset} is past the end; the file has ${total} ${total === 1 ? "line" : "lines"})` : ""),
   ]
   lines.forEach((line, index) => content.push(`${start + index}: ${line}`))
-  if (output.next !== undefined) content.push(`[Output truncated. Continue reading with offset: ${output.next}]`)
+  if (output.next !== undefined) {
+    const column = output.nextColumn === undefined ? "" : `, column: ${output.nextColumn}`
+    content.push(`[Output truncated. Continue reading with offset: ${output.next}${column}]`)
+  }
   return content.join("\n")
 }

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util"
-import type { McpServer, SessionConfigOption } from "@agentclientprotocol/sdk"
+import type { McpServer, NewSessionResponse } from "@agentclientprotocol/sdk"
 import type { OpenCodeClient, OpenCodeEvent } from "@canarycode/client/effect"
 import { Mcp } from "@canarycode/schema/mcp"
 import type { Model } from "@canarycode/schema/model"
@@ -10,6 +10,7 @@ import type { ACPCatalog, Catalog } from "./catalog"
 import { ACPClient } from "./client"
 import { availableCommands, configOptions, type Change, type Selection } from "./config-option"
 import { ACPConnection } from "./connection"
+import { ACPDirectories } from "./directories"
 import { ACPError } from "./error"
 
 export type SupportedMcpServer = Exclude<McpServer, { readonly type: "acp" | "sse" }>
@@ -25,7 +26,11 @@ export interface Interface {
     session: Session.Info,
     cwd: string,
     mcpServers: readonly SupportedMcpServer[],
-  ) => Effect.Effect<{ readonly attached: Attached; readonly configOptions: SessionConfigOption[] }, ACPError.Failure>
+    additionalDirectories?: readonly string[],
+  ) => Effect.Effect<
+    { readonly attached: Attached; readonly response: Pick<NewSessionResponse, "configOptions" | "_meta"> },
+    ACPError.Failure
+  >
   readonly detach: (sessionID: string) => Effect.Effect<void>
   readonly release: (attached: Attached) => Effect.Effect<void>
   readonly require: (sessionID: string) => Effect.Effect<Attached, ACPError.SessionNotFoundError>
@@ -169,9 +174,10 @@ export const make = Effect.fnUntraced(function* (input: {
     })
 
   return {
-    attach: Effect.fn("cli.acp.sessions.attach")(function* (session, cwd, mcpServers) {
+    attach: Effect.fn("cli.acp.sessions.attach")(function* (session, cwd, mcpServers, additionalDirectories) {
       yield* Deferred.await(connected)
       const current = yield* input.catalog.get(cwd)
+      const metadata = yield* ACPDirectories.acknowledgement(input.client, session.id, additionalDirectories)
       const entry: Entry = {
         attached: {
           id: session.id,
@@ -209,7 +215,7 @@ export const make = Effect.fnUntraced(function* (input: {
       }).pipe(Effect.ignore, Effect.forkIn(entry.scope))
       return {
         attached: entry.attached,
-        configOptions: configOptions(current, yield* Ref.get(entry.attached.selection)),
+        response: { configOptions: configOptions(current, yield* Ref.get(entry.attached.selection)), ...metadata },
       }
     }),
     detach: Effect.fn("cli.acp.sessions.detach")(function* (sessionID) {

@@ -5,6 +5,7 @@ import { TestClock } from "effect/testing"
 import { AppNodeBuilder } from "@canarycode/core/effect/app-node-builder"
 import { LayerNode } from "@canarycode/util/effect/layer-node"
 import { ToolOutput } from "@canarycode/core/tool-output"
+import { ToolSearch } from "@canarycode/core/tool/search"
 import type { Tool } from "@canarycode/core/tool"
 import { FSUtil } from "@canarycode/util/fs-util"
 import { Global } from "@canarycode/util/global"
@@ -29,6 +30,21 @@ const withStore = <A, E, R>(
   })
 
 describe("ToolOutput", () => {
+  it.live("scales a text preview to the window and preserves the complete result", () =>
+    withStore((service, fs) =>
+      Effect.gen(function* () {
+        const text = "é".repeat(5_000)
+        const result = yield* service
+          .truncate({ content: [{ type: "text", text }] })
+          .pipe(Effect.provideService(ToolOutput.Budget, ToolOutput.budget(8_192)))
+        expect(result.content[0]).toEqual({ type: "text", text: "é".repeat(2_048) })
+        expect(yield* fs.readFileString(result.metadata?.outputPath)).toBe(text)
+        if (process.platform !== "win32") expect((yield* fs.stat(result.metadata?.outputPath)).mode & 0o777).toBe(0o600)
+        expect((yield* service.truncate({ content: [{ type: "text", text }] })).metadata?.truncated).toBe(false)
+      }),
+    ),
+  )
+
   it.live("writes oversized text and returns a bounded preview", () =>
     withStore(
       (service, fs) =>
@@ -68,6 +84,24 @@ describe("ToolOutput", () => {
           ])
         }),
       { maxLines: 2, maxBytes: 1_000 },
+    ),
+  )
+
+  it.live("keeps the search preview when the full list cannot be saved", () =>
+    withStore((service, fs, root) =>
+      Effect.gen(function* () {
+        yield* fs.writeFileString(path.join(root, ToolOutput.DIRECTORY), "not a directory")
+        const result = yield* ToolSearch.preview(service, {
+          content: "first",
+          full: () => "first\nsecond",
+          shown: 1,
+          total: 2,
+          truncated: false,
+        })
+        expect(result.content).toStartWith("first")
+        expect(result.content).toContain("Full list could not be saved")
+        expect(result.metadata).toEqual({ shown: 1, truncated: true })
+      }),
     ),
   )
 

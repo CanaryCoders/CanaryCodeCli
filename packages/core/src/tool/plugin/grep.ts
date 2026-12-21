@@ -53,13 +53,14 @@ const notice = (shown: number) =>
   `(Results are truncated: showing first ${shown} results. Consider using a more specific path or pattern.)`
 
 // Shows whole matches up to the tool output byte limit, leaving room for the truncation notice.
-const render = (matches: EncodedOutput, truncated: boolean, maxBytes = ToolOutput.MAX_BYTES) => {
+const render = (matches: EncodedOutput, maxBytes = ToolOutput.MAX_BYTES, maxMatches = Infinity) => {
   const lines = matches.length === 0 ? ["No matches found"] : [`Found ${matches.length} matches`]
   const budget = maxBytes - Buffer.byteLength(`\n\n${notice(matches.length)}`)
   let bytes = Buffer.byteLength(lines[0]!)
   let current = ""
   let shown = 0
   for (const match of matches) {
+    if (shown >= maxMatches) break
     const next = current === match.entry.path ? [] : [...(current ? [""] : []), `${match.entry.path}:`]
     next.push(`  Line ${match.line}${note(match)}: ${match.text}`)
     const size = next.reduce((total, line) => total + Buffer.byteLength(line) + 1, 0)
@@ -69,19 +70,21 @@ const render = (matches: EncodedOutput, truncated: boolean, maxBytes = ToolOutpu
     current = match.entry.path
     shown++
   }
-  const cut = truncated || shown < matches.length
-  if (cut) lines.push("", notice(shown))
-  return { content: lines.join("\n"), truncated: cut }
+  return { content: lines.join("\n"), shown }
 }
 
 /** Format raw search matches into concise model content. */
-export const toModelContent = (matches: EncodedOutput, truncated = false) => render(matches, truncated).content
+export const toModelContent = (matches: EncodedOutput, truncated = false) => {
+  const result = render(matches)
+  return truncated || result.shown < matches.length ? result.content + "\n\n" + notice(result.shown) : result.content
+}
 
 /** Grep leaf that defaults its filesystem root to the active Location. */
 export const Plugin = {
   id: "canarycode.tool.grep",
   effect: Effect.fn("GrepTool.Plugin")(function* (ctx: Context) {
     const ripgrep = yield* Ripgrep.Service
+    const output = yield* ToolOutput.Service
     const location = yield* Location.Service
     const access = yield* FileAccess.Service
     const permission = yield* Permission.Service
@@ -118,7 +121,9 @@ export const Plugin = {
               const root = target.absolute
               const type = yield* ToolSearch.pathType(target.environment.files, root, input.path ?? ".")
               const cwd = type === "directory" ? root : path.dirname(root)
-              const result = yield* ToolSearch.bounded(input.limit ?? FileSystem.DEFAULT_SEARCH_LIMIT, (limit) =>
+              const budget = yield* ToolOutput.Budget
+              const count = input.limit ?? FileSystem.DEFAULT_SEARCH_LIMIT
+              const result = yield* ToolSearch.bounded(count, (limit) =>
                 ripgrep.grep({
                   environment: target.environment,
                   cwd,
@@ -130,35 +135,33 @@ export const Plugin = {
                   limit,
                 }),
               )
+              const matches = result.items.map((match) => ({
+                ...match,
+                entry: { ...match.entry, path: path.resolve(cwd, match.entry.path) },
+              }))
+              const maxBytes = Config.latest(yield* config.entries(), "tool_output")?.max_bytes ?? ToolOutput.MAX_BYTES
+              const rendered = render(matches, Math.min(maxBytes, budget.maxBytes), budget.matches)
+              const preview = yield* ToolSearch.preview(output, {
+                content: rendered.content,
+                full: () => render(matches, Infinity).content,
+                shown: rendered.shown,
+                total: matches.length,
+                truncated: result.truncated,
+              })
               return {
-                matches: result.items.map((match) =>
+                output: matches.map((match) =>
                   FileSystem.Match.make({
                     ...match,
                     entry: FileSystem.Entry.make({
                       ...match.entry,
-                      path: RelativePath.make(path.relative(location.directory, path.resolve(cwd, match.entry.path))),
+                      path: RelativePath.make(path.relative(location.directory, match.entry.path)),
                     }),
                   }),
                 ),
-                truncated: result.truncated,
-                maxBytes: Config.latest(yield* config.entries(), "tool_output")?.max_bytes,
+                content: preview.content,
+                metadata: { matches: matches.length, ...preview.metadata },
               }
             }).pipe(
-              Effect.map((result) => {
-                const rendered = render(
-                  result.matches.map((match) => ({
-                    ...match,
-                    entry: { ...match.entry, path: path.resolve(location.directory, match.entry.path) },
-                  })),
-                  result.truncated,
-                  result.maxBytes,
-                )
-                return {
-                  output: result.matches,
-                  content: rendered.content,
-                  metadata: { matches: result.matches.length, truncated: rendered.truncated },
-                }
-              }),
               Effect.mapError((error) => {
                 if (error instanceof ToolFailure) return error
                 if (error instanceof Ripgrep.InvalidGlobError)

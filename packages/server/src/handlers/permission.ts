@@ -1,8 +1,13 @@
+import { Agent } from "@canarycode/core/agent"
+import { Environment } from "@canarycode/core/environment/index"
+import { EnvironmentPath } from "@canarycode/core/environment/path"
+import { FileAccess } from "@canarycode/core/file-access"
 import { Instance } from "@canarycode/core/instance/service"
 import { Location } from "@canarycode/core/location"
 import { Permission } from "@canarycode/core/permission"
 import { PermissionSaved } from "@canarycode/core/permission/saved"
 import { Session } from "@canarycode/core/session"
+import { SessionCwd } from "@canarycode/core/session/cwd"
 import { Effect } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
 import { Api } from "../api"
@@ -34,6 +39,37 @@ export const PermissionHandler = HttpApiBuilder.group(Api, "server.permission", 
         Effect.fn(function* () {
           const permission = yield* Permission.Service
           return yield* response(permission.list())
+        }),
+      )
+      .handle(
+        "session.permission.readable",
+        Effect.fn(function* (ctx) {
+          const sessionID = ctx.params.sessionID
+          const session = yield* sessionInfo(sessions, sessionID)
+          const agents = yield* Agent.Service
+          const agent = yield* agents.resolve(session.agent)
+          if (!agent) return { data: [] }
+          const access = yield* FileAccess.Service
+          const permission = yield* Permission.Service
+          const input = { sessionID, agent: agent.id }
+          const readable = Effect.fnUntraced(function* (path: string) {
+            const target = yield* access.resolve({ path, kind: "file" }).pipe(Effect.orElseSucceed(() => undefined))
+            if (!target) return false
+            // Additional directories need both grants even when the file is inside the working directory.
+            const rules = target.environment.path
+            const directory = rules.join(rules.dirname(target.absolute), "*")
+            const resource =
+              target.externalDirectory?.resource ??
+              (target.machine ? EnvironmentPath.format(target.machine, directory) : directory)
+            if (!(yield* permission.allows({ ...input, action: "external_directory", resources: [resource] })))
+              return false
+            return yield* permission.allows({ ...input, action: "read", resources: [target.resource] })
+          })
+          const data = yield* Effect.filter(ctx.payload.paths, readable, { concurrency: 4 }).pipe(
+            Effect.provideService(Environment.CurrentWorkingDirectory, yield* SessionCwd.current(sessionID)),
+            Effect.catchTag("Session.NotFoundError", missingSession),
+          )
+          return { data }
         }),
       )
       .handle(

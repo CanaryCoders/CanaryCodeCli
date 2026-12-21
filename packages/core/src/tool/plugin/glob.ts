@@ -5,6 +5,7 @@ import type { Context } from "@canarycode/plugin/effect/plugin"
 import { Effect, Schema } from "effect"
 import path from "path"
 import { toolFailure } from "../runtime.js"
+import { ToolOutput } from "../../tool-output.js"
 import { ToolSearch } from "../search.js"
 import { FileSystem } from "../../filesystem.js"
 import { Location } from "../../location.js"
@@ -47,6 +48,7 @@ export const Plugin = {
   id: "canarycode.tool.glob",
   effect: Effect.fn("GlobTool.Plugin")(function* (ctx: Context) {
     const ripgrep = yield* Ripgrep.Service
+    const output = yield* ToolOutput.Service
     const location = yield* Location.Service
     const access = yield* FileAccess.Service
     const permission = yield* Permission.Service
@@ -83,7 +85,9 @@ export const Plugin = {
                   new ToolFailure({ message: `Search path is not a directory: ${searchPath ?? "."}` }),
                 )
               const root = target.absolute
-              const result = yield* ToolSearch.bounded(input.limit ?? FileSystem.DEFAULT_SEARCH_LIMIT, (limit) =>
+              const budget = yield* ToolOutput.Budget
+              const count = input.limit ?? FileSystem.DEFAULT_SEARCH_LIMIT
+              const result = yield* ToolSearch.bounded(count, (limit) =>
                 ripgrep.glob({
                   environment: target.environment,
                   cwd: root,
@@ -92,24 +96,34 @@ export const Plugin = {
                   limit,
                 }),
               )
+              const entries = result.items.map((entry) => ({
+                ...entry,
+                path: path.resolve(root, entry.path),
+              }))
+              let bytes = 0
+              const end = entries.findIndex((entry, index) => {
+                bytes += Buffer.byteLength(entry.path) + 1
+                return index >= budget.matches || bytes > budget.maxBytes
+              })
+              const shown = end < 0 ? entries : entries.slice(0, end)
+              const preview = yield* ToolSearch.preview(output, {
+                content: shown.length || !entries.length ? toModelContent(shown) : "",
+                full: () => toModelContent(entries),
+                shown: shown.length,
+                total: entries.length,
+                truncated: result.truncated,
+              })
               return {
-                entries: result.items.map((entry) =>
+                output: entries.map((entry) =>
                   FileSystem.Entry.make({
                     ...entry,
-                    path: RelativePath.make(path.relative(location.directory, path.resolve(root, entry.path))),
+                    path: RelativePath.make(path.relative(location.directory, entry.path)),
                   }),
                 ),
-                truncated: result.truncated,
+                content: preview.content,
+                metadata: { count: entries.length, ...preview.metadata },
               }
             }).pipe(
-              Effect.map((result) => ({
-                output: result.entries,
-                content: toModelContent(
-                  result.entries.map((entry) => ({ ...entry, path: path.resolve(location.directory, entry.path) })),
-                  result.truncated,
-                ),
-                metadata: { count: result.entries.length, truncated: result.truncated },
-              })),
               Effect.mapError((error) =>
                 error instanceof Ripgrep.InvalidGlobError
                   ? new ToolFailure({ message: `Invalid glob in pattern ${error.message}` })

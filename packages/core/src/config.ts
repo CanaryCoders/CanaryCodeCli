@@ -49,6 +49,8 @@ export type IntegrationResult = ConfigIntegration.IntegrationResult
 export interface Interface {
   /** Returns location config documents and discovery sources from lowest to highest priority. */
   readonly entries: () => Effect.Effect<Entry[]>
+  /** User and managed entries have authority over directory grants from a launcher. */
+  readonly isUserOrManaged?: (entry: Entry) => boolean
   /** Compatibility roots consumed by internal compatibility plugins. */
   readonly compatibility?: () => Effect.Effect<{
     readonly claude: readonly AbsolutePath[]
@@ -307,6 +309,7 @@ export const layer = (options?: Options) =>
         ]
       })
 
+      const userOrManaged = new WeakSet<Entry>()
       const load = Effect.fn("Config.load")(function* (sources: ConfigDiscovery.Sources) {
         const references = new Set<string>()
         const direct = yield* Effect.forEach(sources.direct, (filepath) => loadFile(filepath, references)).pipe(
@@ -411,14 +414,12 @@ export const layer = (options?: Options) =>
           .project_overlay.enabled
           ? yield* ConfigDiscovery.overlay(options)
           : undefined
+        const personal = overlay?.present ? yield* loadDirectory(overlay.path, references).pipe(Effect.orDie) : []
+        for (const entry of [...globalSupplementary, ...explicit, ...personal, ...above]) userOrManaged.add(entry)
         const effective = overlay ? { ...sources, project: [...sources.project, overlay] } : sources
         return {
           integrationResults: new Map(integrated.map((result) => [result.document.integrationID, result])),
-          configs: [
-            ...below,
-            ...(overlay?.present ? yield* loadDirectory(overlay.path, references).pipe(Effect.orDie) : []),
-            ...above,
-          ],
+          configs: [...below, ...personal, ...above],
           sources: effective,
           isInput: yield* ConfigWatch.inputs(effective, references),
         }
@@ -554,6 +555,7 @@ export const layer = (options?: Options) =>
       )
 
       return Service.of({
+        isUserOrManaged: (entry) => userOrManaged.has(entry),
         entries: Effect.fnUntraced(function* () {
           return configs
         }),

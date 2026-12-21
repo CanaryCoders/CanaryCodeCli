@@ -122,7 +122,7 @@ export function host(overrides: Overrides = {}): Plugin.Context {
       reload: () => Effect.die("unused mcp.reload"),
     },
     permission: overrides.permission ?? {
-      hook: () => Effect.die("unused permission.hook"),
+      hook: () => Effect.succeed({ dispose: Effect.void }),
       list: () => Effect.die("unused permission.list"),
       get: () => Effect.die("unused permission.get"),
       reply: () => Effect.die("unused permission.reply"),

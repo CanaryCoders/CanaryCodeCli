@@ -5,11 +5,13 @@ import { makeSession, rpcError, startWire, type Wire } from "./wire-fixture"
 
 const key = "canarycode.acp.additionalDirectories"
 
-const grant = (directory: string): Permission.Rule => ({
-  action: "external_directory",
-  resource: path.join(directory, "*"),
-  effect: "allow",
-})
+const grants = (directory: string): Permission.Rule[] => [
+  { action: "external_directory", resource: path.join(directory, "*"), effect: "allow" },
+  { action: "read", resource: path.join(directory, "*"), effect: "allow" },
+  { action: "read", resource: path.join(directory, "*.env"), effect: "ask" },
+  { action: "read", resource: path.join(directory, "*.env.*"), effect: "ask" },
+  { action: "read", resource: path.join(directory, "*.env.example"), effect: "allow" },
+]
 
 const sharedLib = path.resolve("/shared/lib")
 const productDocs = path.resolve("/product-docs")
@@ -50,7 +52,7 @@ describe("acp additional directories over the wire", () => {
     acp.server.sessions.set("ses_saved", {
       ...makeSession("ses_saved"),
       metadata: { host: "tui", [key]: [old] },
-      permissions: [grant(old), userGrant, ...other],
+      permissions: [...grants(old), userGrant, ...other],
     })
     await acp.initialize()
 
@@ -62,7 +64,7 @@ describe("acp additional directories over the wire", () => {
     })
     expect(acp.server.sessions.get("ses_saved")).toMatchObject({
       metadata: { host: "tui", [key]: [sharedLib, productDocs] },
-      permissions: [grant(sharedLib), grant(productDocs), userGrant, ...other],
+      permissions: [...grants(sharedLib), ...grants(productDocs), userGrant, ...other],
     })
 
     await acp.request("session/resume", {
@@ -85,7 +87,7 @@ describe("acp additional directories over the wire", () => {
     acp.server.sessions.set("ses_source", {
       ...makeSession("ses_source"),
       metadata: { [key]: [old] },
-      permissions: [grant(old), ...other],
+      permissions: [...grants(old), ...other],
     })
     await acp.initialize()
 
@@ -99,8 +101,8 @@ describe("acp additional directories over the wire", () => {
     expect(acp.server.sessions.get(plain.sessionId)).toMatchObject({ metadata: {}, permissions: other })
     expect(acp.server.sessions.get(granted.sessionId)).toMatchObject({
       metadata: { [key]: [sharedLib] },
-      permissions: [grant(sharedLib), ...other],
+      permissions: [...grants(sharedLib), ...other],
     })
-    expect(acp.server.sessions.get("ses_source")?.permissions).toEqual([grant(old), ...other])
+    expect(acp.server.sessions.get("ses_source")?.permissions).toEqual([...grants(old), ...other])
   })
 })

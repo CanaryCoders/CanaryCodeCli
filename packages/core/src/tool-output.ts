@@ -24,6 +24,20 @@ type Limits = {
   maxBytes: number
 }
 
+// A text result can spend an eighth of the input window, at four bytes per token.
+export const Budget = Context.Reference<Limits & { matches: number }>("@canarycode/ToolOutput/Budget", {
+  defaultValue: () => budget(0),
+})
+
+export function budget(window: number) {
+  if (!window || window >= MAX_BYTES * 2) return { maxBytes: Infinity, maxLines: Infinity, matches: Infinity }
+  return {
+    maxBytes: Math.min(MAX_BYTES, Math.max(1024, Math.floor(window / 2))),
+    maxLines: Math.min(MAX_LINES, Math.max(32, Math.floor(window / 32))),
+    matches: Math.max(8, Math.floor(window / 512)),
+  }
+}
+
 export type Editor = {
   configure: (limits: Partial<Limits>) => void
 }
@@ -31,7 +45,7 @@ export type Editor = {
 export interface Interface extends State.Transformable<Editor> {
   readonly truncate: (result: Result) => Effect.Effect<Result>
   /** Writes bytes the model cannot receive inline to a retained file and returns its path. */
-  readonly save: (bytes: Uint8Array, extension: string) => Effect.Effect<string>
+  readonly save: (bytes: Uint8Array, extension: string) => Effect.Effect<string, FSUtil.Error>
   readonly cleanup: () => Effect.Effect<void>
 }
 
@@ -93,7 +107,12 @@ const layer = Layer.effect(
               : `${joined}\n${item.text}`,
         "",
       )
-      const limits = state.get()
+      const configured = state.get()
+      const budget = yield* Budget
+      const limits = {
+        maxBytes: Math.min(configured.maxBytes, budget.maxBytes),
+        maxLines: Math.min(configured.maxLines, budget.maxLines),
+      }
       const totalLines = countLines(text)
       if (totalLines <= limits.maxLines && Buffer.byteLength(text, "utf-8") <= limits.maxBytes)
         return { ...result, metadata: { ...result.metadata, truncated: false } }
@@ -104,7 +123,7 @@ const layer = Layer.effect(
       const shown = text.slice(0, text.endsWith("\r\n", end) ? end - 2 : text.endsWith("\n", end) ? end - 1 : end)
       const file = path.join(directory, fileName())
       const failure = yield* fs.ensureDir(directory).pipe(
-        Effect.andThen(fs.writeFileString(file, text)),
+        Effect.andThen(fs.writeFileString(file, text, { mode: 0o600 })),
         Effect.tap(() => Effect.sync(sweeper.wake)),
         Effect.as(undefined),
         Effect.catch((error) =>
@@ -153,7 +172,8 @@ const layer = Layer.effect(
 
     const save = Effect.fnUntraced(function* (bytes: Uint8Array, extension: string) {
       const file = path.join(directory, fileName() + extension)
-      yield* fs.writeWithDirs(file, bytes).pipe(Effect.orDie)
+      yield* fs.ensureDir(directory)
+      yield* fs.writeFile(file, bytes, { mode: 0o600 })
       sweeper.wake()
       return file
     })

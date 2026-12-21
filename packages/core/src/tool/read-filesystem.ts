@@ -70,6 +70,10 @@ export const PageInput = Schema.Struct({
   limit: Schema.optionalKey(NonNegativeInt),
 })
 export type PageInput = typeof PageInput.Type
+type Page = PageInput & {
+  readonly column?: number
+  readonly budget?: { readonly maxBytes: number; readonly maxLines: number }
+}
 
 export const TextContent = Schema.Struct({
   type: Schema.Literal("text"),
@@ -81,7 +85,11 @@ export const TextContent = Schema.Struct({
 }).annotate({ identifier: "ReadTool.TextContent" })
 export type TextContent = typeof TextContent.Type
 // The line count stays out of the tool output, which reads like a file length; formatting needs it to place a trailing newline.
-export type TextPage = TextContent & { readonly lineCount: number; readonly oversized?: OversizedLine }
+export type TextPage = TextContent & {
+  readonly lineCount: number
+  readonly oversized?: OversizedLine
+  readonly nextColumn?: number
+}
 /** A line with more bytes than a page holds. It is never returned whole; a page starting on it carries only it. */
 export type OversizedLine = { readonly line: number; readonly bytes: number; readonly excerpt: string }
 
@@ -112,7 +120,7 @@ export const read = Effect.fn("ReadTool.read")(function* (
   files: Files,
   input: AbsolutePath,
   resource: string,
-  page: PageInput = {},
+  page: Page = {},
 ) {
   const virtual = resource.startsWith("skill://")
   const first = yield* files.read(input, { offset: 0, length: FIRST_CHUNK }).pipe(
@@ -145,7 +153,12 @@ export const read = Effect.fn("ReadTool.read")(function* (
     }
   }
 
-  const paged = first.info.size > MAX_READ_BYTES || page.offset !== undefined || page.limit !== undefined
+  const paged =
+    first.info.size > MAX_READ_BYTES ||
+    page.offset !== undefined ||
+    page.limit !== undefined ||
+    page.column !== undefined ||
+    (page.budget && Number.isFinite(page.budget.maxBytes))
   if (!paged) {
     if (first.bytes.includes(0)) return yield* new BinaryFileError({ resource })
     const content = new TextDecoder().decode(first.bytes)
@@ -179,10 +192,11 @@ const textPage = Effect.fnUntraced(function* (
   input: AbsolutePath,
   resource: string,
   first: { bytes: Uint8Array; info: { size: number } },
-  page: PageInput,
+  page: Page,
 ) {
   const requested = page.offset || 1
-  const limit = Math.min(page.limit || MAX_READ_LINES, MAX_READ_LINES)
+  const limit = Math.min(page.limit || MAX_READ_LINES, MAX_READ_LINES, page.budget?.maxLines ?? Infinity)
+  const maxBytes = Math.min(MAX_READ_BYTES, page.budget?.maxBytes ?? Infinity)
   const checkpoints: Checkpoint[] = []
   const entries: string[] = []
   let size = 0
@@ -190,6 +204,7 @@ const textPage = Effect.fnUntraced(function* (
   let tail = false
   let consumed = 0
   let next: number | undefined
+  let nextColumn: number | undefined
   let firstNul = Infinity
   let oversized: OversizedLine | undefined
   const decoder = new TextDecoder("utf-8", { ignoreBOM: true })
@@ -220,13 +235,44 @@ const textPage = Effect.fnUntraced(function* (
       start = point.byte + local + 1
     }
     for (let line = Math.max(point.firstLine, from); line <= point.lastLine; line++) {
-      if (!tail && (entries.length >= limit || size >= MAX_READ_BYTES)) {
+      if (!tail && (entries.length >= limit || size >= maxBytes)) {
         next = line
         return
       }
       const lf = chunk.indexOf(10, local)
       const end = point.byte + (lf < 0 ? chunk.length : lf)
       const bytes = end - start
+      // Direct reads can resume inside a long line. The column counts UTF-8 bytes and always
+      // starts at a complete character. Code Mode still receives exact lines or a failure.
+      const skip = line === from ? Math.min(bytes, (page.column ?? 1) - 1) : 0
+      if (tail && maxBytes < MAX_READ_BYTES && bytes > maxBytes) {
+        entries.length = 0
+        size = 0
+        from = line
+        if (line < total) {
+          from++
+          local = lf + 1
+          start = end + 1
+          continue
+        }
+      }
+      if ((!tail && skip) || (maxBytes < MAX_READ_BYTES && bytes > maxBytes)) {
+        if (entries.length) {
+          next = line
+          return
+        }
+        const length = Math.min(bytes - skip, maxBytes)
+        const data = yield* reread(start + skip, length)
+        const more = skip + length < bytes
+        const text = new TextDecoder("utf-8", { ignoreBOM: true }).decode(data, { stream: more })
+        entries.push(more ? text : text.replace(/\r$/, ""))
+        consumed = end + Number(lf >= 0)
+        if (more) {
+          next = line
+          nextColumn = skip + Buffer.byteLength(text) + 1
+        } else if (consumed < first.info.size) next = line + 1
+        return
+      }
       const tooLarge = bytes > MAX_READ_BYTES
       if (tooLarge && !tail && entries.length > 0) {
         next = line
@@ -260,8 +306,9 @@ const textPage = Effect.fnUntraced(function* (
         from = line + 1
       } else {
         if (text.endsWith("\r")) text = text.slice(0, -1)
-        const cost = Buffer.byteLength(text) + (entries.length > 0 ? 1 : 0)
-        if (!tail && entries.length > 0 && size + cost > MAX_READ_BYTES) {
+        const prefix = maxBytes < MAX_READ_BYTES ? String(line).length + 2 : 0
+        const cost = Buffer.byteLength(text) + prefix + (entries.length > 0 ? 1 : 0)
+        if (!tail && entries.length > 0 && size + cost > maxBytes) {
           next = line
           return
         }
@@ -299,7 +346,7 @@ const textPage = Effect.fnUntraced(function* (
     // line already too large for a page ends one that has lines, without reading the rest of it.
     if (
       next === undefined &&
-      (entries.length >= limit || size >= MAX_READ_BYTES || (entries.length > 0 && byte - start > MAX_READ_BYTES)) &&
+      (entries.length >= limit || size >= maxBytes || (entries.length > 0 && byte - start > maxBytes)) &&
       consumed < byte
     )
       next = requested + entries.length
@@ -334,7 +381,7 @@ const textPage = Effect.fnUntraced(function* (
       if (next !== undefined) break
     }
     if (tail) {
-      while (size > MAX_READ_BYTES && entries.length > 1) {
+      while (size > maxBytes && entries.length > 1) {
         size -= Buffer.byteLength(entries.shift() ?? "") + 1
         from++
       }
@@ -351,12 +398,14 @@ const textPage = Effect.fnUntraced(function* (
     lineCount: entries.length,
     ...(next === undefined ? {} : { next }),
     ...(shown === undefined ? {} : { oversized: shown }),
+    ...(nextColumn === undefined ? {} : { nextColumn }),
   }
 })
 
-const list = (items: ReadonlyArray<Environment.DirEntry>, page: PageInput, sep = path.sep): DirectoryContent => {
+const list = (items: ReadonlyArray<Environment.DirEntry>, page: Page, sep = path.sep): DirectoryContent => {
   const offset = page.offset || 1
-  const limit = Math.min(page.limit || MAX_READ_LINES, MAX_READ_LINES)
+  const limit = Math.min(page.limit || MAX_READ_LINES, MAX_READ_LINES, page.budget?.maxLines ?? Infinity)
+  const maxBytes = Math.min(MAX_READ_BYTES, page.budget?.maxBytes ?? Infinity)
   const visible = items
     .flatMap((item) =>
       item.type === "other"
@@ -364,7 +413,13 @@ const list = (items: ReadonlyArray<Environment.DirEntry>, page: PageInput, sep =
         : [{ name: item.name + (item.type === "directory" ? sep : ""), directory: item.type === "directory" }],
     )
     .sort((a, b) => Number(b.directory) - Number(a.directory) || a.name.localeCompare(b.name))
-  const selected = visible.slice(offset - 1, offset - 1 + limit)
+  const selected = []
+  let bytes = 0
+  for (const entry of visible.slice(offset - 1, offset - 1 + limit)) {
+    bytes += Buffer.byteLength(entry.name) + 1
+    if (selected.length && bytes > maxBytes) break
+    selected.push(entry)
+  }
   return {
     type: "directory",
     entries: selected.map((entry) => entry.name),

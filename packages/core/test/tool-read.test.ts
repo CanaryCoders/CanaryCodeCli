@@ -21,6 +21,7 @@ import { hostEnvironmentLayer } from "./fixture/environment"
 import { location } from "./fixture/location"
 import { withTempDir } from "./fixture/tmpdir"
 import { Tool } from "@canarycode/core/tool"
+import { ToolOutput } from "@canarycode/core/tool-output"
 import { ReadTool } from "@canarycode/core/tool/plugin/read"
 import { makeLocationNode } from "@canarycode/util/effect/app-node"
 import { SessionInstructions } from "@canarycode/core/session/instructions"
@@ -200,6 +201,9 @@ describe("ReadTool", () => {
     Effect.gen(function* () {
       const registry = yield* Tool.Service
 
+      const compact = yield* registry.snapshot(undefined, { budget: { window: 8192, mcp: new Map() } })
+      expect(compact.definitions[0].inputSchema).toMatchObject({ required: ["path"] })
+      expect(compact.definitions[0].inputSchema).not.toHaveProperty("properties.path.description")
       const direct = yield* toolDefinitions(registry)
       expect(direct.map((tool) => tool.name)).toEqual(["read", "execute"])
       expect(direct[0]?.description).toContain("Each text line is prefixed by its 1-based line number")
@@ -241,6 +245,36 @@ describe("ReadTool", () => {
       const demoted = yield* registry.snapshot(undefined, { tools: { direct: new Set(["read"]) } })
       expect(demoted.definitions.map((tool) => tool.name)).toEqual(["read", "execute"])
       expect(demoted.definitions[0]?.description).toContain("Each text line is prefixed by its 1-based line number")
+    }),
+  )
+
+  it.effect("continues a small-window read across pages and within a line", () =>
+    Effect.gen(function* () {
+      const registry = yield* Tool.Service
+      yield* seed(path.join(process.cwd(), "large.txt"), "a".repeat(3_000) + "\n" + "é".repeat(2_500) + "\nlast")
+      const read = (offset: number, column?: number) =>
+        executeTool(registry, {
+          sessionID,
+          ...toolIdentity,
+          call: {
+            type: "tool-call",
+            id: "call-read",
+            name: "read",
+            input: { path: "large.txt", offset, ...(column ? { column } : {}) },
+          },
+        }).pipe(Effect.provideService(ToolOutput.Budget, ToolOutput.budget(8_192)))
+      expect((yield* read(1)).output).toMatchObject({ content: "a".repeat(3_000), next: 2 })
+      const second = yield* read(2)
+      expect(second.output).toMatchObject({ content: "é".repeat(2_048), next: 2 })
+      expect(second.content?.[0]).toMatchObject({ text: expect.stringContaining("offset: 2, column: 4097") })
+      expect((yield* read(2, 4097)).output).toMatchObject({ content: "é".repeat(452), next: 3 })
+      expect((yield* read(3)).output).toMatchObject({ content: "last" })
+      yield* seed(path.join(process.cwd(), "large.txt"), "a".repeat(4095) + "😀" + "b".repeat(60_000))
+      expect((yield* read(99)).output).toMatchObject({ content: "a".repeat(4095), offset: 1, next: 1 })
+      const split = yield* read(1)
+      expect(split.output).toMatchObject({ content: "a".repeat(4095), next: 1 })
+      expect(split.content?.[0]).toMatchObject({ text: expect.stringContaining("column: 4096") })
+      expect((yield* read(1, 4096)).output).toMatchObject({ content: "😀" + "b".repeat(4092) })
     }),
   )
 

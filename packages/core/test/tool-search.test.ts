@@ -17,6 +17,7 @@ import { AbsolutePath } from "@canarycode/core/schema"
 import { Session } from "@canarycode/core/session"
 import { GlobTool } from "@canarycode/core/tool/plugin/glob"
 import { GrepTool } from "@canarycode/core/tool/plugin/grep"
+import { ToolOutput } from "@canarycode/core/tool-output"
 import { Tool } from "@canarycode/core/tool"
 import { location } from "./fixture/location"
 import { tmpdir, tmpdirScoped, withTempDir } from "./fixture/tmpdir"
@@ -37,6 +38,7 @@ const searchToolsNode = makeLocationNode({
     Permission.node,
     Ripgrep.node,
     Tool.node,
+    ToolOutput.node,
   ],
 })
 
@@ -74,6 +76,40 @@ const call = (name: "glob" | "grep", input: unknown) => ({
 })
 
 describe("search tools", () => {
+  it.live("limits inline search previews and saves all requested matches", () =>
+    withTempDir((tmp) =>
+      withTools(tmp.path, (registry) =>
+        Effect.gen(function* () {
+          yield* Effect.promise(() =>
+            Promise.all(Array.from({ length: 20 }, (_, i) => Bun.write(path.join(tmp.path, i + ".txt"), "needle"))),
+          )
+          for (const name of ["glob", "grep"] as const) {
+            const result = yield* executeTool(
+              registry,
+              call(name, { pattern: name === "glob" ? "*.txt" : "needle", limit: 19 }),
+            ).pipe(Effect.provideService(ToolOutput.Budget, ToolOutput.budget(8_192)))
+            expect(result.output).toHaveLength(19)
+            const file = result.metadata?.outputPath
+            expect(result.metadata).toMatchObject({
+              [name === "glob" ? "count" : "matches"]: 19,
+              shown: 16,
+              truncated: true,
+              outputPath: expect.any(String),
+            })
+            expect(result.content?.[0]).toMatchObject({
+              text: expect.stringContaining("Read the full list at " + file),
+            })
+            if (process.platform !== "win32")
+              expect((yield* Effect.promise(() => fs.stat(file))).mode & 0o777).toBe(0o600)
+            const saved = yield* Effect.promise(() => Bun.file(file).text())
+            expect(saved.match(/\.txt/g)).toHaveLength(19)
+            if (name === "grep") expect(saved.match(/needle/g)).toHaveLength(19)
+          }
+        }),
+      ),
+    ),
+  )
+
   for (const name of ["glob", "grep"] as const) {
     it.live(`${name} distinguishes a malformed filename glob from an empty search`, () =>
       withTempDir((tmp) =>
@@ -126,7 +162,7 @@ describe("search tools", () => {
               expect(result.output).toEqual(
                 expect.arrayContaining(expected.map((file) => ({ path: path.normalize(file), type: "file" }))),
               )
-              expect(result.metadata).toEqual({ count: expected.length, truncated: false })
+              expect(result.metadata).toEqual({ count: expected.length, shown: expected.length, truncated: false })
               expect(result.content).toHaveLength(1)
               expect(result.content?.[0]?.type === "text" ? result.content[0].text.split("\n").sort() : []).toEqual(
                 expected.map((file) => path.join(tmp.path, file)).sort(),
@@ -153,19 +189,27 @@ describe("search tools", () => {
             const glob = yield* executeTool(registry, call("glob", { pattern: "*" }))
             const grep = yield* executeTool(registry, call("grep", { pattern: "needle" }))
 
-            expect(glob.metadata).toEqual({ count: FileSystem.DEFAULT_SEARCH_LIMIT, truncated: true })
-            expect(grep.metadata).toEqual({ matches: FileSystem.DEFAULT_SEARCH_LIMIT, truncated: true })
+            expect(glob.metadata).toEqual({
+              count: FileSystem.DEFAULT_SEARCH_LIMIT,
+              shown: FileSystem.DEFAULT_SEARCH_LIMIT,
+              truncated: true,
+            })
+            expect(grep.metadata).toEqual({
+              matches: FileSystem.DEFAULT_SEARCH_LIMIT,
+              shown: FileSystem.DEFAULT_SEARCH_LIMIT,
+              truncated: true,
+            })
             expect(glob.content).toHaveLength(1)
             expect(grep.content).toHaveLength(1)
             const globText = glob.content?.[0]?.type === "text" ? glob.content[0].text : ""
             const grepText = grep.content?.[0]?.type === "text" ? grep.content[0].text : ""
             expect(globText.split("\n")).toHaveLength(FileSystem.DEFAULT_SEARCH_LIMIT + 2)
             expect(globText).toEndWith(
-              `(Results are truncated: showing first ${FileSystem.DEFAULT_SEARCH_LIMIT} results. Consider using a more specific path or pattern.)`,
+              `[More than ${FileSystem.DEFAULT_SEARCH_LIMIT} matches. Increase limit or narrow the search.]`,
             )
             expect(grepText).toStartWith(`Found ${FileSystem.DEFAULT_SEARCH_LIMIT} matches\n`)
             expect(grepText).toEndWith(
-              `(Results are truncated: showing first ${FileSystem.DEFAULT_SEARCH_LIMIT} results. Consider using a more specific path or pattern.)`,
+              `[More than ${FileSystem.DEFAULT_SEARCH_LIMIT} matches. Increase limit or narrow the search.]`,
             )
           }),
         )

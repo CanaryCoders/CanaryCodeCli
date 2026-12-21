@@ -4622,6 +4622,10 @@ export type PermissionReplyInput = {
 
 export type PermissionReplyOutput = void
 
+export type ExperimentalPermissionReadableInput = { readonly sessionID: string; readonly paths: ReadonlyArray<string> }
+
+export type ExperimentalPermissionReadableOutput = { data: Array<string> }["data"]
+
 export type FileReadInput = {
   readonly location?: { readonly directory?: string | undefined } | undefined
   readonly path: string

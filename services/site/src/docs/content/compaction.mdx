@@ -86,9 +86,14 @@ Add `compaction` to any [OpenCode configuration file](/config):
 | `auto` | `true` | Compact automatically near the context limit, and recover once when a provider rejects a request as too long. Manual compaction always works. |
 | `background` | `true` | Write the summary ahead of time so automatic compaction doesn't wait for it. See [Background compaction](#background-compaction). |
 | `keep.tokens` | `15000` | Approximate recent conversation kept beside the summary. Larger values preserve more detail but leave less room for new work. |
-| `buffer` | `"15%"`, at least 16k | Share of the model's context window kept free. Automatic compaction starts once the conversation reaches the rest. Larger values compact earlier. |
+| `buffer` | `"15%"`, 16k minimum capped at 25% | Share of the model's context window kept free. Automatic compaction starts once the conversation reaches the rest. Larger values compact earlier. |
 
-`keep.tokens` accepts a non-negative integer.
+`keep.tokens` accepts a non-negative integer. The retained text uses at most half the input window.
+
+For input windows up to 65,536 tokens, the runner groups saved text previews into blocks of about a quarter
+of the window. When the next block starts, the model sees the saved paths for earlier blocks. The runner keeps
+previews for missing files, files older than seven days and unsaved results. Compaction and background summaries
+always use the original history.
 
 ### Buffer
 

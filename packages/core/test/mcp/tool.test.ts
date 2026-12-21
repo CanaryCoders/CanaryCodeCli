@@ -49,6 +49,54 @@ const setup = Effect.gen(function* () {
 const text = (value: string) => ({ type: "text" as const, text: value })
 
 describe("MCP tools", () => {
+  it.live("defers expensive direct catalogs, excluding denied tools and proxy servers", () =>
+    Effect.gen(function* () {
+      const records = yield* serve({ era: "modern" })
+      records.state.added.push(...Array.from({ length: 400 }, (_, i) => "lookup_" + i))
+      const app = yield* serve({ era: "modern" })
+      app.state.added.push("tool_search", "tool_call")
+      const places = yield* world
+      const place = yield* places.open({
+        servers: { records: remote(records.url, { codemode: false }), app: remote(app.url, { codemode: false }) },
+        permission: permissionLayer({ assert: () => Effect.void }),
+      })
+      yield* place.settled("records")
+      yield* place.settled("app")
+      yield* place.mcpTool.flush
+      const mcp = yield* place.mcpTool.catalog
+      const policy = Permission.Policy.fromRules([{ action: "records_ask", resource: "*", effect: "deny" }])
+      const baseline = yield* place.tools.snapshot(policy)
+      const recordsTools = baseline.definitions.filter((tool) => tool.name.startsWith("records_"))
+      expect(JSON.stringify(recordsTools).length).toBeGreaterThan(40_000)
+      for (const window of [65_537, 200_000]) {
+        const large = yield* place.tools.snapshot(policy, { budget: { window, mcp } })
+        expect(large.definitions).toEqual(baseline.definitions)
+        expect(large.deferred).toBeUndefined()
+      }
+      const small = yield* place.tools.snapshot(policy, { budget: { window: 8_192, mcp } })
+      const definitions = new Map(small.definitions.map((tool) => [tool.name, tool]))
+      expect(definitions.has("records_echo")).toBe(false)
+      expect(definitions.get("load_tool")?.description).toContain("records_echo")
+      expect(definitions.get("load_tool")?.description).not.toContain("records_ask")
+      expect(definitions.has("app_tool_call")).toBe(true)
+      expect(definitions.has("app_tool_search")).toBe(true)
+      expect(definitions.has("app_echo")).toBe(true)
+      const call = (name: string, input: Record<string, string>) =>
+        small.execute({
+          sessionID: SESSION,
+          ...toolIdentity,
+          definitions,
+          call: { type: "tool-call", name, input, id: "call_" + name },
+        })
+      expect((yield* call("records_echo", { text: "early" }).pipe(Effect.flip)).message).toContain(
+        "Load it first with load_tool records_echo",
+      )
+      const search = yield* call("load_tool", { query: "records_echo" })
+      expect(search.output).toMatchObject({ properties: { text: { type: "string" } } })
+      expect(records.seen.calls).toEqual([])
+    }),
+  )
+
   it.live("return what the server produced, in the shape the model reads", () =>
     Effect.gen(function* () {
       const { call, run } = yield* setup

@@ -28,7 +28,9 @@ import { McpTool } from "../tool/mcp.js"
 import { ReferenceInstructions } from "../reference/instructions.js"
 import { SkillInstructions } from "../skill/instructions.js"
 import { Tool } from "../tool.js"
+import { loadedTools } from "../tool/compact.js"
 import { modelTools } from "../tool/model-policy.js"
+import { Token } from "../util/token.js"
 import { WebSearch } from "../websearch.js"
 import { SessionCwd } from "./cwd.js"
 import { SessionCwdInstructions } from "./cwd-instructions.js"
@@ -178,7 +180,8 @@ const layer = Layer.effect(
       )
       // The default prompt is over 20k tokens with Code Mode, the skill catalog and instruction files. A model
       // with a small context window, such as a local one, gets the tools and the agent's prompt and nothing else.
-      const lean = agent.info.bare || (selected !== undefined && selected.info.limit.context <= LEAN_CONTEXT)
+      const window = selected && Token.inputWindow(selected.info.limit)
+      const lean = agent.info.bare || (window !== undefined && window <= LEAN_CONTEXT)
       // Session permissions narrow discovery the same way they narrow the tool snapshot.
       const policy = Permission.Policy.fromRules(
         agent.info.permissions,
@@ -188,6 +191,7 @@ const layer = Layer.effect(
       const fallbackRef = session.model ?? agent.info.model
       const policyModel = selected?.info ?? (fallbackRef && Model.Info.default(fallbackRef.providerID, fallbackRef.id))
       const tools = yield* registry.snapshot(policy, {
+        budget: window && Token.smallWindow(window) ? { window, mcp: yield* mcpTools.catalog } : undefined,
         services,
         // `canarycode://` reaches this server's own API, which a confined workspace environment must not.
         api: Context.make(
@@ -248,13 +252,23 @@ const layer = Layer.effect(
         selection.instructions,
         model.ref,
       )
+      const messages = history.entries.map((entry) => entry.message)
+      const tools = selection.tools
       return {
         session: selection.session,
         agent: selection.agent,
         model,
         initial: history.initial,
-        messages: history.entries.map((entry) => entry.message),
-        tools: selection.tools,
+        messages,
+        tools: tools.deferred
+          ? {
+              ...tools,
+              definitions: [
+                ...tools.definitions,
+                ...loadedTools(tools.deferred, messages, Token.inputWindow(model.limit)),
+              ],
+            }
+          : tools,
       }
     })
 

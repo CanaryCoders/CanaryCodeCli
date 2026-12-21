@@ -201,6 +201,8 @@ import type {
   PermissionGetOutput,
   PermissionReplyInput,
   PermissionReplyOutput,
+  ExperimentalPermissionReadableInput,
+  ExperimentalPermissionReadableOutput,
   FileListInput,
   FileListOutput,
   FileFindInput,
@@ -1426,6 +1428,22 @@ const adaptGroupPermission = (raw: RawClient["server.permission"]) => ({
   reply: EndpointPermissionReply(raw),
 })
 
+const EndpointExperimentalPermissionReadable =
+  (raw: RawClient["server.permission"]) => (input: ExperimentalPermissionReadableInput) =>
+    preserveEffect<ExperimentalPermissionReadableOutput>()(
+      raw["session.permission.readable"]({
+        params: { sessionID: input["sessionID"] },
+        payload: { paths: input["paths"] },
+      }).pipe(
+        Effect.mapError(mapClientError),
+        Effect.map((value) => value.data),
+      ),
+    )
+
+const adaptGroupExperimentalPermission = (raw: RawClient["server.permission"]) => ({
+  readable: EndpointExperimentalPermissionReadable(raw),
+})
+
 const EndpointFileList = (raw: RawClient["server.fs"]) => (input?: FileListInput) =>
   preserveEffect<FileListOutput>()(
     raw["fs.list"]({ query: { location: input?.["location"], path: input?.["path"] } }).pipe(
@@ -2234,6 +2252,7 @@ const adaptClient = (raw: RawClient) => {
       voice: adaptGroupExperimentalVoice(raw["server.voice"]),
       integration: adaptGroupExperimentalIntegration(raw["server.integration"]),
       mcp: adaptGroupExperimentalMcp(raw["server.mcp"]),
+      permission: adaptGroupExperimentalPermission(raw["server.permission"]),
       file: adaptGroupExperimentalFile(raw["server.fs"]),
       migration: adaptGroupExperimentalMigration(raw["server.migration"]),
       usage: adaptGroupExperimentalUsage(raw["server.usage"]),

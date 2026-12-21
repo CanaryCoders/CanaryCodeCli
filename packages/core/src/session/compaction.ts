@@ -18,7 +18,22 @@ import type { StreamOptions } from "@canarycode/ai/route"
 import type { SessionCompactionResult } from "@canarycode/plugin/effect/session"
 import type { SessionError } from "@canarycode/schema/session-error"
 import { makeLocationNode } from "@canarycode/util/effect/app-node"
-import { Cause, Clock, Context, DateTime, Effect, Exit, Fiber, Layer, Result, Scope, Stream } from "effect"
+import { FSUtil } from "@canarycode/util/fs-util"
+import {
+  Cause,
+  Clock,
+  Context,
+  DateTime,
+  Duration,
+  Effect,
+  Exit,
+  Fiber,
+  Layer,
+  Option,
+  Result,
+  Scope,
+  Stream,
+} from "effect"
 import { Agent } from "../agent.js"
 import { Bus } from "../bus.js"
 import { Database } from "../database/database.js"
@@ -27,6 +42,7 @@ import { Flag } from "../flag.js"
 import { Job } from "../job.js"
 import { Model } from "../model.js"
 import { State } from "../state.js"
+import { ToolOutput } from "../tool-output.js"
 import { Token } from "../util/token.js"
 import { SessionCompactionBackground } from "./compaction-background.js"
 import { SessionCompactionSubagents } from "./compaction-subagents.js"
@@ -45,7 +61,7 @@ import { SessionUsage } from "./usage.js"
 
 export type Settings = {
   auto: boolean
-  /** Room kept free below the model's limits before compacting: a share such as "20%", or tokens. Unset keeps 15%, and at least 16k, free. */
+  /** Room kept free below the model's limits before compacting: a share such as "20%", or tokens. The default reserve scales between 15% and 25%. */
   buffer?: number | string
   /** Tokens of recent conversation kept verbatim beside the summary. */
   keep: number
@@ -61,7 +77,7 @@ export type Editor = {
 export type Estimate = { readonly measured: number; readonly estimated: number }
 
 export type Trigger =
-  /** `overflow`: the provider just rejected this context as too long. `estimate` is `estimatePrompt(context)`. */
+  /** `overflow`: the provider just rejected this context as too long. `estimate` measures the primary request after pruning. */
   | { readonly reason: "auto" | "overflow"; readonly context: SessionContext.Loaded; readonly estimate?: Estimate }
   /** `inputID` is the `/compact` inbox item, whose message shows the outcome. */
   | { readonly reason: "manual"; readonly context: SessionContext.Loaded; readonly inputID: SessionMessage.ID }
@@ -73,10 +89,13 @@ export type Outcome =
   | { readonly status: "failed"; readonly error: SessionError.Error }
 
 export interface Interface extends State.Transformable<Editor> {
+  readonly prune: (
+    context: SessionContext.Loaded,
+  ) => Effect.Effect<{ context: SessionContext.Loaded; estimate: Estimate }>
   readonly compact: (trigger: Trigger) => Effect.Effect<Outcome>
   /**
    * Starts a background summary when the context nears the threshold. Never waits for it. Loads `context` only when
-   * background summaries are on. `estimate`, when given, is `estimatePrompt` of the loaded context.
+   * background summaries are on. `estimate` measures the primary request after pruning.
    */
   readonly precompute: <E>(
     context: Effect.Effect<SessionContext.Loaded, E>,
@@ -258,6 +277,7 @@ export const layer = Layer.effect(
   Effect.gen(function* () {
     const agents = yield* Agent.Service
     const bus = yield* Bus.Service
+    const fs = yield* FSUtil.Service
     const flags = yield* Flag.Service
     const jobs = yield* Job.Service
     const llm = yield* LLMClient.Service
@@ -365,7 +385,7 @@ export const layer = Layer.effect(
       // An unknown window has an infinite ceiling, which this never reaches. Past the ceiling it still starts: at the
       // end of a turn, the next prompt then swaps it in instead of waiting for a summary.
       const ceiling = calculateCeiling(context.model.limit, settings.buffer)
-      const estimate = given ?? estimatePrompt(context)
+      const estimate = given ?? (yield* prune(context, fs)).estimate
       const first = context.messages.find((message) => hasMeasuredPrompt(message, context.model.ref))
       const cycleStart = first?.type === "assistant" && first.tokens ? promptTokens(first.tokens) : 0
       if (total(estimate) < ceiling - Math.min(PRECOMPUTE_LEAD, (ceiling - cycleStart) / 2)) return
@@ -502,7 +522,7 @@ export const layer = Layer.effect(
     ): Effect.fn.Return<Result, Failure> {
       const context = trigger.context
       const messages = background?.messages ?? context.messages
-      const split = splitConversation(messages, keep)
+      const split = splitConversation(messages, retention(context, keep))
       if (split === undefined) return yield* Effect.fail(NOTHING_TO_COMPACT)
       // A background summary covers all of its messages; what follows them is kept when it is swapped in.
       const keepID = background ? undefined : split.keepID
@@ -555,8 +575,7 @@ export const layer = Layer.effect(
       // Automatic compaction starts past the ceiling, so the whole conversation is sent unchanged while the window can
       // still fit the summary. Below that, the history before the tail is sent instead, as before: unchanged when it fits,
       // which still reuses the cache for that shorter prefix, and as text otherwise. Dropping exchanges to make room
-      // for the tail would leave them in neither the summary nor the tail. Where 15% of the window is under
-      // `RESERVE_MIN`, the ceiling equals `summaryRoom`, so automatic compaction always takes this fallback.
+      // for the tail would leave them in neither the summary nor the tail.
       const fit =
         trigger.reason === "overflow"
           ? budget
@@ -616,7 +635,7 @@ export const layer = Layer.effect(
         if (ai.canCompact(request, { mechanism: "trigger" })) {
           return Effect.gen(function* () {
             const history = yield* SessionHistory.load(db, context.session.id, "local").pipe(Effect.orDie)
-            const retained = recentUserMessages(history, context.model, keep)
+            const retained = recentUserMessages(history, context.model, retention(context, keep))
             const response = yield* llm.compact(request, { ...prepared.options, mechanism: "trigger" })
             return yield* toResult([...retained, Message.assistant(response.checkpoint)], response.usage)
           })
@@ -994,6 +1013,7 @@ export const layer = Layer.effect(
           ),
           Effect.ensuring(Effect.sync(() => spent.delete(trigger.context.session.id))),
         ),
+      prune: (context) => prune(context, fs),
       precompute,
     })
   }),
@@ -1006,6 +1026,7 @@ export const node = makeLocationNode({
     Agent.node,
     Bus.node,
     Database.node,
+    FSUtil.node,
     Flag.node,
     Job.node,
     llmClient,
@@ -1079,6 +1100,11 @@ const withoutTail = (request: LLMRequest, from: SessionMessage.ID | undefined) =
   const index = from === undefined ? -1 : request.messages.findIndex((message) => message.id === from)
   if (index < 0) return request
   return { ...request, messages: request.messages.slice(0, index) }
+}
+
+const retention = (context: SessionContext.Loaded, keep: number) => {
+  const window = Token.inputWindow(context.model.limit)
+  return window > 0 ? Math.min(keep, Math.floor(window / 2)) : keep
 }
 
 const recentStart = (
@@ -1172,6 +1198,78 @@ export const recentUserMessages = (
 
 const total = (estimate: Estimate) => estimate.measured + estimate.estimated
 
+/** Only the primary request gets shorter previews. Compaction reads the original history. */
+const prune = Effect.fnUntraced(function* (context: SessionContext.Loaded, fs: FSUtil.Interface) {
+  const window = Token.inputWindow(context.model.limit)
+  if (!Token.smallWindow(window)) return { context, estimate: estimatePrompt(context) }
+
+  // Group saved previews from the start of history. A new batch retires a complete block,
+  // leaving the prefix unchanged between blocks and parallel results together.
+  const anchor = context.messages.findLastIndex((message) => hasMeasuredPrompt(message, context.model.ref))
+  const saved = new Map<SessionMessage.AssistantContent, { text: string; size: number; path: string; index: number }>()
+  let block = 0
+  let cutoff = 0
+  let previous = 0
+  context.messages.forEach((message, index) => {
+    if (index === anchor) previous = cutoff
+    if (message.type !== "assistant") return
+    let batch = 0
+    for (const part of message.content) {
+      if (part.type !== "tool" || part.executed || part.state.status !== "completed") continue
+      const path = part.state.metadata?.outputPath
+      if (typeof path !== "string" || !path || part.state.content.some((item) => item.type === "file")) continue
+      const size = part.state.content.reduce((n, item) => n + (item.type === "text" ? Token.estimate(item.text) : 0), 0)
+      const text = "[Earlier output saved to " + path + "]"
+      if (size < 64 || size <= Token.estimate(text)) continue
+      saved.set(part, { text, size, path, index })
+      batch += size
+    }
+    if (!batch) return
+    if (block >= window / 4) {
+      cutoff = index
+      block = 0
+    }
+    block += batch
+  })
+  if (!cutoff) return { context, estimate: estimatePrompt(context) }
+
+  const cutoffTime = Date.now() - Duration.toMillis(ToolOutput.RETENTION)
+  const paths = new Set(
+    Array.from(saved.values())
+      .filter((item) => item.index < cutoff)
+      .map((item) => item.path),
+  )
+  const retained = new Set(
+    yield* Effect.filter(
+      paths,
+      (path) =>
+        fs.stat(path).pipe(
+          Effect.map(
+            (info) => info.type === "File" && Option.exists(info.mtime, (time) => time.getTime() >= cutoffTime),
+          ),
+          Effect.orElseSucceed(() => false),
+        ),
+      { concurrency: 8 },
+    ),
+  )
+  let removed = 0
+  const messages = context.messages.map((message, index) => {
+    if (index >= cutoff || message.type !== "assistant") return message
+    const content = message.content.map((part): SessionMessage.AssistantContent => {
+      const preview = saved.get(part)
+      if (!preview || !retained.has(preview.path) || part.type !== "tool" || part.state.status !== "completed")
+        return part
+      // Only discount previews retired since the provider last measured this prompt.
+      if (index >= previous && index < anchor) removed += preview.size - Token.estimate(preview.text)
+      return { ...part, state: { ...part.state, content: [{ type: "text", text: preview.text }] } }
+    })
+    return { ...message, content }
+  })
+  const pruned = { ...context, messages }
+  const estimate = estimatePrompt(pruned)
+  return { context: pruned, estimate: { ...estimate, measured: Math.max(0, estimate.measured - removed) } }
+})
+
 export const estimateContext = (context: SessionContext.Loaded) => total(estimatePrompt(context))
 
 /** The size of the prompt `context` sends. */
@@ -1195,25 +1293,31 @@ export const estimatePrompt = (context: SessionContext.Loaded): Estimate => {
     }
 
   const tokens = anchor.tokens
+  const loaded = new Set(
+    anchor.content.flatMap((part) =>
+      part.type === "tool" && part.state.status === "completed" && typeof part.state.metadata?.loadedTool === "string"
+        ? [part.state.metadata.loadedTool]
+        : [],
+    ),
+  )
+  const added = context.tools.definitions
+    .filter((tool) => loaded.has(tool.name))
+    .reduce((sum, tool) => sum + estimateTool(tool), 0)
   return {
     measured: tokens.input + tokens.cache.read + tokens.cache.write + tokens.output + tokens.reasoning,
-    estimated: unmeasured.reduce((sum, message) => sum + estimateMessage(message), 0),
+    estimated: unmeasured.reduce((sum, message) => sum + estimateMessage(message), added),
   }
 }
 
-/**
- * The largest request the model takes while leaving room for its reply: `RESERVE_SHARE` of the window, or
- * `RESERVE_MIN` when that is more. A summary request that must be shrunk is aimed at the same size. A window too small
- * to give up `RESERVE_MIN` keeps `RESERVE_SHARE`.
- */
+// Keep the default reserve within a quarter of the window, including just above 32k.
 const calculateCeiling = (limit: SessionContext.Loaded["model"]["limit"], buffer: Settings["buffer"]) => {
   // With no window at all, only a provider rejection can limit the request.
-  const window = inputWindow(limit)
+  const window = Token.inputWindow(limit)
   if (window <= 0) return Number.POSITIVE_INFINITY
   const tokens = typeof buffer === "string" ? Math.round((window * Number.parseFloat(buffer)) / 100) : buffer
   // A buffer that leaves no room, such as one set for a larger model, is ignored.
   if (tokens !== undefined && tokens < window) return window - tokens
-  return window - Math.max(Math.floor(window * RESERVE_SHARE), window >= 2 * RESERVE_MIN ? RESERVE_MIN : 0)
+  return window - Math.max(Math.floor(window * RESERVE_SHARE), Math.min(RESERVE_MIN, Math.floor(window / 4)))
 }
 
 /**
@@ -1221,15 +1325,7 @@ const calculateCeiling = (limit: SessionContext.Loaded["model"]["limit"], buffer
  * cannot generate that much. Zero for an unknown window.
  */
 const summaryRoom = (limit: SessionContext.Loaded["model"]["limit"], output = RESERVE_MIN) =>
-  Math.max(0, inputWindow(limit) - Math.min(RESERVE_MIN, output))
-
-/**
- * The largest prompt the model takes, or 0 when unknown. Unknown limits are reported as 0, and an unknown input limit
- * falls back to the context window. The context window also holds the reply, so an input limit above it, as some
- * catalogs and config overrides report, cannot be used in full.
- */
-const inputWindow = (limit: SessionContext.Loaded["model"]["limit"]) =>
-  limit.input && limit.context ? Math.min(limit.input, limit.context) : limit.input || limit.context
+  Math.max(0, Token.inputWindow(limit) - Math.min(RESERVE_MIN, output))
 
 /**
  * Another provider's count may describe a native window this model cannot replay. History then holds the original

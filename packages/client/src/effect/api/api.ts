@@ -2015,6 +2015,19 @@ export interface PermissionApi<E = never> {
   readonly reply: PermissionReplyOperation<E>
 }
 
+export type ExperimentalPermissionReadableInput = {
+  readonly sessionID: Session.ID
+  readonly paths: ReadonlyArray<string>
+}
+export type ExperimentalPermissionReadableOutput = ReadonlyArray<string>
+export type ExperimentalPermissionReadableOperation<E = never> = (
+  input: ExperimentalPermissionReadableInput,
+) => Effect.Effect<ExperimentalPermissionReadableOutput, E>
+
+export interface ExperimentalPermissionApi<E = never> {
+  readonly readable: ExperimentalPermissionReadableOperation<E>
+}
+
 export type FileListInput = {
   readonly location?: { readonly directory?: string | undefined } | undefined
   readonly path?: string | undefined
@@ -3321,6 +3334,7 @@ export interface AppApi<E = never> {
     readonly voice: ExperimentalVoiceApi<E>
     readonly integration: ExperimentalIntegrationApi<E>
     readonly mcp: ExperimentalMcpApi<E>
+    readonly permission: ExperimentalPermissionApi<E>
     readonly file: ExperimentalFileApi<E>
     readonly migration: ExperimentalMigrationApi<E>
     readonly usage: ExperimentalUsageApi<E>

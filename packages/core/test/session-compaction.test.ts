@@ -1,4 +1,7 @@
 import { expect, test } from "bun:test"
+import fs from "node:fs/promises"
+import path from "node:path"
+import { tmpdirScoped } from "./fixture/tmpdir"
 import {
   AIError,
   InvalidRequestError,
@@ -52,6 +55,7 @@ import { DateTime, Deferred, Effect, Fiber, Layer, Schema, Stream, Tracer } from
 import { TestClock } from "effect/testing"
 import { asc, eq, inArray, sql } from "drizzle-orm"
 import { testEffect } from "./lib/effect"
+import { drain } from "./lib/clock"
 
 let requests: LLMRequest[] = []
 /** Runs before a request's response streams; tests hold it back to keep a background summary in flight. */
@@ -444,6 +448,10 @@ it.effect("auto compaction estimates current content against the buffered prompt
     expect(yield* due(input(83_999, contextLimited))).toBe(false)
     expect(yield* due(input(84_000, contextLimited))).toBe(true)
 
+    const local = { context: 32_768, output: 4_096 }
+    expect(yield* due(input(24_575, local))).toBe(false)
+    expect(yield* due(input(24_576, local))).toBe(true)
+
     // The reply limit does not lower the ceiling.
     const outputLimited = { context: 100_000, output: 30_000 }
     expect(yield* due(input(83_999, outputLimited))).toBe(false)
@@ -475,6 +483,44 @@ it.effect("auto compaction estimates current content against the buffered prompt
       state: { status: "completed", input: {}, content: [{ type: "text", text: "x".repeat(4_000) }] },
       time: { created: DateTime.makeUnsafe(0), ran: DateTime.makeUnsafe(0) },
     })
+    const small = input(5_800, { context: 8_192, output: 1_024 })
+    const dir = yield* tmpdirScoped()
+    const file = path.join(dir.path, "saved")
+    yield* Effect.promise(() => Bun.write(file, "full output"))
+    const log = Array.from({ length: 60 }, (_, index) => ({
+      ...small.messages[0],
+      id: SessionMessage.ID.create(),
+      content: [{ ...tool, id: "read_" + index, state: { ...tool.state, metadata: { outputPath: file } } }],
+    }))
+    const large = { ...input(80_000, { context: 200_000, output: 16_000 }), messages: log }
+    const before = JSON.stringify(large.messages)
+    expect(JSON.stringify((yield* compaction.prune(large)).context.messages)).toBe(before)
+    const unsaved = { ...small.messages[0], content: [tool] }
+    const batch = [log[0], unsaved, log[1], log[2]]
+    expect((yield* compaction.prune({ ...small, messages: batch })).context.messages).toEqual(batch)
+    const pruned = yield* compaction.prune({ ...small, messages: [...batch, log[3]] })
+    expect(pruned.context.messages[0]).toMatchObject({
+      content: [{ state: { content: [{ text: "[Earlier output saved to " + file + "]" }] } }],
+    })
+    expect(pruned.context.messages[1]).toEqual(unsaved)
+    expect(pruned.context.messages.at(-1)).toEqual(log[3])
+    expect(pruned.estimate.measured).toBeLessThan(3_000)
+    expect(pruned.estimate.estimated).toBe(1_000)
+    expect(yield* due(pruned.context, pruned.estimate)).toBe(false)
+    const next = yield* compaction.prune({ ...small, messages: [...batch, log[3], log[4]] })
+    expect(JSON.stringify(next.context.messages.slice(0, -1))).toBe(JSON.stringify(pruned.context.messages))
+    expect(next.estimate.measured).toBe(5_800)
+    expect(JSON.stringify(log)).toBe(before)
+    for (const context of [65_536, 65_537]) {
+      const result = yield* compaction.prune({ ...input(50_000, { context, output: 4_096 }), messages: log })
+      expect(JSON.stringify(result.context.messages) === before).toBe(context === 65_537)
+    }
+    const expired = new Date(Date.now() - 8 * 86_400_000)
+    yield* Effect.promise(() => fs.utimes(file, expired, expired))
+    expect((yield* compaction.prune({ ...small, messages: log })).context.messages).toEqual(log)
+    yield* Effect.promise(() => fs.unlink(file))
+    expect((yield* compaction.prune({ ...small, messages: log })).context.messages).toEqual(log)
+
     const grown = { ...input(89_000, contextLimited), messages: [{ ...assistant, content: [tool] }] }
     expect(SessionCompaction.estimateContext(grown)).toBe(90_000)
     expect(yield* due(grown)).toBe(true)
@@ -1609,6 +1655,45 @@ it.effect("a background summary starts a fixed lead before the threshold, not at
     const summarized = JSON.stringify(requests[0].messages)
     expect(summarized).toContain("Third question")
     expect(summarized).not.toContain("Third answer")
+  }),
+)
+
+it.effect("idle background compaction measures pruned previews and summarizes the original history", () =>
+  Effect.gen(function* () {
+    requests = []
+    const compaction = yield* SessionCompaction.Service
+    const session = yield* insertSession(Session.ID.make("ses_precompute_preview"))
+    const dir = yield* tmpdirScoped()
+    const file = path.join(dir.path, "result")
+    yield* Effect.promise(() => Bun.write(file, "complete output"))
+    const result = (input: number, id: string, text: string) => ({
+      ...measured("", input),
+      content: [
+        SessionMessage.AssistantTool.make({
+          type: "tool",
+          id,
+          name: "read",
+          state: { status: "completed", input: {}, content: [{ type: "text", text }], metadata: { outputPath: file } },
+          time: { created: DateTime.makeUnsafe(0), ran: DateTime.makeUnsafe(0) },
+        }),
+      ],
+    })
+    const messages = [
+      textUser("Read both results"),
+      result(2_000, "early", "original preview " + tokenText(4_096)),
+      result(8_000, "late", tokenText(500)),
+    ]
+    const context = {
+      ...loaded(session, messages),
+      model: { ...resolved, limit: { context: 16_384, output: 2_048 } },
+    }
+    yield* compaction.precompute(Effect.succeed(context))
+    yield* drain
+    expect(requests).toHaveLength(0)
+    yield* compaction.precompute(Effect.succeed(context), { measured: 10_000, estimated: 0 })
+    yield* drain
+    expect(requests).toHaveLength(1)
+    expect(JSON.stringify(requests[0].messages)).toContain("original preview")
   }),
 )
 

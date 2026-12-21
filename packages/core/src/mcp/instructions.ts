@@ -56,7 +56,9 @@ function catalogPaths(
 
 export interface Interface {
   /** Lists instructions for MCP servers that have at least one tool in the Session's tool snapshot. */
-  readonly load: (tools: Pick<Tool.Snapshot, "definitions" | "codeModeCatalog">) => Effect.Effect<Instructions.List>
+  readonly load: (
+    tools: Pick<Tool.Snapshot, "definitions" | "codeModeCatalog" | "deferred">,
+  ) => Effect.Effect<Instructions.List>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@canarycode/McpInstructions") {}
@@ -82,7 +84,7 @@ export const layer = Layer.effect(
         const [instructions, tools] = yield* Effect.all([mcp.instructions(), mcp.tools()], {
           concurrency: "unbounded",
         })
-        const direct = new Set(snapshot.definitions.map((tool) => tool.name))
+        const direct = new Set([...snapshot.definitions.map((tool) => tool.name), ...(snapshot.deferred?.keys() ?? [])])
         const codemode = new Set(snapshot.codeModeCatalog ? catalogPaths(snapshot.codeModeCatalog.tools) : [])
         // Instructions are useful only when this Session can reach at least one server tool.
         const visible = instructions

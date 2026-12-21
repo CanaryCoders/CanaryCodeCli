@@ -15,6 +15,7 @@ import { Permission } from "@canarycode/core/permission"
 import { Ripgrep } from "@canarycode/core/ripgrep"
 import { Session } from "@canarycode/core/session"
 import { Tool } from "@canarycode/core/tool"
+import { ToolOutput } from "@canarycode/core/tool-output"
 import { GlobTool } from "@canarycode/core/tool/plugin/glob"
 import { GrepTool } from "@canarycode/core/tool/plugin/grep"
 import { recordingEnvironmentLayer } from "./fixture/environment"
@@ -35,6 +36,7 @@ const searchToolsNode = makeLocationNode({
     Permission.node,
     Ripgrep.node,
     Tool.node,
+    ToolOutput.node,
   ],
 })
 

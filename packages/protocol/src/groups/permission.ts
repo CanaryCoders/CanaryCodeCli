@@ -89,6 +89,23 @@ export const makePermissionGroup = <
       ),
     )
     .add(
+      HttpApiEndpoint.post("session.permission.readable", "/api/experimental/session/:sessionID/permission/readable", {
+        params: { sessionID: Session.ID },
+        payload: Schema.Struct({ paths: Schema.Array(Schema.String) }),
+        success: Schema.Struct({ data: Schema.Array(Schema.String) }),
+        error: SessionNotFoundError,
+      })
+        .middleware(sessionLocationMiddleware)
+        .annotateMerge(
+          OpenApi.annotations({
+            identifier: "experimental.session.permission.readable",
+            summary: "Check file read permissions",
+            description:
+              "Experimental: may change without compatibility guarantees. Return paths where both external_directory and read allow access without approval. Does not read the files or check their existence.",
+          }),
+        ),
+    )
+    .add(
       HttpApiEndpoint.post("session.permission.create", "/api/session/:sessionID/permission", {
         params: { sessionID: Session.ID },
         payload: Schema.Struct({

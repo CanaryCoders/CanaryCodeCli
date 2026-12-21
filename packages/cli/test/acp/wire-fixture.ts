@@ -822,6 +822,11 @@ function startServer(options: WireOptions, changed: () => void) {
           fake.sessions.delete(req.params.sessionID) ? noContent() : notFound(req.params.sessionID),
         ),
       },
+      "/api/experimental/session/:sessionID/permission/readable": {
+        POST: body(Schema.Struct({ paths: Schema.Array(Schema.String) }), (_req, input) =>
+          Response.json({ data: input.paths }),
+        ),
+      },
       "/api/session/:sessionID/fork": {
         POST: route((req) => {
           const source = fake.sessions.get(req.params.sessionID)

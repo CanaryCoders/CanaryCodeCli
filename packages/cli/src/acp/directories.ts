@@ -34,6 +34,27 @@ export function grant(directories: readonly string[]) {
   return { permissions: rules(directories), metadata: { [key]: [...directories] } }
 }
 
+export const acknowledgement = Effect.fnUntraced(function* (
+  client: OpenCodeClient,
+  sessionID: Session.ID,
+  directories: readonly string[] = [],
+) {
+  if (!directories.length) return {}
+  const probes = directories.map((directory) => {
+    const root = resolve(FSUtil.windowsPath(directory))
+    return [join(root, "result.json"), join(root, "result.txt")]
+  })
+  const paths = yield* client.experimental.permission
+    .readable({ sessionID, paths: probes.flat() })
+    .pipe(Effect.catch(ACPClient.classify))
+  const allowed = new Set(paths)
+  return {
+    _meta: {
+      "canarycode/readableDirectories": directories.filter((_, i) => probes[i].every((file) => allowed.has(file))),
+    },
+  }
+})
+
 export function list(session: Pick<Session.Info, "metadata">) {
   return [...Option.getOrElse(decodeStored(session.metadata?.[key]), () => [])]
 }
@@ -69,11 +90,14 @@ export const activate = Effect.fnUntraced(function* (
 
 // Tools compare the written path without following symlinks, so both spellings of a root are granted.
 function rules(directories: readonly string[]): Permission.Rule[] {
-  return [...new Set(directories.flatMap((directory) => [directory, FSUtil.resolve(directory)]))].map((directory) => ({
-    action: "external_directory",
-    resource: join(directory, "*"),
-    effect: "allow",
-  }))
+  const roots = new Set(directories.flatMap((directory) => [directory, FSUtil.resolve(directory)]))
+  return [...roots].flatMap((directory): Permission.Rule[] => [
+    { action: "external_directory", resource: join(directory, "*"), effect: "allow" },
+    { action: "read", resource: join(directory, "*"), effect: "allow" },
+    { action: "read", resource: join(directory, "*.env"), effect: "ask" },
+    { action: "read", resource: join(directory, "*.env.*"), effect: "ask" },
+    { action: "read", resource: join(directory, "*.env.example"), effect: "allow" },
+  ])
 }
 
 export * as ACPDirectories from "./directories"

@@ -51,7 +51,17 @@ export const Plugin = define({
       ).pipe(Effect.map((documents) => documents.filter((document): document is Document => document !== undefined)))
     })
     const load = Effect.fn("ConfigAgentPlugin.load")(function* () {
-      return yield* Effect.forEach(yield* config.entries(), loadEntry).pipe(Effect.map((documents) => documents.flat()))
+      return yield* Effect.forEach(
+        yield* config.entries(),
+        Effect.fnUntraced(function* (entry: Entry) {
+          const protectedSource = config.isUserOrManaged?.(entry)
+          const documents = yield* loadEntry(entry)
+          return documents.map((document) => ({
+            document,
+            rules: protectedSource ? directoryRules(document.info, global.home) : [],
+          }))
+        }),
+      ).pipe(Effect.map((documents) => documents.flat()))
     })
     const loaded = yield* ConfigEntryObserver.observeSources({
       config,
@@ -60,18 +70,36 @@ export const Plugin = define({
       load,
       reload: ctx.agent.reload(),
     })
+    // The session grant may override a project's denial, but never a user or managed denial.
+    yield* ctx.permission.hook("evaluate", (event) =>
+      Effect.gen(function* () {
+        if (event.action !== "read" && event.action !== "external_directory") return
+        const rules = loaded.documents.flatMap((entry) => entry.rules)
+        if (!rules.some(({ rule }) => rule.effect === "deny")) return
+        const session = yield* ctx.session.get({ sessionID: event.sessionID }).pipe(Effect.orDie)
+        if (!session.metadata?.["canarycode.acp.additionalDirectories"]) return
+        const agent = event.agent ?? session.agent
+        const ordered = [
+          ...rules.flatMap((item) => (item.agent === undefined ? [item.rule] : [])),
+          ...rules.flatMap((item) => (item.agent !== undefined && item.agent === agent ? [item.rule] : [])),
+        ]
+        if (event.resources.some((resource) => Permission.evaluate(event.action, resource, ordered).effect === "deny"))
+          event.effect = "deny"
+      }),
+    )
     yield* ctx.agent.transform((editor) => {
+      const documents = loaded.documents.map((entry) => entry.document)
       const permissions = expandPermissions(
-        loaded.documents.flatMap((document) => document.info.permissions ?? []),
+        documents.flatMap((document) => document.info.permissions ?? []),
         global.home,
       )
-      const configuredDefault = Config.latest(loaded.documents, "default_agent")
+      const configuredDefault = Config.latest(documents, "default_agent")
       if (configuredDefault !== undefined) editor.default(Agent.ID.make(configuredDefault))
       for (const current of editor.list()) {
         editor.update(current.id, (agent) => agent.permissions.push(...permissions))
       }
 
-      for (const document of loaded.documents) {
+      for (const document of documents) {
         for (const [id, item] of Object.entries(document.info.agents ?? {})) {
           const agentID = Agent.ID.make(id)
           if (item.disabled) {
@@ -108,6 +136,15 @@ export const Plugin = define({
     })
   }),
 })
+
+function directoryRules(info: Info, home: string) {
+  const expand = (rules: Permission.Ruleset = [], agent?: string) =>
+    expandPermissions(rules, home).map((rule) => ({ rule, agent }))
+  return [
+    ...expand(info.permissions),
+    ...Object.entries(info.agents ?? {}).flatMap(([agent, config]) => expand(config.permissions, agent)),
+  ]
+}
 
 function expandPermissions(rules: Permission.Ruleset, home: string): Permission.Ruleset {
   // Expand only resources tools resolve as filesystem paths. Bash resources are raw shell text:

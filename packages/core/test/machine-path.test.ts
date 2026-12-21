@@ -35,6 +35,7 @@ import { Shell } from "@canarycode/core/shell"
 import { ShellSelect } from "@canarycode/core/shell/select"
 import { Skill } from "@canarycode/core/skill"
 import { Tool } from "@canarycode/core/tool"
+import { ToolOutput } from "@canarycode/core/tool-output"
 import { EditTool } from "@canarycode/core/tool/plugin/edit"
 import { GlobTool } from "@canarycode/core/tool/plugin/glob"
 import { GrepTool } from "@canarycode/core/tool/plugin/grep"
@@ -101,6 +102,7 @@ const toolPlugins = makeLocationNode({
     Bus.node,
     Skill.node,
     Tool.node,
+    ToolOutput.node,
   ],
 })
 

@@ -153,11 +153,20 @@ The client can pass `additionalDirectories` on `session/new`, `session/load`, `s
 ```
 
 - Each entry must be an absolute path without `*` or `?`.
-- OpenCode allows external directory access inside each root. Read, edit, and shell permission rules still apply.
+- CanaryCode CLI 0.8.0 adds a session-level grant for `external_directory` and `read` access under both the
+  supplied and resolved paths of each directory. These rules override project denies. User and managed rules
+  retain their order, including rules in the personal project overlay. If the last
+  matching rule denies access, the grant cannot override it. Reads matching `*.env` or `*.env.*` still require
+  approval, except for `*.env.example`. Edit and shell rules still apply.
 - Each request's list replaces the session's previous list, as the
   [additional directories RFD](https://agentclientprotocol.com/rfds/additional-directories) specifies.
 - OpenCode stores the grants on the session, so they also apply when another OpenCode client uses the session. Child
   sessions copy the grants when OpenCode creates them.
+
+Clients detect the grant by checking for `_meta["canarycode/readableDirectories"]` in the session response.
+All four methods list a directory only when both `external_directory` and `read` allow access to `result.json`
+and `result.txt` without approval. The check does not create or read either file. The array preserves the client's
+spelling and order and is empty if no directory qualifies. The key is omitted when the client supplies no directories.
 
 `session/list` returns each session's stored list in `additionalDirectories`.
 

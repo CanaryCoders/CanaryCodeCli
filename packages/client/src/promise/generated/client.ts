@@ -195,6 +195,8 @@ import type {
   PermissionGetOutput,
   PermissionReplyInput,
   PermissionReplyOutput,
+  ExperimentalPermissionReadableInput,
+  ExperimentalPermissionReadableOutput,
   FileReadInput,
   FileReadOutput,
   FileListInput,
@@ -1404,6 +1406,20 @@ export function make(options: ClientOptions) {
               requestOptions,
             ),
         },
+      },
+      permission: {
+        readable: (input: ExperimentalPermissionReadableInput, requestOptions?: RequestOptions) =>
+          request<{ readonly data: ExperimentalPermissionReadableOutput }>(
+            {
+              method: "POST",
+              path: `/api/experimental/session/${encodeURIComponent(input.sessionID)}/permission/readable`,
+              body: { paths: input["paths"] },
+              successStatus: 200,
+              declaredStatuses: [400, 401, 404],
+              empty: false,
+            },
+            requestOptions,
+          ).then((value) => value.data),
       },
       file: {
         write: (input: ExperimentalFileWriteInput, requestOptions?: RequestOptions) =>

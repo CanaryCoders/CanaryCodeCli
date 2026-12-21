@@ -134,6 +134,24 @@ describe("OptimizePlugin", () => {
     }),
   )
 
+  it.effect("keeps the small-window tool guidance out of a provider override", () =>
+    Effect.gen(function* () {
+      const catalog = yield* Provider.Service
+      const hooks = yield* PluginHooks.Service
+      const pluginHost = yield* makeHost
+      yield* catalog.transform((editor) =>
+        editor.models.update(Provider.ID.make("test"), Model.ID.make("gpt-oss-20b"), (model) => {
+          model.limit = { context: 16_384, output: 2_048 }
+        }),
+      )
+      yield* OptimizePlugin.OpenAIPlugin.effect(pluginHost)
+      const event = context("gpt-oss-20b")
+      yield* hooks.trigger("session", "context", event)
+      expect(event.system[0].text).toBe(SessionSystemPrompt.render(PROMPT_GPT, []))
+      expect(event.system[0].text).not.toContain("${OPENCODE_TOOL_GUIDANCE}")
+    }),
+  )
+
   it.effect("renders the OpenAI prompt without changing tools or project instructions", () =>
     Effect.gen(function* () {
       const catalog = yield* Provider.Service
@@ -153,7 +171,7 @@ describe("OptimizePlugin", () => {
         SessionSystemPrompt.render(PROMPT_GPT, Object.keys(event.tools)),
         "Project instructions",
       ])
-      expect(event.system[0]?.text).not.toContain("${CANARYCODE_TOOL_GUIDANCE}")
+      expect(event.system[0]?.text).not.toContain("${OPENCODE_TOOL_GUIDANCE}")
       expect(Object.keys(event.tools).sort()).toEqual(["edit", "glob", "grep", "patch", "read", "shell", "write"])
     }),
   )

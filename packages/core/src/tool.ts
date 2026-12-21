@@ -13,6 +13,7 @@ import type { Agent } from "./agent.js"
 import { CodeModeCatalog } from "./codemode/catalog.js"
 import { CodeModeJob } from "./codemode/job.js"
 import { CodeModeTool } from "./codemode/tool.js"
+import { type Budget, compactTools } from "./tool/compact.js"
 import { Flag } from "./flag.js"
 import { Image } from "./image.js"
 import { Permission } from "./permission.js"
@@ -76,6 +77,7 @@ export interface SnapshotOptions {
   readonly api?: Context.Context<CodeModeTool.Api>
   /** With `codemode_agents`, what runs Code Mode's agent() and llm(). */
   readonly agents?: Context.Context<CodeModeTool.Agents>
+  readonly budget?: Budget
   readonly tools?: Policy
 }
 
@@ -109,6 +111,7 @@ export interface NormalizedResult extends Tool.Result {
 }
 
 export interface Snapshot {
+  readonly deferred?: ReadonlyMap<string, ToolDefinition>
   readonly definitions: ReadonlyArray<ToolDefinition>
   readonly codeModeCatalog?: CodeModeCatalog.Inventory
   readonly execute: (input: {
@@ -406,14 +409,15 @@ const layer = Layer.effect(
                 }
                 return { tool, inventory, catalog: entry.value, definition: entry.definition }
               })()
+          const sorted = Array.from(direct.keys())
+            .sort()
+            .map((name) => data.definitions.get(name)!)
+          const compact = options?.budget ? compactTools(sorted, options.budget, data.tools) : undefined
+          if (compact?.search) direct.set(compact.search.name, compact.search)
           return {
             ...(codemode === undefined ? {} : { codeModeCatalog: codemode.catalog }),
-            definitions: [
-              ...Array.from(direct)
-                .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
-                .map(([name]) => data.definitions.get(name)!),
-              ...(codemode ? [codemode.definition] : []),
-            ],
+            deferred: compact?.pending,
+            definitions: [...(compact?.direct ?? sorted), ...(codemode ? [codemode.definition] : [])],
             execute: Effect.fnUntraced(function* (input: Parameters<Snapshot["execute"]>[0]) {
               const call: Call = {
                 sessionID: input.sessionID,
@@ -429,6 +433,8 @@ const layer = Layer.effect(
               const event = yield* beforeExecute(input.call.name, initial, input.call.input, context)
               const requested = input.definitions?.get(event.tool)
               // Preserve session context removal and alias resolution, now after the repair hook.
+              if (!requested && compact?.pending?.has(event.tool))
+                return yield* new Tool.Error({ message: `Load it first with ${compact.search.name} ${event.tool}` })
               if (!requested && input.definitions && (direct.has(event.tool) || codemode?.tool.name === event.tool))
                 return yield* new Tool.Error({ message: `Tool is not available for this request: ${event.tool}` })
               const name = requested?.name ?? event.tool

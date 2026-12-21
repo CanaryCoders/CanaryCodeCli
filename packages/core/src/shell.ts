@@ -765,8 +765,9 @@ const layer = () =>
         yield* annotate(info)
         const capture = yield* Effect.gen(function* () {
           const limits = Config.latest(yield* config.entries(), "tool_output")
-          const maxLines = limits?.max_lines ?? ToolOutput.MAX_LINES
-          const maxBytes = limits?.max_bytes ?? ToolOutput.MAX_BYTES
+          const budget = yield* ToolOutput.Budget
+          const maxLines = Math.min(limits?.max_lines ?? ToolOutput.MAX_LINES, budget.maxLines)
+          const maxBytes = Math.min(limits?.max_bytes ?? ToolOutput.MAX_BYTES, budget.maxBytes)
           const run = (yield* locateRun(info.id)).run
           const store = run.process.output
           const written = yield* store.size()
